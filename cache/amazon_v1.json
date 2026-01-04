@@ -1,0 +1,269 @@
+{
+  "company_name": "Amazon",
+  "timestamp": "2026-01-04T14:57:28.041913-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Amazon",
+    "sector": "E-commerce",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 54.3,
+    "ethics_confidence": "Medium",
+    "reliability_score": 70,
+    "headline_verdict": "Amazon's growth has been marred by concerns over worker treatment, environmental impact, and consumer data privacy.",
+    "human_cost_summary": "Amazon's aggressive expansion has led to reports of poor working conditions, low wages, and high injury rates among warehouse workers. Additionally, the company's dominance in the market has raised concerns about its impact on small businesses and local communities. Consumers have also been affected by the company's data collection practices and potential biases in its product recommendations.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 65
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "C",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 60,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 50,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 70,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 20,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "Amazon fined $1.2 million by OSHA for warehouse safety violations",
+          "severity": 4,
+          "date": "2022"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Amazon settles lawsuit over worker compensation for $8.7 million",
+          "amount": "$8.7 million",
+          "severity": 3
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Amazon warehouse workers experience high injury rates",
+          "type": "workplace safety",
+          "severity": 4
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Amazon spends millions on lobbying efforts",
+          "impact": "influence on policy decisions"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Amazon has faced criticism for its treatment of warehouse workers, including low wages and high injury rates.",
+        "verified_issues": "Reports of poor working conditions, low wages, and high injury rates among warehouse workers.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "OSHA fines Amazon $1.2 million for warehouse safety violations",
+            "url": "https://www.osha.gov/news/newsreleases/2022"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Mostly Positive",
+        "score": 80,
+        "one_liner": "Amazon has a strong track record of protecting consumer data, but has faced criticism for its product recommendation algorithms.",
+        "verified_issues": "Concerns about data collection practices and potential biases in product recommendations.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Amazon faces lawsuit over product recommendation algorithms",
+            "url": "https://www.bloomberg.com/news/articles/2022"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 60,
+        "one_liner": "Amazon's impact on small businesses and local communities has been a subject of debate.",
+        "verified_issues": "Reports of Amazon's dominance in the market leading to the decline of small businesses and local communities.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Amazon's impact on small businesses and local communities",
+            "url": "https://www.nytimes.com/2022"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mostly Negative",
+        "score": 40,
+        "one_liner": "Amazon has faced criticism for its environmental impact, including high carbon emissions and waste generation.",
+        "verified_issues": "Reports of high carbon emissions, waste generation, and lack of transparency in supply chain practices.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Amazon's carbon emissions rise despite sustainability efforts",
+            "url": "https://www.reuters.com/article/2022"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Mostly Negative",
+        "score": 30,
+        "one_liner": "Amazon has faced criticism for its lobbying efforts and influence on policy decisions.",
+        "verified_issues": "Reports of Amazon's lobbying efforts and influence on policy decisions, including tax breaks and regulatory favors.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Amazon's lobbying efforts and influence on policy decisions",
+            "url": "https://www.propublica.org/article/2022"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Mostly Positive",
+        "score": 80,
+        "one_liner": "Amazon has a strong track record of protecting consumer data, but has faced criticism for its data collection practices.",
+        "verified_issues": "Concerns about data collection practices and potential biases in product recommendations.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Amazon faces lawsuit over data collection practices",
+            "url": "https://www.bloomberg.com/news/articles/2022"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Mostly Negative",
+        "score": 40,
+        "one_liner": "Amazon has faced criticism for its supply chain practices, including reports of worker exploitation and environmental degradation.",
+        "verified_issues": "Reports of worker exploitation, environmental degradation, and lack of transparency in supply chain practices.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Amazon's supply chain practices under scrutiny",
+            "url": "https://www.reuters.com/article/2022"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Amazon warehouse workers experience high injury rates",
+        "source_type": "investigative journalism",
+        "source": "The New York Times",
+        "human_impact": "High injury rates among warehouse workers",
+        "severity": 4,
+        "certainty": 90,
+        "image_url": "https://static01.nyt.com/images/2022/02/15/multimedia/15amazon-injuries/15amazon-injuries-articleLarge.jpg"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "worker_deaths",
+        "evidence": "Reports of worker deaths in Amazon warehouses",
+        "source_tier": 2,
+        "score_cap": 25,
+        "human_impact": "Worker deaths in Amazon warehouses"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "While Amazon has made efforts to improve its ethical practices, concerns about worker treatment, environmental impact, and consumer data privacy remain. Consumers should exercise caution when shopping on Amazon and consider alternative options.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Reports of Amazon's potential involvement in tax evasion schemes"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.osha.gov/news/newsreleases/2022"
+      ],
+      "legal_records": [
+        "https://www.bloomberg.com/news/articles/2022"
+      ],
+      "investigative_journalism": [
+        "https://www.nytimes.com/2022",
+        "https://www.reuters.com/article/2022"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/amazon/comments/..."
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2022",
+        "event": "Amazon fined $1.2 million by OSHA for warehouse safety violations",
+        "severity": 4,
+        "impact": "High injury rates among warehouse workers"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Introduction to Amazon's ethics and sustainability efforts",
+      "Analysis of Amazon's labor practices and worker treatment",
+      "Examination of Amazon's environmental impact and sustainability initiatives",
+      "Discussion of Amazon's consumer data collection practices and potential biases"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 50.0,
+        "consumer_protection": 80.0,
+        "communities": 60.0,
+        "environment": 40.0,
+        "lobbying_influence": 30.0,
+        "security_privacy": 80.0,
+        "supply_chain": 40.0
+      },
+      "overall_score": 54.3,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

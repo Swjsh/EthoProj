@@ -12,7 +12,9 @@ import Link from "next/link"
 import { CompanyLogo } from "@/components/company-logo"
 import { useAuth } from "@/context/AuthContext"
 import { db } from "@/lib/firebase"
-import { doc, onSnapshot } from "firebase/firestore"
+import { doc, getDoc, Firestore, onSnapshot } from "firebase/firestore"
+import { ExternalRatingsGrid } from "@/components/report/external-ratings-grid"
+import { LiveRiskPanel } from "@/components/report/live-risk-panel"
 import SpotlightCard from "@/components/visuals/SpotlightCard"
 import { ReportLoadingScreen } from "@/components/ReportLoadingScreen"
 import HeroParticle from "@/components/visuals/HeroParticle"
@@ -989,65 +991,13 @@ export default function CompanyPage() {
         <div className="grid grid-cols-12 gap-8 mt-12 pb-20">
           <div className="col-span-12 lg:col-span-7 space-y-8">
             {data.external_ratings && (
-              <section className="glass-card rounded-[2rem] p-8 border border-white/5 bg-slate-950/20">
-                <h3 className="text-base font-black uppercase tracking-[0.3em] text-slate-500 mb-8 border-b border-white/5 pb-4 font-display">
-                  External Ratings Index
-                </h3>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                  {[
-                    { label: 'CDP Climate', val: data.external_ratings.cdp_climate?.score || 'N/A', url: data.external_ratings.cdp_climate?.url },
-                    { label: 'CDP Water', val: data.external_ratings.cdp_water?.score || 'N/A', url: data.external_ratings.cdp_water?.url },
-                    { label: 'SBTi Status', val: data.external_ratings.sbti?.status || 'None', url: data.external_ratings.sbti?.url, small: true },
-                    { label: 'Forced Labor', val: data.external_ratings.know_the_chain?.score ? `${data.external_ratings.know_the_chain.score}` : '--', url: data.external_ratings.know_the_chain?.url },
-                    { label: 'Human Rights', val: data.external_ratings.chrb?.score ? `${data.external_ratings.chrb.score}%` : 'N/A', url: data.external_ratings.chrb?.url },
-                    { label: 'S&P ESG', val: data.external_ratings.sp_global_esg?.score ? `${data.external_ratings.sp_global_esg.score}` : '--', url: data.external_ratings.sp_global_esg?.url },
-                    { label: 'B Corp Score', val: data.external_ratings.b_corp?.score || '0.0', url: data.external_ratings.b_corp?.url },
-                    { label: 'Just Capital', val: data.external_ratings.just_capital?.rank ? `#${data.external_ratings.just_capital.rank}` : '--', url: data.external_ratings.just_capital?.url }
-                  ].map((rate, rIdx) => (
-                    <div key={rIdx} className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center relative group min-h-[120px]">
-                      <div className="text-[11px] font-black text-slate-600 uppercase tracking-widest mb-2">{rate.label}</div>
-                      <div className={`font-black ${rate.small ? 'text-sm' : 'text-3xl'} ${getExternalScoreColor(rate.val)}`}>{rate.val}</div>
-                      {rate.url && (
-                        <a href={rate.url} target="_blank" rel="noopener noreferrer" className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-amber-500/5 transition-opacity rounded-2xl flex items-center justify-center">
-                          <ExternalLink className="w-6 h-6 text-amber-500" />
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <ExternalRatingsGrid ratings={data.external_ratings} />
             )}
           </div>
 
           <div className="col-span-12 lg:col-span-5 space-y-8">
             {data.risk_metrics && (
-              <div className="glass-card rounded-[2rem] p-8 border border-white/5 bg-slate-950/20">
-                <h3 className="flex items-center gap-2 text-base font-black uppercase tracking-[0.3em] text-slate-500 mb-8 pb-4 border-b border-white/5 font-display">
-                  Live Risk Assessment
-                </h3>
-
-                <div className="space-y-8">
-                  <div>
-                    <div className="flex justify-between text-[13px] mb-4 font-black uppercase tracking-widest text-slate-500">
-                      <span>Severity Impact</span>
-                      <span className="text-rose-400 text-lg">{data.risk_metrics.severity_impact.toFixed(1)}/5.0</span>
-                    </div>
-                    <div className="h-3 w-full bg-slate-800/50 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-rose-500 to-rose-600 shadow-[0_0_20px_rgba(244,63,94,0.4)]" style={{ width: `${(data.risk_metrics.severity_impact / 5) * 100}%` }} />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between text-[13px] mb-4 font-black uppercase tracking-widest text-slate-500">
-                      <span>Evidence Certainty</span>
-                      <span className="text-emerald-400 text-lg">{data.risk_metrics.evidence_strength}%</span>
-                    </div>
-                    <div className="h-3 w-full bg-slate-800/50 rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.4)]" style={{ width: `${data.risk_metrics.evidence_strength}%` }} />
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <LiveRiskPanel metrics={data.risk_metrics as any} />
             )}
           </div>
         </div>

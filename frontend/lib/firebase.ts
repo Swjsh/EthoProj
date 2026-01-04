@@ -19,18 +19,22 @@ let auth: Auth | undefined;
 let db: Firestore | undefined;
 let googleProvider: GoogleAuthProvider | undefined;
 
+// Check if all required Firebase config is present
+const hasFirebaseConfig = Object.values(firebaseConfig).every(value => value && value.trim() !== '');
+
 try {
-    if (typeof window !== "undefined" || process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
+    if (typeof window !== "undefined" && hasFirebaseConfig) {
         app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
         auth = getAuth(app);
         db = getFirestore(app);
         googleProvider = new GoogleAuthProvider();
     } else {
-        console.warn("Firebase config missing. Auth disabled.");
+        if (typeof window !== "undefined") {
+            console.warn("Firebase config missing. Running in fallback mode - using local storage and API endpoints.");
+        }
     }
 } catch (e) {
     console.warn("Firebase initialization failed:", e);
 }
 
 export { auth, db, googleProvider };
-

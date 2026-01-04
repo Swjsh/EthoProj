@@ -100,6 +100,7 @@
   --animate-spin-slow: spin-slow 8s linear infinite;
   --animate-gradient-x: gradient-x 3s ease infinite;
   --animate-star: star-pulse 4s ease-in-out infinite;
+  --animate-scan: scan 3s linear infinite;
 }
 
 @layer base {
@@ -210,6 +211,16 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
 }
 
 /* Firefox */
