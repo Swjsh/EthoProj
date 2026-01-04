@@ -26,7 +26,9 @@ ETHICAL_FRAMEWORKS = {
             "consumer_protection": 1.0,
             "communities": 1.0,
             "environment": 1.0,
-            "lobbying_influence": 1.0
+            "lobbying_influence": 1.0,
+            "security_privacy": 1.0,
+            "supply_chain": 1.0
         }
     },
     "labor": {
@@ -37,7 +39,9 @@ ETHICAL_FRAMEWORKS = {
             "consumer_protection": 0.5,
             "communities": 1.0,
             "environment": 0.5,
-            "lobbying_influence": 0.5
+            "lobbying_influence": 0.5,
+            "security_privacy": 0.5,
+            "supply_chain": 1.5
         }
     },
     "environment": {
@@ -48,7 +52,9 @@ ETHICAL_FRAMEWORKS = {
             "consumer_protection": 0.5,
             "communities": 0.5,
             "environment": 2.5,
-            "lobbying_influence": 0.5
+            "lobbying_influence": 0.5,
+            "security_privacy": 0.5,
+            "supply_chain": 1.0
         }
     },
     "governance": {
@@ -59,7 +65,9 @@ ETHICAL_FRAMEWORKS = {
             "consumer_protection": 0.5,
             "communities": 1.0,
             "environment": 0.5,
-            "lobbying_influence": 2.5
+            "lobbying_influence": 2.5,
+            "security_privacy": 0.5,
+            "supply_chain": 0.5
         }
     }
 }

@@ -1,0 +1,10 @@
+Files with errors:
+
+C:\Users\jackw\Desktop\EthoScan\frontend\components\company-tiles.tsx: 1 errors
+  Line 154 Col 42: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+
+C:\Users\jackw\Desktop\EthoScan\frontend\components\visuals\MascotHero.tsx: 2 errors
+  Line 14 Col 30: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 17 Col 50: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+
+Total Errors Found: 3

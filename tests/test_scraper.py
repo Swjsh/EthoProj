@@ -97,7 +97,7 @@ class TestScraper(unittest.TestCase):
         mock_random.uniform.return_value = 0.1
         mock_time.sleep.return_value = None
 
-        results = scrape_context("Test Corp", limit=2)
+        results = scrape_context("Test Corp", limit=2, fast_mode=False)
 
         self.assertEqual(len(results), 2)
         self.assertEqual(results[0]['title'], 'Doc 1')

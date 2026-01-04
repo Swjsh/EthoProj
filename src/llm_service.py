@@ -244,7 +244,7 @@ class SmartRateLimiter:
         if len(self.request_times) >= self.rpm_limit:
             wait_time = 60 - (now - self.request_times[0]) + 1
             logger.info(f"Rate limiting: waiting {wait_time:.1f}s (RPM limit)")
-            print(f"⏳ Rate limit: waiting {wait_time:.0f}s...")
+            logger.info(f"Rate limit: waiting {wait_time:.0f}s...")
             time.sleep(wait_time)
         
         # Minimum interval between requests
@@ -330,7 +330,7 @@ class LLMService:
                 raise Exception("Daily API limit exceeded. Try again tomorrow.")
             
             logger.info(f"Calling Groq API with {model_name} (attempt {attempt + 1}/{max_retries})...")
-            print(f"🤖 Using {model_name}...")
+            logger.info(f"Using {model_name}...")
             
             # INTELLIGENT CLIENT SELECTION for load balancing
             # Heavy workloads (analysis): use client_1
@@ -381,7 +381,7 @@ class LLMService:
                 if "token" in error_str.lower() and "limit" in error_str.lower():
                     if model_name != MODEL_CONFIGS["fallback"]["model"]:
                         logger.warning(f"Token limit hit on {model_name}, switching to fallback...")
-                        print(f"⚠️ Switching to faster model due to token limits...")
+                        logger.warning(f"Switching to faster model due to token limits...")
                         model_name = MODEL_CONFIGS["fallback"]["model"]
                         max_tokens = MODEL_CONFIGS["fallback"]["max_tokens"]
                         continue
@@ -391,7 +391,7 @@ class LLMService:
                     if attempt < max_retries - 1:
                         wait_time = 30 * (attempt + 1)
                         logger.warning(f"Rate limited. Waiting {wait_time}s before retry...")
-                        print(f"⏳ Rate limited. Waiting {wait_time} seconds...")
+                        logger.warning(f"Rate limited. Waiting {wait_time} seconds...")
                         time.sleep(wait_time)
                         continue
                         

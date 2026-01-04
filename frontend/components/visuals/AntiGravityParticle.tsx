@@ -110,168 +110,174 @@ export const AntiGravityParticle: React.FC<AntiGravityParticleProps> = ({ classN
     }, []);
 
     // Animation Loop
-    const animate = useCallback((time: number) => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+    const animateRef = useRef<((time: number) => void) | null>(null);
 
-        // Calculate Delta Time but DO NOT trigger state update every frame
-        const delta = time - lastTimeRef.current;
-        lastTimeRef.current = time;
+    useEffect(() => {
+        animateRef.current = (time: number) => {
+            const canvas = canvasRef.current;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-        // Clear Canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Calculate Delta Time but DO NOT trigger state update every frame
+            const delta = time - lastTimeRef.current;
+            lastTimeRef.current = time;
 
-        // --- Background Effects ---
+            // Clear Canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // 1. Pulsating Radial Glow
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height / 2;
-        const pulseSpeed = 0.0008;
-        // Oscillates between 0.05 and 0.12 opacity
-        const pulseOpacity = Math.sin(time * pulseSpeed) * 0.035 + 0.085;
+            // --- Background Effects ---
 
-        const gradient = ctx.createRadialGradient(
-            centerX, centerY, 0,
-            centerX, centerY, Math.max(canvas.width, canvas.height) * 0.7
-        );
-        gradient.addColorStop(0, `rgba(66, 133, 244, ${pulseOpacity})`); // Faint Google Blue
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            // 1. Pulsating Radial Glow
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const pulseSpeed = 0.0008;
+            // Oscillates between 0.05 and 0.12 opacity
+            const pulseOpacity = Math.sin(time * pulseSpeed) * 0.035 + 0.085;
 
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const gradient = ctx.createRadialGradient(
+                centerX, centerY, 0,
+                centerX, centerY, Math.max(canvas.width, canvas.height) * 0.7
+            );
+            gradient.addColorStop(0, `rgba(66, 133, 244, ${pulseOpacity})`); // Faint Google Blue
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-        // 2. Background Particles (Drifting Stars)
-        const bgParticles = backgroundParticlesRef.current;
-        ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        for (let i = 0; i < bgParticles.length; i++) {
-            const p = bgParticles[i];
-            p.x += p.vx;
-            p.y += p.vy;
+            // 2. Background Particles (Drifting Stars)
+            const bgParticles = backgroundParticlesRef.current;
+            ctx.fillStyle = "#ffffff";
 
-            // Wrap around screen - strict bounds without margin to prevent edge accumulation
-            if (p.x < 0) p.x = boundsRef.current.width;
-            if (p.x > boundsRef.current.width) p.x = 0;
-            if (p.y < 0) p.y = boundsRef.current.height;
-            if (p.y > boundsRef.current.height) p.y = 0;
+            for (let i = 0; i < bgParticles.length; i++) {
+                const p = bgParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
 
-            // Twinkle effect
-            const twinkle = Math.sin(time * 0.002 + p.phase) * 0.5 + 0.5; // 0 to 1
-            const currentAlpha = p.alpha * (0.3 + 0.7 * twinkle);
+                // Wrap around screen - strict bounds without margin to prevent edge accumulation
+                if (p.x < 0) p.x = boundsRef.current.width;
+                if (p.x > boundsRef.current.width) p.x = 0;
+                if (p.y < 0) p.y = boundsRef.current.height;
+                if (p.y > boundsRef.current.height) p.y = 0;
 
-            ctx.globalAlpha = currentAlpha;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
-        }
-        ctx.globalAlpha = 1.0; // Reset alpha for foreground
+                // Twinkle effect
+                const twinkle = Math.sin(time * 0.002 + p.phase) * 0.5 + 0.5; // 0 to 1
+                const currentAlpha = p.alpha * (0.3 + 0.7 * twinkle);
 
-        // --- Main Foreground Physics ---
+                ctx.globalAlpha = currentAlpha;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1.0; // Reset alpha for foreground
 
-        const particles = particlesRef.current;
-        const mouse = mouseRef.current;
+            // --- Main Foreground Physics ---
 
-        // Phase 1: Apply Forces (Mouse & Spring)
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
+            const particles = particlesRef.current;
+            const mouse = mouseRef.current;
 
-            // 1. Calculate Distance to Mouse
-            const dx = mouse.x - p.x;
-            const dy = mouse.y - p.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
+            // Phase 1: Apply Forces (Mouse & Spring)
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
 
-            // 2. Mouse Repulsion Force
-            // Added distance > 0.01 check to prevent division by zero (NaN explosion)
-            if (mouse.isActive && distance < MOUSE_RADIUS && distance > 0.01) {
-                const forceDirectionX = dx / distance;
-                const forceDirectionY = dy / distance;
-                const force = (MOUSE_RADIUS - distance) / MOUSE_RADIUS;
+                // 1. Calculate Distance to Mouse
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                const repulsion = force * REPULSION_STRENGTH;
-                p.vx -= forceDirectionX * repulsion * 5;
-                p.vy -= forceDirectionY * repulsion * 5;
+                // 2. Mouse Repulsion Force
+                // Added distance > 0.01 check to prevent division by zero (NaN explosion)
+                if (mouse.isActive && distance < MOUSE_RADIUS && distance > 0.01) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const force = (MOUSE_RADIUS - distance) / MOUSE_RADIUS;
+
+                    const repulsion = force * REPULSION_STRENGTH;
+                    p.vx -= forceDirectionX * repulsion * 5;
+                    p.vy -= forceDirectionY * repulsion * 5;
+                }
+
+                // 3. Spring Force (Return to Origin)
+                const springDx = p.originX - p.x;
+                const springDy = p.originY - p.y;
+
+                p.vx += springDx * RETURN_SPEED;
+                p.vy += springDy * RETURN_SPEED;
             }
 
-            // 3. Spring Force (Return to Origin)
-            const springDx = p.originX - p.x;
-            const springDy = p.originY - p.y;
+            // Phase 2: Update Physics & Boundary Checks (Collision code removed to fix edge explosions)
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
 
-            p.vx += springDx * RETURN_SPEED;
-            p.vy += springDy * RETURN_SPEED;
-        }
+                // Physics Update: Velocity Cap (prevent chaos)
+                const MAX_VELOCITY = 4;
+                const vMag = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+                if (vMag > MAX_VELOCITY) {
+                    p.vx = (p.vx / vMag) * MAX_VELOCITY;
+                    p.vy = (p.vy / vMag) * MAX_VELOCITY;
+                }
 
-        // Phase 2: Update Physics & Boundary Checks (Collision code removed to fix edge explosions)
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
+                // Boundary checks - Hard containment to prevent edge gaps
+                // Use strict bounds with small margin to keep particles fully visible
+                const margin = 5;
+                const maxX = boundsRef.current.width - margin;
+                const maxY = boundsRef.current.height - margin;
 
-            // Physics Update: Velocity Cap (prevent chaos)
-            const MAX_VELOCITY = 4;
-            const vMag = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-            if (vMag > MAX_VELOCITY) {
-                p.vx = (p.vx / vMag) * MAX_VELOCITY;
-                p.vy = (p.vy / vMag) * MAX_VELOCITY;
+                // Strictly clamp particles within bounds
+                if (p.x < margin) {
+                    p.x = margin;
+                    p.vx = Math.abs(p.vx) * 0.3; // Push back inward
+                } else if (p.x > maxX) {
+                    p.x = maxX;
+                    p.vx = -Math.abs(p.vx) * 0.3; // Push back inward
+                }
+
+                if (p.y < margin) {
+                    p.y = margin;
+                    p.vy = Math.abs(p.vy) * 0.3; // Push back inward
+                } else if (p.y > maxY) {
+                    p.y = maxY;
+                    p.vy = -Math.abs(p.vy) * 0.3; // Push back inward
+                }
+
+                // NaN safety check
+                if (isNaN(p.x) || isNaN(p.y) || isNaN(p.vx) || isNaN(p.vy)) {
+                    p.x = Math.random() * boundsRef.current.width;
+                    p.y = Math.random() * boundsRef.current.height;
+                    p.vx = 0;
+                    p.vy = 0;
+                }
             }
 
-            // Boundary checks - Hard containment to prevent edge gaps
-            // Use strict bounds with small margin to keep particles fully visible
-            const margin = 5;
-            const maxX = boundsRef.current.width - margin;
-            const maxY = boundsRef.current.height - margin;
+            // Phase 3: Integration & Drawing
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
 
-            // Strictly clamp particles within bounds
-            if (p.x < margin) {
-                p.x = margin;
-                p.vx = Math.abs(p.vx) * 0.3; // Push back inward
-            } else if (p.x > maxX) {
-                p.x = maxX;
-                p.vx = -Math.abs(p.vx) * 0.3; // Push back inward
+                // Physics Update
+                p.vx *= DAMPING;
+                p.vy *= DAMPING;
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Drawing
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+                const velocity = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+                const opacity = Math.min(0.3 + velocity * 0.1, 1);
+
+                ctx.fillStyle = p.color === '#ffffff'
+                    ? `rgba(255, 255, 255, ${opacity})`
+                    : p.color;
+
+                ctx.fill();
             }
 
-            if (p.y < margin) {
-                p.y = margin;
-                p.vy = Math.abs(p.vy) * 0.3; // Push back inward
-            } else if (p.y > maxY) {
-                p.y = maxY;
-                p.vy = -Math.abs(p.vy) * 0.3; // Push back inward
+            if (animateRef.current) {
+                frameIdRef.current = requestAnimationFrame(animateRef.current);
             }
-
-            // NaN safety check
-            if (isNaN(p.x) || isNaN(p.y) || isNaN(p.vx) || isNaN(p.vy)) {
-                p.x = Math.random() * boundsRef.current.width;
-                p.y = Math.random() * boundsRef.current.height;
-                p.vx = 0;
-                p.vy = 0;
-            }
-        }
-
-        // Phase 3: Integration & Drawing
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-
-            // Physics Update
-            p.vx *= DAMPING;
-            p.vy *= DAMPING;
-
-            p.x += p.vx;
-            p.y += p.vy;
-
-            // Drawing
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-
-            const velocity = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-            const opacity = Math.min(0.3 + velocity * 0.1, 1);
-
-            ctx.fillStyle = p.color === '#ffffff'
-                ? `rgba(255, 255, 255, ${opacity})`
-                : p.color;
-
-            ctx.fill();
-        }
-
-        frameIdRef.current = requestAnimationFrame(animate);
+        };
     }, []);
 
     // Resize Handler
@@ -309,9 +315,11 @@ export const AntiGravityParticle: React.FC<AntiGravityParticleProps> = ({ classN
 
     // Start Animation
     useEffect(() => {
-        frameIdRef.current = requestAnimationFrame(animate);
+        if (animateRef.current) {
+            frameIdRef.current = requestAnimationFrame(animateRef.current);
+        }
         return () => cancelAnimationFrame(frameIdRef.current);
-    }, [animate]);
+    }, []);
 
     // Global Mouse Tracking - use client coordinates directly for fixed viewport
     useEffect(() => {

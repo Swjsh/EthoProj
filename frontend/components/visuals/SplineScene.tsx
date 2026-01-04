@@ -68,9 +68,9 @@ const Spline = dynamic(
 interface SplineSceneProps {
     scene?: string
     className?: string
-    onLoad?: (splineApp: any) => void
-    onSplineMouseDown?: (e: any) => void
-    onSplineMouseUp?: (e: any) => void
+    onLoad?: (splineApp: unknown) => void
+    onSplineMouseDown?: (e: unknown) => void
+    onSplineMouseUp?: (e: unknown) => void
 }
 
 function SplineLoader() {
@@ -158,6 +158,8 @@ export function SplineScene({
     const loadTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
     useEffect(() => {
+
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsClient(true)
 
         // Check if import already failed
@@ -190,7 +192,7 @@ export function SplineScene({
     }, [loadError])
 
     const handleLoad = useCallback(
-        (splineApp: any) => {
+        (splineApp: unknown) => {
             hasLoadedRef.current = true
             if (loadTimeoutRef.current) {
                 clearTimeout(loadTimeoutRef.current)

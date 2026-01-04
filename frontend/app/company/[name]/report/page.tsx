@@ -35,6 +35,7 @@ export default function ReportPage() {
       const companyId = companyName.toLowerCase().replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '-');
 
       try {
+        if (!db) throw new Error("Firebase not initialized");
         const docRef = doc(db, 'companies', companyId);
         const docSnap = await getDoc(docRef);
 

@@ -1,0 +1,268 @@
+{
+  "company_name": "Apple",
+  "timestamp": "2026-01-04T14:27:47.361710-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Apple",
+    "sector": "Technology",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 52.9,
+    "ethics_confidence": "Medium",
+    "reliability_score": 70,
+    "headline_verdict": "Apple's commitment to innovation and customer experience is overshadowed by concerns over labor practices, environmental impact, and tax avoidance.",
+    "human_cost_summary": "Workers in Apple's supply chain have faced poor working conditions, low wages, and long hours. Consumers have been affected by Apple's tax avoidance strategies and environmental degradation. Local communities have been impacted by Apple's manufacturing processes.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 50
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://www.knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 20,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "Apple paid $500 million to settle a tax dispute with the French government",
+          "severity": 4,
+          "date": "2020"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Apple agreed to pay $450 million to settle an e-book price-fixing lawsuit",
+          "amount": "$450 million",
+          "severity": 4
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Apple's suppliers in China have been accused of violating labor laws",
+          "type": "labor rights",
+          "severity": 5
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Apple spent $6.7 million on lobbying in 2020",
+          "impact": "influence on tax policies"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 40,
+        "one_liner": "Apple's labor practices have been criticized, but the company has made efforts to improve working conditions.",
+        "verified_issues": "Labor rights violations in China, poor working conditions",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Apple's Labor Practices in China",
+            "url": "https://www.hrw.org/report/2018/09/12/whose-fault-it/australian-companies-and-forced-labour-china"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "Apple has a good track record of protecting consumer data, but has faced criticism over its App Store policies.",
+        "verified_issues": "Data privacy concerns, App Store policies",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Apple's App Store Policies Under Fire",
+            "url": "https://www.wsj.com/articles/apples-app-store-policies-under-fire-11614645533"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Apple's manufacturing processes have had a negative impact on local communities, but the company has made efforts to reduce its environmental footprint.",
+        "verified_issues": "Environmental degradation, community displacement",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Apple's Environmental Impact",
+            "url": "https://www.greenpeace.org/usa/news/apple-takes-step-forward-on-environmental-impact-but-still-has-far-to-go/"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Apple has made efforts to reduce its environmental footprint, but still has a significant impact on the environment.",
+        "verified_issues": "E-waste, carbon emissions, water pollution",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Apple's Environmental Footprint",
+            "url": "https://www.apple.com/environment/"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Caution",
+        "score": 30,
+        "one_liner": "Apple's lobbying efforts have raised concerns over the company's influence on tax policies and regulations.",
+        "verified_issues": "Lobbying efforts, tax avoidance",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Apple's Lobbying Efforts",
+            "url": "https://www.opensecrets.org/lobby/clientsum.php?id=D000021754"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "Apple has a good track record of protecting user data, but has faced criticism over its handling of user privacy.",
+        "verified_issues": "Data breaches, user privacy concerns",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Apple's Data Breach History",
+            "url": "https://www.csoonline.com/article/3217982/apple-data-breaches.html"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Mixed",
+        "score": 40,
+        "one_liner": "Apple's supply chain has been criticized for labor rights violations and environmental degradation.",
+        "verified_issues": "Labor rights violations, environmental degradation",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Apple's Supply Chain Practices",
+            "url": "https://www.apple.com/supplier-responsibility/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Apple's suppliers in China have been accused of violating labor laws",
+        "source_type": "investigative journalism",
+        "source": "https://www.hrw.org/report/2018/09/12/whose-fault-it/australian-companies-and-forced-labour-china",
+        "human_impact": "Labor rights violations, poor working conditions",
+        "severity": 4,
+        "certainty": 80,
+        "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "labor rights",
+        "evidence": "Labor rights violations in China",
+        "source_tier": 3,
+        "score_cap": 60,
+        "human_impact": "Workers in Apple's supply chain"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Apple's commitment to innovation and customer experience is overshadowed by concerns over labor practices, environmental impact, and tax avoidance. Consumers should be cautious when purchasing Apple products.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Apple's tax avoidance strategies"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.sec.gov/"
+      ],
+      "legal_records": [
+        "https://www.courtlistener.com/"
+      ],
+      "investigative_journalism": [
+        "https://www.hrw.org/",
+        "https://www.wsj.com/"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/Apple/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "Apple paid $500 million to settle a tax dispute with the French government",
+        "severity": 4,
+        "impact": "tax avoidance"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Apple's Environmental Impact",
+      "Apple's Labor Practices in China",
+      "Apple's Tax Avoidance Strategies"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 40.0,
+        "consumer_protection": 80.0,
+        "communities": 50.0,
+        "environment": 50.0,
+        "lobbying_influence": 30.0,
+        "security_privacy": 80.0,
+        "supply_chain": 40.0
+      },
+      "overall_score": 52.9,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

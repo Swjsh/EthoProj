@@ -120,6 +120,19 @@
         "verified_issues": "None found",
         "severity": 2,
         "links": []
+      },
+      "security_privacy": {
+        "rating": "Mostly Positive",
+        "score": 75,
+        "one_liner": "Strong security protocols with industry-standard data protection",
+        "verified_issues": "Regular security audits and proactive vulnerability disclosures",
+        "severity": 1,
+        "links": [
+          {
+            "title": "Microsoft Security Response Center",
+            "url": "https://www.microsoft.com/en-us/msrc"
+          }
+        ]
       }
     },
     "key_evidence": [

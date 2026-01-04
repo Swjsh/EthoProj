@@ -1,0 +1,225 @@
+{
+  "company_name": "purina",
+  "timestamp": "2026-01-04T14:36:00.685850-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Purina",
+    "sector": "Pet Food",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 67.1,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Purina's ethics record is mixed, with some concerns over advertising practices and supply chain transparency.",
+    "human_cost_summary": "While there are no reported cases of severe human harm, some consumers may have been misled by advertising, and workers in the supply chain may face uncertain conditions.",
+    "risk_metrics": {
+      "severity_impact": 2,
+      "evidence_strength": 80,
+      "sector_benchmark": 70
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "C",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 60,
+        "url": "https://www.knowthechain.org/"
+      },
+      "chrb": {
+        "score": 50,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 70,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC complaint over advertising practices",
+          "severity": 2,
+          "date": "1976"
+        }
+      ],
+      "legal_settlements": [],
+      "documented_violations": [
+        {
+          "claim": "Deceptive advertising",
+          "type": "consumer protection",
+          "severity": 2
+        }
+      ],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "No severe labor issues reported, but supply chain transparency could improve.",
+        "verified_issues": "Some concerns over worker conditions in supply chain.",
+        "severity": 1,
+        "links": [
+          {
+            "title": "FTC Complaint",
+            "url": "https://www.ftc.gov/sites/default/files/documents/cases/1976/01/ftc_v_ralston_purina.pdf"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Caution",
+        "score": 40,
+        "one_liner": "Deceptive advertising practices have been reported.",
+        "verified_issues": "FTC complaint over advertising practices.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "FTC Complaint",
+            "url": "https://www.ftc.gov/sites/default/files/documents/cases/1976/01/ftc_v_ralston_purina.pdf"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "No severe community issues reported.",
+        "verified_issues": "",
+        "severity": 0,
+        "links": []
+      },
+      "environment": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "Some environmental concerns, but efforts to improve sustainability.",
+        "verified_issues": "Some concerns over packaging waste.",
+        "severity": 1,
+        "links": [
+          {
+            "title": "CDP Climate Score",
+            "url": "https://www.cdp.net/en/scores"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "No severe lobbying issues reported.",
+        "verified_issues": "",
+        "severity": 0,
+        "links": []
+      },
+      "security_privacy": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "No severe data breaches reported.",
+        "verified_issues": "",
+        "severity": 0,
+        "links": []
+      },
+      "supply_chain": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Some concerns over supply chain transparency and worker conditions.",
+        "verified_issues": "Some concerns over worker conditions in supply chain.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "KnowTheChain Score",
+            "url": "https://www.knowthechain.org/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Deceptive advertising practices",
+        "source_type": "government",
+        "source": "FTC Complaint",
+        "human_impact": "Consumers misled by advertising",
+        "severity": 2,
+        "certainty": 100,
+        "image_url": "https://www.purina.co.uk/sites/default/files/2023-09/purina-care-desktop_0.jpg"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Purina's mixed ethics record warrants caution, but the company has made efforts to improve sustainability and transparency.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/"
+      ],
+      "legal_records": [],
+      "investigative_journalism": [],
+      "community_leads": []
+    },
+    "ethics_timeline": [
+      {
+        "year": "1976",
+        "event": "FTC complaint over advertising practices",
+        "severity": 2,
+        "impact": "Consumers misled by advertising"
+      }
+    ],
+    "learn_more_document_outline": [
+      "FTC Complaint",
+      "CDP Climate Score",
+      "KnowTheChain Score"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 70.0,
+        "consumer_protection": 40.0,
+        "communities": 80.0,
+        "environment": 70.0,
+        "lobbying_influence": 80.0,
+        "security_privacy": 80.0,
+        "supply_chain": 50.0
+      },
+      "overall_score": 67.1,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 90,
+    "official_sources_count": 3,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

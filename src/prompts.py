@@ -76,11 +76,14 @@ GOVERNANCE FAILURES: -10 to -20 points
 SMALL BUSINESS/CULTURAL HARM: -5 to -15 points
 - Trademark bullying, cultural appropriation, IP theft from creators
 
+CYBERSECURITY & PRIVACY FAILURES: -10 to -35 points
+- Major data breaches, selling sensitive user data without consent, critical unpatched vulnerabilities in infrastructure, deceptive privacy policies.
+
 == EVIDENCE HIERARCHY (follow strictly) ==
-- TIER 1: Government records (.gov), court rulings = VERIFIED FACT
-- TIER 2: Settlement records, regulatory actions = STRONG EVIDENCE  
-- TIER 3: Major investigative journalism = CREDIBLE
-- TIER 4: Business news = CONTEXT
+- TIER 1: Government records (.gov), court rulings, NIST NVD/CVE records = VERIFIED FACT
+- TIER 2: Settlement records, regulatory actions, official security advisories = STRONG EVIDENCE  
+- TIER 3: Major investigative journalism (e.g. Krebs on Security), ProPublica = CREDIBLE
+- TIER 4: Business news, SecurityScorecard public ratings = CONTEXT
 - TIER 5: Reddit/forums = LEADS ONLY (never cite as fact)
 
 == CONSUMER RECOMMENDATION LOGIC ==
@@ -135,7 +138,13 @@ YOUR INVESTIGATION:
    - Communities whose cultural heritage was appropriated?
    - Consumers deceived or harmed?
 
-4. **External Ratings & Benchmarks** (Check these specifically):
+4. **Supply Chain & Global Labor** - What is the company's record in its extended supply chain?
+   - Modern slavery or forced labor risks?
+   - Traceability of conflict minerals or high-risk materials?
+   - Audits and transparency in tier 2+ suppliers?
+   - Living wage commitments vs reality?
+
+5. **External Ratings & Benchmarks** (Check these specifically):
    - **WikiRate** - Metric scores (Environmental/Labor/Governance)
    - **Climate TRACE** - Emissions data vs peers
    - **Violation Tracker** (Good Jobs First) - Total fines/offenses
@@ -166,7 +175,7 @@ RATING REQUIREMENTS:
 - "Not Enough Information" = Insufficient verified sources
 
 STRICT SCHEMA REQUIREMENT:
-- You MUST use the exact keys for "ethics_breakdown": `labor_ethics`, `consumer_protection`, `communities`, `environment`, `lobbying_influence`. 
+- You MUST use the exact keys for "ethics_breakdown": `labor_ethics`, `consumer_protection`, `communities`, `environment`, `lobbying_influence`, `security_privacy`, `supply_chain`. 
 - DO NOT use generic keys like "workers" or "governance".
 - Every breakdown MUST include "one_liner", "verified_issues", "score", "rating", and "links" array.
 - **CRITICAL**: The "links" array MUST contain actual source URLs from the context documents. Extract the top 3-5 most relevant sources for each category from the provided context_json. Each link should have a descriptive "title" (e.g., "EPA Violation Report", "Labor Department Filing", domain name, or article title) and the actual "url" from the source document. DO NOT leave links arrays empty unless there are truly no sources available.
@@ -246,6 +255,22 @@ OUTPUT JSON (verified facts only, unverified clearly marked):
       "score": number (0-100),
       "one_liner": "string",
       "verified_issues": "Political influence and leadership issues",
+      "severity": number (1-5),
+      "links": [{{ "title": "string", "url": "string" }}]
+    }},
+    "security_privacy": {{ 
+      "rating": "string", 
+      "score": number (0-100),
+      "one_liner": "One-liner on data security or privacy record",
+      "verified_issues": "Breach history, privacy policy audits, or vulnerability management",
+      "severity": number (1-5),
+      "links": [{{ "title": "string", "url": "string" }}]
+    }},
+    "supply_chain": {{ 
+      "rating": "string", 
+      "score": number (0-100),
+      "one_liner": "Summary of supply chain integrity and labor rights",
+      "verified_issues": "Modern slavery risks, material traceability, or supplier exploitation",
       "severity": number (1-5),
       "links": [{{ "title": "string", "url": "string" }}]
     }}

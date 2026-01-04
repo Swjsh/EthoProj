@@ -123,11 +123,11 @@ export function CompanyLogo({ companyName, className = "", size = "md" }: Compan
     }
 
     return (
-        <div className={`${sizeClasses[size]} rounded-xl overflow-hidden flex items-center justify-center ${className}`}>
+        <div className={`${sizeClasses[size]} rounded-2xl overflow-hidden flex items-center justify-center bg-white/[0.03] border border-white/10 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)] group-hover:border-amber-500/30 transition-all duration-500 ${className}`}>
             <img
                 src={logoUrls[currentUrlIndex]}
                 alt={`${companyName} logo`}
-                className="w-full h-full object-contain"
+                className="w-[85%] h-[85%] object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
                 onError={handleError}
             />
         </div>

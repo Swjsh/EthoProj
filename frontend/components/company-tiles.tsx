@@ -10,13 +10,17 @@ import { useAuth } from "@/context/AuthContext"
 import { applyFrameworkWeights } from "@/lib/scoring"
 import { EthicalFramework } from "@/lib/ethics"
 import { db } from "@/lib/firebase"
-import { doc, getDoc } from "firebase/firestore"
+import { doc, getDoc, Firestore } from "firebase/firestore"
+
+interface CompanyHistoryItem extends Partial<Company> {
+  timestamp?: number
+}
 
 interface Company {
   name: string
   sector: string
   score: number
-  rating: "Positive" | "Mixed" | "Negative"
+  rating: string
   description: string
   tags: string[]
   domain: string
@@ -87,10 +91,10 @@ export function CompanyTiles() {
     const loadData = async () => {
       try {
         const validHistory = history
-          .filter((c: any) => c.name !== "Mock Company")
-          .sort((a: any, b: any) => (b.timestamp || 0) - (a.timestamp || 0))
+          .filter((c: CompanyHistoryItem) => c.name !== "Mock Company")
+          .sort((a: CompanyHistoryItem, b: CompanyHistoryItem) => (b.timestamp || 0) - (a.timestamp || 0))
 
-        const preparedHistory = validHistory.map((h: any) => ({
+        const preparedHistory = validHistory.map((h: CompanyHistoryItem) => ({
           ...h,
           isPlaceholder: !h.score || !h.tags || h.tags.length < 3
         }))
@@ -120,19 +124,34 @@ export function CompanyTiles() {
   }, [history])
 
   // Helper to fetch data for placeholder items
-  const fetchMissingData = async (items: any[]) => {
+  const fetchMissingData = async (items: (Partial<Company> & { isPlaceholder?: boolean })[]) => {
     const results = await Promise.all(items.map(async (item) => {
       if (!item.isPlaceholder) return item;
 
-      const companyName = item.name;
+      const companyName = item.name || "Unknown";
       const meta = DEFAULT_METADATA[companyName] || {};
+
+      // If Firebase is not available, immediately return metadata fallback
+      // This prevents the "Firestore is not initialized" error from appearing
+      if (!db) {
+        return {
+          name: companyName,
+          sector: meta.sector || "Unknown",
+          score: 50,
+          rating: "Mixed",
+          description: meta.description || "Ethical details unavailable.",
+          tags: meta.tags || [],
+          domain: `${companyName.toLowerCase().replace(/[^a-z0-9]/g, "")}.com`
+        };
+      }
 
       try {
         const companyId = companyName.toLowerCase().replace(/ /g, '-')
-        const docRef = doc(db, 'companies', companyId)
+        const docRef = doc(db as Firestore, 'companies', companyId)
         const docSnap = await getDoc(docRef)
 
         if (docSnap.exists()) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const data = docSnap.data() as any
 
           // Apply framework weights to the score
@@ -153,7 +172,8 @@ export function CompanyTiles() {
           }
         }
       } catch (e) {
-        // Ignore error, fallback below
+        // Silently handle Firestore errors and fall back to metadata
+        // This prevents console errors from breaking the UI
       }
 
       // Fallback to metadata
@@ -172,32 +192,34 @@ export function CompanyTiles() {
 
 
   if (isLoading) return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 h-full">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
       {[...Array(8)].map((_, i) => (
-        <div key={i} className="rounded-2xl animate-pulse bg-white/5 border border-white/5" />
+        <div key={i} className="rounded-2xl animate-pulse bg-white/5 border border-white/5 h-[240px]" />
       ))}
     </div>
   )
 
   return (
     <div className="w-full">
-      {/* Grid: 4 cols on large screens, 2 on smaller. Fills available height */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+      {/* Grid: 1 row with 4 columns for rectangular tiles */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {companies.map((company, index) => (
           <Link
             key={index}
             href={`/company/${encodeURIComponent(company.name)}`}
-            className="group relative h-full"
+            className="group relative"
           >
-            <SpotlightCard className="h-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1">
+            <SpotlightCard className="h-[260px] rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900/95 via-slate-800/90 to-slate-900/95 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1 backdrop-blur-md">
 
-              {/* Dynamic background glow */}
+              {/* Subtle background glow */}
+              <div className="absolute inset-0 opacity-20">
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-amber-500/5 to-transparent" />
+              </div>
 
+              {/* Grid pattern overlay */}
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-60" />
 
-              {/* Subtle grid pattern overlay */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:20px_20px] opacity-50" />
-
-              {/* Header with Logo and Score */}
+              {/* Top section: Logo and Score */}
               <div className="relative p-4 flex justify-between items-start">
                 <CompanyLogo
                   companyName={company.name}
@@ -206,54 +228,61 @@ export function CompanyTiles() {
                 />
 
                 {/* Score Badge */}
-                <div className={cn(
-                  "relative z-10 transition-all duration-300 group-hover:scale-105",
-                )}>
+                <div
+                  className={cn(
+                    "relative z-10 transition-all duration-300 group-hover:scale-105 cursor-help",
+                  )}
+                  title="Experimental Metric: AI-generated estimation based on public data."
+                >
                   <div className={cn(
-                    "px-3 py-1.5 rounded-xl border-2 backdrop-blur-md flex items-baseline gap-0.5 shadow-lg",
-                    company.rating === 'Positive' ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-400' :
-                      company.rating === 'Negative' ? 'bg-rose-950/60 border-rose-500/40 text-rose-400' :
-                        'bg-amber-950/60 border-amber-500/40 text-amber-400'
+                    "px-3 py-1.5 rounded-xl border backdrop-blur-xl flex items-baseline gap-1",
+                    company.rating === 'Positive' ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' :
+                      company.rating === 'Negative' ? 'bg-rose-500/15 border-rose-500/30 text-rose-400' :
+                        'bg-amber-500/15 border-amber-500/30 text-amber-400'
                   )}>
-                    <span className="text-2xl font-black tracking-tight">{company.score}</span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider opacity-70">/100</span>
+                    <span className="text-xl font-black tracking-tight leading-none">{company.score}</span>
+                    <span className="text-[9px] uppercase font-bold tracking-wider opacity-60">/100</span>
                   </div>
                 </div>
               </div>
 
               {/* Content Body */}
               <div className="px-4 pb-4 flex-1 flex flex-col relative z-20">
-                {/* Company Name + Arrow */}
-                <div className="flex items-center justify-between mb-1">
-                  <h4 className="text-lg lg:text-xl font-display font-black text-white truncate tracking-tight">
-                    {company.name}
-                  </h4>
-                  <ArrowRight className="w-5 h-5 text-amber-500 -translate-x-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 flex-shrink-0" />
-                </div>
+                {/* Company Name */}
+                <h4 className="text-lg font-display font-black text-white mb-1.5 tracking-tight group-hover:text-amber-500 transition-colors">
+                  {company.name}
+                </h4>
 
-                {/* Sector */}
-                <div className="flex items-center gap-1.5 mb-3">
-                  <Globe className="w-3 h-3 text-slate-500" />
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                {/* Sector Badge */}
+                <div className="flex items-center gap-2 mb-2.5">
+                  <div className="p-1 rounded-md bg-white/5 border border-white/10 group-hover:border-amber-500/20 transition-colors">
+                    <Globe className="w-3 h-3 text-slate-400" />
+                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     {company.sector}
                   </p>
                 </div>
 
                 {/* Description */}
-                <p className="text-sm text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors flex-1">
+                <p className="text-[13px] text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mb-3">
                   {company.description}
                 </p>
 
-                {/* Tags - Always at bottom */}
+                {/* Tags */}
                 {company.tags && company.tags.length > 0 && (
-                  <div className="pt-3 mt-3 border-t border-white/5 flex flex-wrap gap-1.5">
-                    {company.tags.slice(0, 3).map((tag, i) => (
-                      <span key={i} className="text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-lg bg-gradient-to-r from-white/5 to-white/[0.02] text-slate-400 border border-white/10 group-hover:border-amber-500/20 group-hover:text-slate-200 transition-all duration-300">
+                  <div className="mt-auto flex flex-wrap gap-1.5">
+                    {company.tags.slice(0, 2).map((tag, i) => (
+                      <span key={i} className="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-white/5 text-slate-400 border border-white/5 group-hover:border-amber-500/10 group-hover:text-slate-300 transition-all duration-300">
                         {tag}
                       </span>
                     ))}
                   </div>
                 )}
+
+                {/* Arrow indicator on hover */}
+                <div className="mt-2 flex items-center justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ArrowRight className="w-4 h-4 text-amber-500 translate-x-1 group-hover:translate-x-2 transition-transform" />
+                </div>
               </div>
 
             </SpotlightCard>

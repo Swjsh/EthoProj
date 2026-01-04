@@ -166,9 +166,9 @@ export default function CompanyPage() {
   // Save to History using AuthContext
   const { user, addToHistory } = useAuth()
 
-  // Firestore Real-time Listener & Analysis Trigger
+  // Firestore Real-time Listener & Analysis Trigger (or direct API call if Firebase unavailable)
   useEffect(() => {
-    if (!companyName || !db) return
+    if (!companyName) return
 
     setLoading(true)
     setError(null)
@@ -177,77 +177,113 @@ export default function CompanyPage() {
     const companyId = companyName.toLowerCase().replace(/ /g, '-')
     let analysisTriggered = false
 
-    const unsubscribe = onSnapshot(doc(db, 'companies', companyId), async (docSnap) => {
-      if (docSnap.exists()) {
-        const docData = docSnap.data() as SummaryData
-        setData(docData)
-        setLoading(false)
-        setAnalyzing(false)
-        setAnalyzeStatus('')
+    // If Firebase is available, use real-time listener
+    if (db) {
+      const unsubscribe = onSnapshot(doc(db, 'companies', companyId), async (docSnap) => {
+        if (docSnap.exists()) {
+          const docData = docSnap.data() as SummaryData
+          setData(docData)
+          setLoading(false)
+          setAnalyzing(false)
+          setAnalyzeStatus('')
+        } else {
+          // Doc doesn't exist, trigger analysis if we haven't already
+          if (!analysisTriggered) {
+            analysisTriggered = true
+            setAnalyzing(true)
+            setAnalyzeStatus(`Initiating analysis for ${companyName}...`)
 
-        // If it's a template, we might want to re-trigger analysis if not already doing so
-        // But for now, let's assume if it exists, it's good, users can force refresh via a button if needed
-      } else {
-        // Doc doesn't exist, trigger analysis if we haven't already
-        if (!analysisTriggered) {
-          analysisTriggered = true
-          setAnalyzing(true)
-          setAnalyzeStatus(`Initiating analysis for ${companyName}...`)
+            try {
+              const token = user ? await user.getIdToken() : null
 
-          try {
-            // Call the Cloud Function via the rewrite rule
-            // Note: We use the rewrite URL '/api/analyze' 
-            // We pass company_name in the body
-            const token = user ? await user.getIdToken() : null
+              const headers: Record<string, string> = {
+                'Content-Type': 'application/json'
+              }
+              if (token) headers['Authorization'] = `Bearer ${token}`
 
-            const headers: Record<string, string> = {
-              'Content-Type': 'application/json'
+              // Construct query params
+              const params = new URLSearchParams()
+              if (phases) params.append('phases', phases)
+              if (framework) params.append('framework', framework)
+
+              // Trigger analysis
+              const res = await fetch(`/api/analyze?${params.toString()}`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ company_name: companyName })
+              })
+
+              if (!res.ok) {
+                const err = await res.json().catch(() => ({}))
+                throw new Error(err.error || `Analysis failed: ${res.statusText}`)
+              }
+
+              const resData = await res.json()
+              setData(resData)
+              setAnalyzing(false)
+              setLoading(false)
+
+            } catch (err: unknown) {
+              console.error("Analysis Error:", err)
+              const message = err instanceof Error ? err.message : "Failed to analyze company"
+              setError(message)
+              setAnalyzing(false)
+              setLoading(false)
             }
-            if (token) headers['Authorization'] = `Bearer ${token}`
-
-            // Construct query params
-            const params = new URLSearchParams()
-            if (phases) params.append('phases', phases)
-            if (framework) params.append('framework', framework)
-
-            // Trigger analysis
-            const res = await fetch(`/api/analyze?${params.toString()}`, {
-              method: 'POST',
-              headers,
-              body: JSON.stringify({ company_name: companyName })
-            })
-
-            if (!res.ok) {
-              const err = await res.json().catch(() => ({}))
-              throw new Error(err.error || `Analysis failed: ${res.statusText}`)
-            }
-
-            // The function returns the data, but the snapshot listener will also pick it up.
-            // We can use the response data immediately for faster UI feedback
-            const resData = await res.json()
-            setData(resData)
-
-          } catch (err: any) {
-            console.error("Analysis Error:", err)
-            setError(err.message || "Failed to analyze company")
-            setAnalyzing(false)
-            setLoading(false)
           }
         }
-      }
-    }, (err) => {
-      console.error("Firestore Listen Error:", err)
-      // Permission denied or other error
-      if (err.code === 'permission-denied') {
-        // This might happen if not signed in anonymously yet?
-        // AuthContext should handle it.
-      }
-      setError("Unable to connect to live database")
-      setLoading(false)
-    })
+      }, (err) => {
+        console.error("Firestore Listen Error:", err)
+        setError("Unable to connect to live database")
+        setLoading(false)
+      })
 
-    return () => unsubscribe()
-  }, [companyName, user, phases, framework])
+      return () => unsubscribe()
+    } else {
+      // Firebase not available - call API directly
+      const fetchCompanyData = async () => {
+        try {
+          setAnalyzing(true)
+          setAnalyzeStatus(`Analyzing ${companyName}...`)
+
+          const headers: Record<string, string> = {
+            'Content-Type': 'application/json'
+          }
+
+          // Construct query params
+          const params = new URLSearchParams()
+          if (phases) params.append('phases', phases)
+          if (framework) params.append('framework', framework)
+
+          // Call analyze API
+          const res = await fetch(`/api/analyze?${params.toString()}`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ company_name: companyName })
+          })
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}))
+            throw new Error(err.error || `Analysis failed: ${res.statusText}`)
+          }
+
+          const resData = await res.json()
+          setData(resData)
+          setAnalyzing(false)
+          setLoading(false)
+
+        } catch (err: unknown) {
+          console.error("Analysis Error:", err)
+          const message = err instanceof Error ? err.message : "Failed to analyze company"
+          setError(message)
+          setAnalyzing(false)
+          setLoading(false)
+        }
+      }
+
+      fetchCompanyData()
+    }
+  }, [companyName, db, user, phases, framework])
 
 
 
@@ -630,12 +666,13 @@ export default function CompanyPage() {
               const evidence = data.key_evidence || [];
 
               // Pad with placeholders to ensure exactly 2 items
-              const displayItems: any[] = evidence.slice(0, 2);
+              const displayItems: (KeyEvidence & { _displayImage?: string; _isAbstractVisual?: boolean })[] = evidence.slice(0, 2);
               while (displayItems.length < 2) {
                 displayItems.push({
                   claim: "Analysis of visual evidence in progress for this entity.",
                   source: "EthoScan Verified",
                   source_url: "#",
+                  source_type: "system",
                   severity: 3
                 });
               }
@@ -743,6 +780,7 @@ export default function CompanyPage() {
               { id: 'communities', legacy: 'communities_culture' },
               { id: 'environment', legacy: 'environment' },
               { id: 'lobbying_influence', legacy: 'governance_lobbying' },
+              { id: 'security_privacy', legacy: 'cybersecurity' },
               { id: 'executive_summary_card', special: true }
             ].map((pill) => {
               if (pill.special) {
@@ -754,7 +792,7 @@ export default function CompanyPage() {
                     </div>
                     <h3 className="text-2xl font-display font-black text-white mb-4">Investigative Ledger</h3>
                     <p className="text-sm text-slate-400 leading-relaxed italic mb-8 max-w-xs">
-                      "Collective analysis across 5 dimensions identifies core ethical trends and systemic risks."
+                      &quot;Collective analysis across 6 dimensions identifies core ethical trends and systemic risks.&quot;
                     </p>
                     <div className="w-full pt-8 border-t border-white/10">
                       <div className="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em] mb-2 font-display">Verified Evidence Pilled</div>
@@ -765,7 +803,7 @@ export default function CompanyPage() {
               }
 
               const item = (data.ethics_breakdown || {})[pill.id] || (pill.legacy ? (data.ethics_breakdown || {})[pill.legacy] : undefined) as EthicsBreakdown | undefined;
-              const cfg = (categoryConfig as any)[pill.id];
+              const cfg = categoryConfig[pill.id];
               if (!cfg) return null;
 
               const displaySummary = item?.one_liner ||
@@ -821,7 +859,7 @@ export default function CompanyPage() {
                           <ExternalLink className="w-3 h-3 text-amber-500" />
                         </div>
                         <p className="text-slate-300 text-base leading-relaxed font-medium italic relative z-10">
-                          "{displaySummary}"
+                          &quot;{displaySummary}&quot;
                         </p>
                       </div>
                     </a>

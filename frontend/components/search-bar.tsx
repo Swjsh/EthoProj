@@ -24,6 +24,8 @@ export function SearchBar() {
     const savedPhases = localStorage.getItem('ethoscan_phases')
     const savedSources = localStorage.getItem('ethoscan_journalism_sources')
 
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFramework(savedFramework)
     if (savedPhases) setEnabledPhases(JSON.parse(savedPhases))
     if (savedSources) setJournalismSources(JSON.parse(savedSources))

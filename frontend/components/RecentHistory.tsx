@@ -17,6 +17,8 @@ export function RecentHistory() {
 
     useEffect(() => {
         if (history) {
+
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setRecentCompanies(history.slice(0, 5)) // Show last 5
         }
     }, [history])

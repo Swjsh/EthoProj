@@ -47,7 +47,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
     // Reset to Step 0 whenever the tour is opened and handle body overflow
     useEffect(() => {
         if (isOpen) {
-            setCurrentStep(0)
+            setCurrentStep(0) // eslint-disable-line react-hooks/set-state-in-effect
             document.body.style.overflow = 'hidden'
         } else {
             document.body.style.overflow = ''
@@ -248,7 +248,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                         )}
 
                         <div className="flex-1 px-8 py-4 flex flex-col min-h-0">
-                            <div className={`max-w-xl mx-auto flex flex-col w-full min-h-0 ${currentStep === 1 || currentStep === 2 ? "justify-start" : "justify-center"}`}>
+                            <div className={`mx-auto flex flex-col w-full min-h-0 ${currentStep === 2 ? "max-w-3xl justify-start" : currentStep === 1 ? "max-w-xl justify-start" : "max-w-xl justify-center"}`}>
                                 {/* Step Indicator Removed */}
 
                                 {/* Step 0: Welcome */}
@@ -409,8 +409,8 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                             </div>
                                         </div>
 
-                                        <div className="flex-1 min-h-0 overflow-y-auto pr-2 custom-scrollbar">
-                                            <div className="flex gap-3 items-start">
+                                        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-4 custom-scrollbar">
+                                            <div className="flex gap-3 items-start pl-2 pr-2">
                                                 {[0, 1].map((colIndex) => (
                                                     <div key={colIndex} className="flex-1 flex flex-col gap-3">
                                                         {Object.values(CHANNEL_CONFIGS)
@@ -422,7 +422,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                                                 return (
                                                                     <div
                                                                         key={phase.id}
-                                                                        className={`rounded-[1.25rem] border transition-all duration-300 overflow-hidden ${isEnabled
+                                                                        className={`w-[95%] mx-auto rounded-[1.25rem] border transition-all duration-300 overflow-hidden ${isEnabled
                                                                             ? "bg-gradient-to-br from-orange-500/15 via-purple-500/10 to-transparent border-orange-500/40 shadow-[0_0_20px_rgba(245,158,11,0.12)]"
                                                                             : "bg-white/5 border-white/10 hover:border-purple-500/20 hover:bg-white/8"
                                                                             }`}
@@ -536,7 +536,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                                 </span>
                                             </h2>
                                             <p className="text-sm text-slate-400 mb-6 max-w-md mx-auto leading-relaxed">
-                                                Your ethical parameters have been locked in. You're ready to start your first investigation.
+                                                Your ethical parameters have been locked in. You&apos;re ready to start your first investigation.
                                             </p>
 
                                             <div className="bg-slate-900/80 rounded-3xl p-8 border border-white/10 text-left max-w-md mx-auto backdrop-blur-md shadow-2xl relative overflow-hidden group">

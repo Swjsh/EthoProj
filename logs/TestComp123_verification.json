@@ -1,10 +1,83 @@
 {
-  "verification_score": 0,
+  "verification_score": 100,
   "verified_claims": [],
-  "official_sources": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/search-filings",
+      "title": "SEC.gov | Search Filings",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/newsroom/press-releases/2019-188",
+      "title": "SEC.gov | SEC Adopts New Rule to Allow All Issuers to “Test-the-Waters”",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/about/offices/ocie/ocieoverview.pdf",
+      "title": "EXAMINATIONS BY THE SECURITIES AND EXCHANGE COMMISSION’S OFFICE OF COMPLIANCE",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://consumer.ftc.gov/features/law-enforcement",
+      "title": "Law Enforcement | Consumer Advice",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.bulkorder.ftc.gov/system/files/publications/pdf-0204_identitytheftwhat_to_do_right_away_0.pdf",
+      "title": "IdentityTheft.gov Recovery Checklist",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://reportfraud.ftc.gov/",
+      "title": "ReportFraud.ftc.gov",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/jm/criminal-resource-manual-63-standards-determining-competency-and-conducting-hearing",
+      "title": "Justice Manual | 63. Standards For Determining Competency And For Conducting A Hearing | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/jm/criminal-resource-manual-260-polygraphs-technique",
+      "title": "Justice Manual | 260. Polygraphs—Technique | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/epstein/doj-disclosures/data-set-2-files",
+      "title": "Department of Justice | Data Set 2 Files | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
   "reddit_sources_count": 0,
   "total_claims_found": 0,
-  "regulatory_sources": 0,
-  "legal_sources": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
   "news_sources": 0
 }

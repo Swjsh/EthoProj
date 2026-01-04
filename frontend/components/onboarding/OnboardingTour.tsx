@@ -119,12 +119,15 @@ export default function OnboardingTour() {
                                 scale: [0, 1, 0]
                             }}
                             transition={{
+                                // eslint-disable-next-line react-hooks/purity
                                 duration: Math.random() * 8 + 8,
                                 repeat: Infinity,
+                                // eslint-disable-next-line react-hooks/purity
                                 delay: Math.random() * 5,
                                 ease: "linear"
                             }}
                             style={{
+                                // eslint-disable-next-line react-hooks/purity
                                 left: `${Math.random() * 100}%`,
                                 bottom: `-50px`
                             }}

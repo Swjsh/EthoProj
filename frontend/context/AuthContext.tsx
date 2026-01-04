@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { auth, googleProvider, db } from '@/lib/firebase';
 import { signInWithPopup, signOut as firebaseSignOut, onAuthStateChanged, User, signInAnonymously } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc, arrayUnion } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 
 interface CompanyRecord {
     name: string;
@@ -39,43 +39,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [history, setHistory] = useState<CompanyRecord[]>([]);
     const historyRef = useRef(history);
 
+
     // Keep ref in sync with state to allow stable callbacks
     useEffect(() => {
         historyRef.current = history;
     }, [history]);
 
-    // 1. Check for persistent guest mode or firebase user on load
-    useEffect(() => {
-        if (!auth) {
-            console.warn("Auth not initialized (missing config). Defaulting to Guest Mode.");
-            setIsGuest(true);
-            loadLocalHistory();
-            setIsLoading(false);
-            return;
-        }
-
-        const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-            if (currentUser) {
-                setUser(currentUser);
-                // Treat anonymous users as guests
-                setIsGuest(currentUser.isAnonymous);
-                await syncHistory(currentUser);
-            } else {
-                setUser(null);
-                // Check if user previously chose guest mode
-                const guestPref = localStorage.getItem('ethoscan_guest_mode');
-                if (guestPref === 'true') {
-                    // Auto-login anonymously if they were a guest
-                    signInAnonymously(auth).catch(console.error);
-                }
-            }
-            setIsLoading(false);
-        });
-
-        return () => unsubscribe();
-    }, []);
-
-    const loadLocalHistory = () => {
+    const loadLocalHistory = useCallback(() => {
         const local = localStorage.getItem('ethoscan_history');
         if (local) {
             try {
@@ -84,9 +54,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 console.error("Failed to parse history", e);
             }
         }
-    };
+    }, []);
 
-    const syncHistory = async (currentUser: User) => {
+    const syncHistory = useCallback(async (currentUser: User) => {
         // Load user history from Firestore
         if (!db) {
             console.warn("Firestore not initialized");
@@ -107,7 +77,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } catch (error) {
             console.error("Error syncing history:", error);
         }
-    };
+    }, []);
+
+    // 1. Check for persistent guest mode or firebase user on load
+    useEffect(() => {
+        if (!auth) {
+            console.warn("Auth not initialized (missing config). Defaulting to Guest Mode.");
+            setIsGuest(true); // eslint-disable-line react-hooks/set-state-in-effect
+            loadLocalHistory();
+            setIsLoading(false); // eslint-disable-line react-hooks/set-state-in-effect
+
+            return;
+        }
+
+        const unsubscribe = onAuthStateChanged(auth!, async (currentUser) => {
+            if (currentUser) {
+                setUser(currentUser);
+                // Treat anonymous users as guests
+                setIsGuest(currentUser.isAnonymous);
+                await syncHistory(currentUser);
+            } else {
+                setUser(null);
+                // Check if user previously chose guest mode
+                const guestPref = localStorage.getItem('ethoscan_guest_mode');
+                if (guestPref === 'true' && auth) {
+                    // Auto-login anonymously if they were a guest
+                    signInAnonymously(auth).catch(console.error);
+                }
+            }
+            setIsLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, [loadLocalHistory, syncHistory]);
+
+
 
     const signInWithGoogle = async () => {
         if (!auth || !googleProvider) {
@@ -180,7 +184,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 await updateDoc(userRef, {
                     history: newHistory
                 });
-            } catch (e) {
+            } catch (_e) {
                 // If doc doesn't exist yet
                 await setDoc(userRef, { history: newHistory });
             }

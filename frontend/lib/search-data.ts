@@ -1,4 +1,4 @@
-import { Globe, Landmark, MessageSquare, Users, Newspaper, Leaf, Shield, BarChart3 } from "lucide-react"
+import { Globe, Landmark, MessageSquare, Users, Newspaper, Leaf, Shield, BarChart3, type LucideIcon } from "lucide-react"
 
 export type Source = {
     id: string
@@ -12,7 +12,7 @@ export type Category = {
     id: string
     label: string
     description: string
-    icon: any
+    icon: LucideIcon
     color: string // 'emerald', 'blue', 'pink', 'amber', 'purple', etc.
     bg: string
     text: string
@@ -324,6 +324,76 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
             { id: "ranking_digital_rights", label: "Ranking Digital Rights", category: "esg_ratings", domain: "rankingdigitalrights.org" },
             { id: "as_you_sow", label: "As You Sow", category: "esg_ratings", domain: "asyousow.org" },
             { id: "statista", label: "Statista", category: "market_analysis", domain: "statista.com" }
+        ]
+    },
+    cybersecurity_privacy: {
+        id: "cybersecurity_privacy",
+        label: "Security & Privacy",
+        themeColor: "blue",
+        categories: [
+            {
+                id: "vuln_databases",
+                label: "Vulnerability Databases",
+                description: "Official security records",
+                icon: Shield,
+                color: "blue",
+                bg: "bg-blue-500",
+                text: "text-blue-500",
+                border: "border-blue-500",
+            },
+            {
+                id: "privacy_breaches",
+                label: "Privacy & Breaches",
+                description: "Data leak & privacy records",
+                icon: Users,
+                color: "indigo",
+                bg: "bg-indigo-500",
+                text: "text-indigo-500",
+                border: "border-indigo-500",
+            }
+        ],
+        sources: [
+            { id: "nist_nvd", label: "NIST NVD", category: "vuln_databases", domain: "nvd.nist.gov" },
+            { id: "cve_program", label: "CVE Program", category: "vuln_databases", domain: "cve.org" },
+            { id: "openssf", label: "OpenSSF", category: "vuln_databases", domain: "openssf.org" },
+            { id: "security_scorecard", label: "SecurityScorecard", category: "vuln_databases", domain: "securityscorecard.com" },
+            { id: "krebs_security", label: "Krebs on Security", category: "privacy_breaches", domain: "krebsonsecurity.com" },
+            { id: "privacy_rights", label: "Privacy Rights Clearinghouse", category: "privacy_breaches", domain: "privacyrights.org" }
+        ]
+    },
+    supply_chain: {
+        id: "supply_chain",
+        label: "Supply Chain & Human Rights",
+        themeColor: "orange",
+        categories: [
+            {
+                id: "global_labor",
+                label: "Global Labor",
+                description: "Deep dive into labor practices and modern slavery risks.",
+                icon: Users,
+                color: "orange",
+                bg: "bg-orange-500",
+                text: "text-orange-500",
+                border: "border-orange-500",
+            },
+            {
+                id: "material_sourcing",
+                label: "Material Sourcing",
+                description: "Traceability of raw materials and environmental impact of sourcing.",
+                icon: Globe,
+                color: "amber",
+                bg: "bg-amber-500",
+                text: "text-amber-500",
+                border: "border-amber-500",
+            }
+        ],
+        sources: [
+            { id: "open_supply_hub", label: "Open Supply Hub", category: "global_labor", domain: "opensupplyhub.org" },
+            { id: "modern_slavery_registry", label: "Modern Slavery Registry", category: "global_labor", domain: "modernslaveryregistry.org" },
+            { id: "workers_rights_consortium", label: "Workers Rights Consortium", category: "global_labor", domain: "workersrights.org" },
+            { id: "clean_clothes_campaign", label: "Clean Clothes Campaign", category: "global_labor", domain: "cleanclothes.org" },
+            { id: "walk_free", label: "Walk Free", category: "global_labor", domain: "walkfree.org" },
+            { id: "responsible_minerals", label: "Responsible Minerals Initiative", category: "material_sourcing", domain: "responsiblemineralsinitiative.org" }
         ]
     }
 }

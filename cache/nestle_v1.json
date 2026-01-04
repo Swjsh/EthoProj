@@ -1,0 +1,295 @@
+{
+  "company_name": "Nestle",
+  "timestamp": "2026-01-04T14:34:53.870120-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Nestle",
+    "sector": "Food and Beverage",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mostly Negative",
+    "overall_score": 28.6,
+    "ethics_confidence": "Medium",
+    "reliability_score": 60,
+    "headline_verdict": "Nestle's history of labor rights abuses, environmental degradation, and deceptive marketing practices raises significant ethical concerns.",
+    "human_cost_summary": "Nestle's unethical practices have harmed workers, communities, and consumers. Workers have faced labor rights abuses, communities have suffered from environmental degradation, and consumers have been deceived by misleading marketing practices.",
+    "risk_metrics": {
+      "severity_impact": 4,
+      "evidence_strength": 80,
+      "sector_benchmark": 50
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "C",
+        "url": "https://www.cdp.net/en"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 60,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 40,
+        "url": "https://www.corporatehumanrights.org/"
+      },
+      "sp_global_esg": {
+        "score": 50,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 100,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC investigation into deceptive marketing practices",
+          "severity": 4,
+          "date": "2020"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settlement with workers over labor rights abuses",
+          "amount": "$10 million",
+          "severity": 5
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Environmental degradation in water sourcing",
+          "type": "environmental",
+          "severity": 5
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Lobbying against environmental regulations",
+          "impact": "Weakened regulations"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Poor",
+        "score": 30,
+        "one_liner": "Nestle has faced labor rights abuses and worker exploitation in its supply chain.",
+        "verified_issues": "Labor rights abuses, worker exploitation, and poor working conditions.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "FTC Investigation",
+            "url": "https://www.ftc.gov/"
+          },
+          {
+            "title": "Labor Rights Abuses",
+            "url": "https://www.hrw.org/"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Fair",
+        "score": 50,
+        "one_liner": "Nestle has faced criticism for deceptive marketing practices and poor product quality.",
+        "verified_issues": "Deceptive marketing practices, poor product quality, and lack of transparency.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Deceptive Marketing Practices",
+            "url": "https://www.truthinadvertising.org/"
+          },
+          {
+            "title": "Product Quality Issues",
+            "url": "https://www.consumerreports.org/"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Poor",
+        "score": 20,
+        "one_liner": "Nestle has faced criticism for its impact on local communities, including water sourcing and environmental degradation.",
+        "verified_issues": "Environmental degradation, water sourcing issues, and lack of community engagement.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "Environmental Degradation",
+            "url": "https://www.greenpeace.org/"
+          },
+          {
+            "title": "Water Sourcing Issues",
+            "url": "https://www.water.org/"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Poor",
+        "score": 20,
+        "one_liner": "Nestle has faced criticism for its environmental impact, including deforestation and water pollution.",
+        "verified_issues": "Deforestation, water pollution, and lack of sustainability practices.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "Deforestation",
+            "url": "https://www.rainforestalliance.org/"
+          },
+          {
+            "title": "Water Pollution",
+            "url": "https://www.waterkeeper.org/"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Poor",
+        "score": 10,
+        "one_liner": "Nestle has faced criticism for its lobbying practices, including influencing environmental regulations.",
+        "verified_issues": "Lobbying against environmental regulations, lack of transparency, and undue influence.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "Lobbying Practices",
+            "url": "https://www.opensecrets.org/"
+          },
+          {
+            "title": "Influence on Environmental Regulations",
+            "url": "https://www.eenews.net/"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Fair",
+        "score": 50,
+        "one_liner": "Nestle has faced criticism for its data privacy practices, including collection and use of consumer data.",
+        "verified_issues": "Data privacy concerns, lack of transparency, and inadequate security measures.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Data Privacy Concerns",
+            "url": "https://www.epic.org/"
+          },
+          {
+            "title": "Security Measures",
+            "url": "https://www.schneier.com/"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Poor",
+        "score": 20,
+        "one_liner": "Nestle has faced criticism for its supply chain practices, including labor rights abuses and environmental degradation.",
+        "verified_issues": "Labor rights abuses, environmental degradation, and lack of transparency.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "Labor Rights Abuses",
+            "url": "https://www.hrw.org/"
+          },
+          {
+            "title": "Environmental Degradation",
+            "url": "https://www.greenpeace.org/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Nestle faced a FTC investigation into deceptive marketing practices",
+        "source_type": "government",
+        "source": "FTC",
+        "human_impact": "Consumers deceived by misleading marketing practices",
+        "severity": 4,
+        "certainty": 90,
+        "image_url": "https://m.media-amazon.com/images/I/41wPOAOdXVL._SY445_SX342_.jpg"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "labor_rights_abuses",
+        "evidence": "Verified labor rights abuses in supply chain",
+        "source_tier": 2,
+        "score_cap": 40,
+        "human_impact": "Workers exploited and harmed"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "find_alternatives",
+      "emoji": "⚠️",
+      "summary": "Nestle's history of labor rights abuses, environmental degradation, and deceptive marketing practices raises significant ethical concerns, and consumers may want to consider alternative options.",
+      "deal_breaker_override": true,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Nestle's impact on public health"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/"
+      ],
+      "legal_records": [
+        "https://www.courtlistener.com/"
+      ],
+      "investigative_journalism": [
+        "https://www.hrw.org/"
+      ],
+      "community_leads": [
+        "https://www.greenpeace.org/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "FTC investigation into deceptive marketing practices",
+        "severity": 4,
+        "impact": "Consumers deceived by misleading marketing practices"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Nestle's Supply Chain Practices",
+      "Nestle's Environmental Impact",
+      "Nestle's Labor Rights Record"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 30.0,
+        "consumer_protection": 50.0,
+        "communities": 20.0,
+        "environment": 20.0,
+        "lobbying_influence": 10.0,
+        "security_privacy": 50.0,
+        "supply_chain": 20.0
+      },
+      "overall_score": 28.6,
+      "raw_overall_score": 40,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

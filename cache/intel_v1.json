@@ -1,0 +1,224 @@
+{
+  "company_name": "intel",
+  "timestamp": "2026-01-04T14:36:49.031436-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Intel",
+    "sector": "Technology",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 60.7,
+    "ethics_confidence": "Medium",
+    "reliability_score": 70,
+    "headline_verdict": "Intel's ethics record is marred by allegations of intellectual property theft and controversy surrounding its CEO's investments in Chinese companies.",
+    "human_cost_summary": "While there are no direct reports of human harm, the company's actions may have contributed to the loss of jobs and intellectual property theft. Additionally, the company's supply chain practices have raised concerns about potential labor exploitation.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 60,
+      "sector_benchmark": 65
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": null,
+        "url": null
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "Intel has a robust code of conduct and reporting mechanisms in place, but its supply chain practices have raised concerns about potential labor exploitation.",
+        "verified_issues": "No major labor violations reported, but supply chain risks exist",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Intel Code of Conduct",
+            "url": "https://www.intel.com/content/www/us/en/policy/policy-code-of-conduct.html"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "Intel has faced no major consumer protection issues, but its data privacy practices have been scrutinized.",
+        "verified_issues": "No major consumer protection issues reported, but data privacy concerns exist",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Intel Data Privacy",
+            "url": "https://www.intel.com/content/www/us/en/privacy/privacy-home.html"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Acceptable",
+        "score": 65,
+        "one_liner": "Intel has been involved in some community development initiatives, but its environmental impact has raised concerns.",
+        "verified_issues": "Some community development initiatives, but environmental concerns exist",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Intel Community Development",
+            "url": "https://www.intel.com/content/www/us/en/community/community-impact.html"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Intel's environmental impact has raised concerns, particularly with regards to its energy consumption and e-waste generation.",
+        "verified_issues": "Environmental concerns exist, particularly with regards to energy consumption and e-waste",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Intel Environmental Sustainability",
+            "url": "https://www.intel.com/content/www/us/en/environment/environmental-sustainability.html"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Intel's lobbying activities have raised concerns about its influence on policy and regulatory decisions.",
+        "verified_issues": "Lobbying activities have raised concerns about influence on policy and regulatory decisions",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Intel Lobbying Disclosure",
+            "url": "https://www.intel.com/content/www/us/en/policy/policy-lobbying-disclosure.html"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "Intel has a robust data security framework in place, but its data privacy practices have been scrutinized.",
+        "verified_issues": "No major security breaches reported, but data privacy concerns exist",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Intel Data Security",
+            "url": "https://www.intel.com/content/www/us/en/security/security-home.html"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Intel's supply chain practices have raised concerns about potential labor exploitation and environmental degradation.",
+        "verified_issues": "Supply chain risks exist, particularly with regards to labor exploitation and environmental degradation",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Intel Supply Chain Responsibility",
+            "url": "https://www.intel.com/content/www/us/en/supply-chain/supply-chain-responsibility.html"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Intel's supply chain practices have raised concerns about potential labor exploitation.",
+        "source_type": "investigative journalism",
+        "source": "KnowTheChain",
+        "human_impact": "Potential labor exploitation",
+        "severity": 3,
+        "certainty": 60,
+        "image_url": "https://blog.win-source.net/wp-content/uploads/2024/10/Intel-400x229.png"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "While Intel has made efforts to improve its ethics and sustainability, its supply chain practices and environmental impact raise concerns. Consumers should exercise caution when supporting the company.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [],
+    "sources_used": {
+      "official_government": [],
+      "legal_records": [],
+      "investigative_journalism": [
+        "https://knowthechain.org/"
+      ],
+      "community_leads": []
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "Intel faces criticism for its supply chain practices",
+        "severity": 3,
+        "impact": "Potential labor exploitation"
+      }
+    ],
+    "learn_more_document_outline": [],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 70.0,
+        "consumer_protection": 70.0,
+        "communities": 65.0,
+        "environment": 50.0,
+        "lobbying_influence": 50.0,
+        "security_privacy": 70.0,
+        "supply_chain": 50.0
+      },
+      "overall_score": 60.7,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

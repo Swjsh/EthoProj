@@ -50,7 +50,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-cache_manager = CacheManager(cache_dir="/opt/ethoscan/cache")
+cache_manager = CacheManager(cache_dir="cache")
 
 
 @app.get("/health")
@@ -72,7 +72,7 @@ async def get_company_summary(company: str):
             "exists": True,
             "rating": cached.get("overall_ethics_rating"),
             "headline": cached.get("headline_verdict"),
-            "score": cached.get("ethics_score"),
+            "score": cached.get("overall_score"),
             "cached": True
         }
     
@@ -178,6 +178,79 @@ async def analyze_company_post(
 ):
     """POST version of analyze (same as GET)"""
     return await analyze_company(company, force, phases, journalism_sources, framework)
+
+
+# Request model for /api/analyze endpoint
+class AnalyzeRequest(BaseModel):
+    company_name: str
+
+
+@app.post("/api/analyze")
+async def analyze_company_direct(
+    request: AnalyzeRequest,
+    force: bool = False,
+    phases: Optional[str] = None,
+    journalism_sources: Optional[str] = None,
+    framework: str = "balanced"
+):
+    """Direct analyze endpoint that accepts company_name in body and returns JSON (not SSE)"""
+    sanitized = sanitize_company_name(request.company_name)
+    if not sanitized:
+        raise HTTPException(status_code=400, detail="Invalid company name")
+    
+    logger.info(f"Starting analysis for: {sanitized}")
+    
+    try:
+        # Check cache first
+        if not force:
+            cached = cache_manager.get(sanitized)
+            if cached:
+                logger.info(f"Cache hit for: {sanitized}")
+                return cached
+        
+        # Step 1: Scrape
+        logger.info(f"Scraping context for: {sanitized}")
+        context = scrape_context(
+            sanitized,
+            limit=3,
+            enabled_phases=phases,
+            journalism_sources=journalism_sources
+        )
+        
+        if not context:
+            logger.warning(f"No context found for: {sanitized}")
+            template = generate_template_assessment(sanitized)
+            return template
+        
+        logger.info(f"Found {len(context)} sources for: {sanitized}")
+        
+        # Step 2: Verify claims
+        logger.info(f"Verifying claims for: {sanitized}")
+        verification = verify_company_claims(sanitized, context)
+        
+        # Step 3: LLM Analysis
+        logger.info(f"Running LLM analysis for: {sanitized}")
+        llm = LLMService(provider="groq")
+        assessment = llm.analyze_ethics(sanitized, context, framework=framework)
+        
+        # Enrich with verification data
+        assessment['verification_score'] = verification.get('verification_score', 0)
+        assessment['official_sources_count'] = len(verification.get('official_sources', []))
+        assessment['is_template'] = False
+        assessment['analysis_type'] = 'full'
+        
+        # Cache the result
+        cache_manager.save(sanitized, assessment, metadata={
+            "framework": framework,
+            "context_count": len(context)
+        })
+        
+        logger.info(f"Analysis complete for: {sanitized}")
+        return assessment
+        
+    except Exception as e:
+        logger.error(f"Analysis error for {sanitized}: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.exception_handler(Exception)

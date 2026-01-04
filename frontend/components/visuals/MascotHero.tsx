@@ -11,10 +11,10 @@ interface MascotHeroProps {
 }
 
 export function MascotHero({ onLaunchWalkthrough }: MascotHeroProps) {
-    const splineRef = useRef<any>(null)
+    const splineRef = useRef<unknown>(null)
     const [isSplineReady, setIsSplineReady] = useState(false)
 
-    const onSplineLoad = useCallback((splineApp: any) => {
+    const onSplineLoad = useCallback((splineApp: unknown) => {
         splineRef.current = splineApp
         setIsSplineReady(true)
 
@@ -39,10 +39,12 @@ export function MascotHero({ onLaunchWalkthrough }: MascotHeroProps) {
 
             try {
                 // Try common variable names used in Spline scenes
-                splineRef.current.setVariable?.('MouseX', x)
-                splineRef.current.setVariable?.('MouseY', y)
-                splineRef.current.setVariable?.('mouseX', x)
-                splineRef.current.setVariable?.('mouseY', y)
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const app = splineRef.current as any;
+                app.setVariable?.('MouseX', x)
+                app.setVariable?.('MouseY', y)
+                app.setVariable?.('mouseX', x)
+                app.setVariable?.('mouseY', y)
             } catch {
                 // Variables may not exist in this scene - that's OK
                 // The scene may use built-in Look At / Follow events instead
@@ -58,13 +60,15 @@ export function MascotHero({ onLaunchWalkthrough }: MascotHeroProps) {
         if (!splineRef.current) return
         try {
             // Try to emit hover events to the scene
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const app = splineRef.current as any;
             if (isHovering) {
-                splineRef.current.emitEvent?.('mouseHover', 'Robot')
+                app.emitEvent?.('mouseHover', 'Robot')
             }
             // Try setting variables for scenes that use them
-            splineRef.current.setVariable?.('LookAtButton', isHovering ? 100 : 0)
-            splineRef.current.setVariable?.('Focus', isHovering)
-            splineRef.current.setVariable?.('Hover', isHovering)
+            app.setVariable?.('LookAtButton', isHovering ? 100 : 0)
+            app.setVariable?.('Focus', isHovering)
+            app.setVariable?.('Hover', isHovering)
         } catch {
             // Events/variables may not exist
         }
@@ -158,7 +162,7 @@ export function MascotHero({ onLaunchWalkthrough }: MascotHeroProps) {
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.6, delay: 0.7 }}
                             >
-                                First time here? <span className="text-amber-500 font-semibold">Click "Learn How It Works"</span> to personalize your ethical framework and search preferences.
+                                First time here? <span className="text-amber-500 font-semibold">Click &quot;Learn How It Works&quot;</span> to personalize your ethical framework and search preferences.
                             </motion.p>
                         </motion.div>
                     </div>

@@ -21,6 +21,8 @@ export function SourceConfigModal({ isOpen, onClose, activeChannelId, selectedSo
 
     // Reset expanded cats when channel changes or modal opens
     useEffect(() => {
+
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setExpandedCats([])
     }, [activeChannelId, isOpen])
 

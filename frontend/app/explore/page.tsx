@@ -100,19 +100,15 @@ export default function Home() {
         <footer className="border-t border-white/5 backdrop-blur-xl bg-black/20 flex-shrink-0">
           <div className="container mx-auto px-4 lg:px-6 py-1.5">
             <div className="flex flex-col md:flex-row items-center justify-between gap-2">
-              <p className="text-xs text-slate-500">© 2025 EthoScan. Enterprise ethics intelligence.</p>
+              <p className="text-xs text-slate-500">© 2025 EthoScan Demo • AI-Generated • Not Financial Advice</p>
               <div className="flex items-center gap-4 lg:gap-6">
+                <span className="text-xs text-slate-600 cursor-help" title="Logos are property of their respective owners">Fair Use</span>
+                <span className="text-xs text-slate-600 cursor-help" title="Data sourced from simulated datasets and AI inference">Data Methodology</span>
                 <Link href="/explore" className="text-xs text-slate-500 hover:text-white transition-colors">
                   Privacy
                 </Link>
                 <Link href="/explore" className="text-xs text-slate-500 hover:text-white transition-colors">
                   Terms
-                </Link>
-                <Link href="/explore" className="text-xs text-slate-500 hover:text-white transition-colors">
-                  API
-                </Link>
-                <Link href="/explore" className="text-xs text-slate-500 hover:text-white transition-colors">
-                  Contact
                 </Link>
               </div>
             </div>

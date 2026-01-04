@@ -258,6 +258,11 @@ export default function LandingPage() {
                     </div>
                 </div>
 
+                {/* Floating Disclaimer - Bottom Left Corner */}
+                <div className="absolute bottom-4 left-4 z-20 text-[10px] text-neutral-600 max-w-xs pointer-events-auto">
+                    <span className="opacity-60">Demo Only • AI-Generated Data • Not Financial Advice</span>
+                </div>
+
                 {/* Bottom gradient fade */}
                 <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent pointer-events-none" />
 

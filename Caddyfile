@@ -1,0 +1,80 @@
+# ============================================
+# EthoScan Caddy Configuration
+# Automatic SSL with Let's Encrypt
+# ============================================
+
+# Replace with your actual domain
+ethoscan.yourdomain.com {
+    # Reverse proxy to backend
+    reverse_proxy backend:8080
+    
+    # Security headers
+    header {
+        # Enable HSTS
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        
+        # Prevent clickjacking
+        X-Frame-Options "DENY"
+        
+        # Prevent MIME sniffing
+        X-Content-Type-Options "nosniff"
+        
+        # XSS protection
+        X-XSS-Protection "1; mode=block"
+        
+        # Referrer policy
+        Referrer-Policy "strict-origin-when-cross-origin"
+        
+        # Remove server version
+        Server "EthoScan"
+        
+        # Permissions policy
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    }
+    
+    # Logging
+    log {
+        output file /var/log/caddy/access.log
+        format json
+    }
+    
+    # Error handling
+    handle_errors {
+        respond "{status_code} {status_text}" 500
+    }
+    
+    # Health check endpoint
+    handle /health {
+        respond "OK" 200
+    }
+}
+
+# API subdomain (optional, for direct API access)
+api.ethoscan.yourdomain.com {
+    reverse_proxy backend:8080
+    
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+    }
+    
+    log {
+        output file /var/log/caddy/api-access.log
+        format json
+    }
+}
+
+# Monitoring subdomain (optional)
+monitor.ethoscan.yourdomain.com {
+    reverse_proxy grafana:3000
+    
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    }
+    
+    # Basic auth for monitoring (change these!)
+    basicauth {
+        admin $2a$14$ZkxV4K7u8W6qY3mN1pQ2eO3a4b5c6d7e8f9g0h1i2j3k4l5m6n7o8p9q0r1s2t3u4v5w6x7y8z9
+    }
+}

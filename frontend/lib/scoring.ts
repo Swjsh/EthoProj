@@ -21,11 +21,11 @@ export interface Assessment {
         score: number
         rating?: string
         one_liner?: string
-        [key: string]: any
+        [key: string]: unknown
     }>
     weighted_scores?: WeightedScores
     applied_framework?: string
-    [key: string]: any
+    [key: string]: unknown
 }
 
 /**
