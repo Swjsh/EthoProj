@@ -21,12 +21,16 @@ export default function Home() {
     if (isClearing) return
     setIsClearing(true)
     try {
+      // Set marker BEFORE clearing history to ensure child components see it during re-render
+      localStorage.setItem('ethoscan_cache_cleared', 'true')
+
       await clearHistory()
       // Also clear any other localStorage keys used by the app
       localStorage.removeItem('ethoscan_recent_searches')
       localStorage.removeItem('ethoscan_phases')
       localStorage.removeItem('ethoscan_framework')
       localStorage.removeItem('ethoscan_journalism_sources')
+
       // Set flag to force fresh analysis on next search (bypasses server cache)
       sessionStorage.setItem('ethoscan_force_refresh', 'true')
       window.dispatchEvent(new Event('storage'))

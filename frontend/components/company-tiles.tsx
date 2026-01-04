@@ -102,26 +102,94 @@ export function CompanyTiles() {
         if (preparedHistory.length > 0) {
           const validCompanies = await fetchMissingData(preparedHistory)
           setCompanies(validCompanies as Company[])
+
+          // Cache warming: Pre-load recent companies into cache for faster access
+          // This runs in background without blocking UI
+          setTimeout(() => {
+            const warmCompanies = validCompanies
+              .filter(c => c.name && c.name.trim().length > 0)
+              .slice(0, 3)
+              .map(c => ({ name: c.name! }))
+            warmCompanyCache(warmCompanies)
+          }, 1000)
         } else {
-          // If no history, show default companies for a premium first impression
-          const defaultItems = DEFAULT_COMPANIES.map(name => ({
-            name,
-            isPlaceholder: true
-          }))
-          const defaultCompanies = await fetchMissingData(defaultItems)
-          setCompanies(defaultCompanies as Company[])
+          // Check if this is a fresh start (no history at all) vs cleared history
+          const hasStoredHistory = localStorage.getItem('ethoscan_history')
+          const wasCacheCleared = localStorage.getItem('ethoscan_cache_cleared')
+
+          if (history.length === 0 && !hasStoredHistory && !wasCacheCleared) {
+            // Fresh start - show default companies for premium first impression
+            const defaultItems = DEFAULT_COMPANIES.map(name => ({
+              name,
+              isPlaceholder: true
+            }))
+            const defaultCompanies = await fetchMissingData(defaultItems)
+            setCompanies(defaultCompanies as Company[])
+
+            // Cache warming for default companies
+            setTimeout(() => {
+              const warmCompanies = defaultCompanies
+                .filter(c => c.name && c.name.trim().length > 0)
+                .slice(0, 2)
+                .map(c => ({ name: c.name! }))
+              warmCompanyCache(warmCompanies)
+            }, 1500)
+          } else {
+            // History was cleared or is empty - show empty state
+            setCompanies([])
+          }
         }
         setIsLoading(false)
 
       } catch (e) {
         setCompanies([])
-      } finally {
         setIsLoading(false)
       }
     }
 
     loadData()
   }, [history])
+
+  // Cache warming function for recent/default companies
+  const warmCompanyCache = async (companies: Array<{ name: string }>) => {
+    for (const company of companies) {
+      try {
+        if (!company.name) continue
+
+        // Trigger cache warming in background
+        const cacheKey = `${company.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`
+
+        // Check if already cached
+        const cached = localStorage.getItem(`cache_${cacheKey}`)
+        if (cached) {
+          const entry = JSON.parse(cached)
+          const age = Date.now() - entry.timestamp
+          // Skip if cache is fresh (< 1 hour)
+          if (age < 60 * 60 * 1000) {
+            continue
+          }
+        }
+
+        // Warm cache in background
+        const params = new URLSearchParams()
+        if (currentFramework !== 'balanced') params.append('framework', currentFramework)
+
+        fetch(`/api/analyze?${params.toString()}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ company_name: company.name }),
+          priority: 'low' // Low priority for background requests
+        }).catch(() => {
+          // Silently fail - cache warming should not show errors
+          console.log(`[CACHE WARM] Background warm for ${company.name}`)
+        })
+
+      } catch (e) {
+        // Silent fail for cache warming
+        console.log(`[CACHE WARM] Failed for ${company.name}`)
+      }
+    }
+  }
 
   // Helper to fetch data for placeholder items
   const fetchMissingData = async (items: (Partial<Company> & { isPlaceholder?: boolean })[]) => {
@@ -199,6 +267,21 @@ export function CompanyTiles() {
     </div>
   )
 
+  // Show empty state when no companies to display
+  if (companies.length === 0) {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4">
+            <div className="text-2xl">🗑️</div>
+          </div>
+          <h3 className="text-lg font-bold text-white mb-2">Cache Cleared</h3>
+          <p className="text-sm text-slate-400">All reports have been removed. Start fresh with a new search.</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="w-full">
       {/* Grid: 1 row with 4 columns for rectangular tiles */}
@@ -209,7 +292,7 @@ export function CompanyTiles() {
             href={`/company/${encodeURIComponent(company.name)}`}
             className="group relative"
           >
-            <SpotlightCard className="h-[200px] rounded-2xl overflow-hidden bg-slate-950 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1">
+            <SpotlightCard className="h-[200px] rounded-lg overflow-hidden bg-slate-950 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1">
 
               {/* Subtle background glow */}
               <div className="absolute inset-0 opacity-20">
@@ -220,12 +303,12 @@ export function CompanyTiles() {
               <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-60" />
 
               {/* Header Section: Logo and Score - Distinct Header */}
-              <div className="relative bg-[#0B0F17] border-b border-white/5 h-[60px] flex items-center">
+              <div className="relative bg-[#0B0F17] border-b border-white/10 h-[64px] flex items-center shadow-sm">
                 <div className="px-5 w-full flex justify-between items-center">
                   <CompanyLogo
                     companyName={company.name}
                     size="md"
-                    className="relative z-10 group-hover:scale-105 transition-transform duration-500"
+                    className="relative z-10 group-hover:scale-105 transition-transform duration-500 shadow-sm"
                   />
 
                   {/* Score Badge */}
@@ -235,7 +318,7 @@ export function CompanyTiles() {
                     )}
                     title="Experimental Metric: AI-generated estimation based on public data."
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/5">
                       {/* Colored Dot */}
                       <div className={cn(
                         "w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.5)]",
@@ -246,7 +329,7 @@ export function CompanyTiles() {
 
                       {/* Score Number */}
                       <span className={cn(
-                        "text-lg font-black tracking-tight leading-none",
+                        "text-lg font-black tracking-tight leading-none font-mono",
                         company.rating === 'Positive' ? 'text-emerald-400' :
                           company.rating === 'Negative' ? 'text-rose-400' :
                             'text-amber-400'
@@ -254,7 +337,7 @@ export function CompanyTiles() {
                     </div>
 
                     {/* Label */}
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none pt-0.5">
+                    <span className="hidden sm:block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none pt-0.5 text-right">
                       Ethical<br />Score
                     </span>
                   </div>
@@ -262,35 +345,26 @@ export function CompanyTiles() {
               </div>
 
               {/* Content Body */}
-              <div className="px-4 py-3.5 flex-1 flex flex-col relative z-20">
+              <div className="px-5 py-4 flex-1 flex flex-col relative z-20">
                 {/* Company Name */}
-                <h4 className="text-lg font-display font-black text-white mb-2 tracking-tight group-hover:text-amber-400 transition-colors">
+                <h4 className="text-xl font-display font-bold text-white mb-2 tracking-tight group-hover:text-amber-400 transition-colors">
                   {company.name}
                 </h4>
 
                 {/* Sector Badge */}
-                <div className="flex items-center gap-2 mb-2.5">
+                <div className="flex items-center gap-2 mb-3">
                   <div className="p-1 rounded-md bg-white/5 border border-white/10 group-hover:border-amber-500/20 transition-colors">
                     <Globe className="w-3 h-3 text-slate-400" />
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     {company.sector}
                   </p>
                 </div>
 
                 {/* Description */}
-                <p className="text-[13px] text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mb-4">
+                <p className="text-xs text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mt-auto">
                   {company.description}
                 </p>
-
-                {/* Tags */}
-                {company.tags && company.tags.length > 0 && (
-                  <div className="mt-auto">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-slate-400 border border-white/5 group-hover:border-amber-500/20 group-hover:text-slate-300 transition-all duration-300">
-                      {company.tags[0]}
-                    </span>
-                  </div>
-                )}
               </div>
 
             </SpotlightCard>

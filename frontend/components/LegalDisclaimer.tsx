@@ -1,9 +1,12 @@
+"use client"
+
 import React from "react"
+import { usePathname } from "next/navigation"
 
 export function LegalDisclaimer() {
     return (
         <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-4 text-sm text-amber-200/80 backdrop-blur-sm">
-            <h3 className="font-bold text-amber-400 mb-2">⚠️ Legal Notice & Disclaimer</h3>
+            <h3 className="font-bold text-amber-400 mb-2">⚠️ Legal Notice &amp; Disclaimer</h3>
             <ul className="space-y-1 text-xs leading-relaxed">
                 <li>• EthoScan is an independent research tool that analyzes publicly available information</li>
                 <li>• All company logos are generated abstractly and are not official trademarks</li>
@@ -18,6 +21,13 @@ export function LegalDisclaimer() {
 }
 
 export function FooterLegalDisclaimer() {
+    const pathname = usePathname()
+
+    // Hide footer on homepage and explore page - they have their own integrated layouts
+    if (pathname === "/" || pathname === "/explore") {
+        return null
+    }
+
     return (
         <footer className="border-t border-white/10 bg-slate-950/80 backdrop-blur-lg mt-12">
             <div className="max-w-7xl mx-auto px-6 py-8">

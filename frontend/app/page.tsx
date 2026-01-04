@@ -198,11 +198,15 @@ export default function LandingPage() {
 
                     {/* Right Button - "Enter EthoScan" */}
                     <div className="flex-shrink-0 flex items-center relative -top-16 lg:-top-24 animate-float [animation-delay:-3s]" style={{ willChange: 'transform', transform: 'translateZ(0)' }}>
-                        <Link
+                        <a
                             href="/explore"
+                            onClick={(e) => {
+                                e.preventDefault()
+                                window.location.href = '/explore'
+                            }}
                             onMouseEnter={() => handleButtonHover(true)}
                             onMouseLeave={() => handleButtonHover(false)}
-                            className="group relative px-8 lg:px-12 py-4 lg:py-5 text-white font-bold rounded-full transition-all duration-700 hover:scale-110 flex items-center justify-center gap-3 text-lg lg:text-2xl whitespace-nowrap border border-blue-500/20"
+                            className="group relative px-8 lg:px-12 py-4 lg:py-5 text-white font-bold rounded-full transition-all duration-700 hover:scale-110 flex items-center justify-center gap-3 text-lg lg:text-2xl whitespace-nowrap border border-blue-500/20 cursor-pointer"
                             style={{ willChange: 'transform', transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
                         >
                             {/* Nebula Background Layers - Blue/Indigo/Purple - with overflow clipping */}
@@ -225,7 +229,7 @@ export default function LandingPage() {
 
                             {/* Ethereal Shine */}
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-500/3 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out z-20" />
-                        </Link>
+                        </a>
                     </div>
                 </div>
 
@@ -259,7 +263,10 @@ export default function LandingPage() {
                 </div>
 
                 {/* Legal Disclaimer - Bottom Left Corner */}
-                <div className="absolute bottom-4 left-4 z-20 text-[10px] text-neutral-400 max-w-xs pointer-events-auto bg-black/60 backdrop-blur-sm p-3 rounded-lg border border-white/10">
+                <div
+                    className="absolute bottom-4 left-4 z-20 text-[10px] text-neutral-400 max-w-xs pointer-events-auto bg-black/60 backdrop-blur-sm p-3 rounded-lg border border-white/10"
+                    suppressHydrationWarning
+                >
                     <div className="font-bold text-neutral-300 mb-1">⚠️ Legal Notice</div>
                     <ul className="space-y-0.5 opacity-80">
                         <li>• Independent research tool</li>

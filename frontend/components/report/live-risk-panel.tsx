@@ -65,7 +65,7 @@ export function LiveRiskPanel({ metrics }: { metrics: RiskMetrics }) {
                             style={{ width: `${(metrics.severity_impact / 5) * 100}%` }}
                         >
                             {/* Neon Scan Effect */}
-                            <div className="absolute inset-0 w-20 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] animate-[scan_2s_infinite] pointer-events-none" />
+                            <div className="absolute inset-0 w-20 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] animate-border-scan pointer-events-none" />
                         </div>
                     </div>
 
@@ -99,7 +99,7 @@ export function LiveRiskPanel({ metrics }: { metrics: RiskMetrics }) {
                             style={{ width: `${metrics.evidence_strength}%` }}
                         >
                             {/* Neon Scan Effect */}
-                            <div className="absolute inset-0 w-20 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] animate-[scan_3s_infinite] pointer-events-none" />
+                            <div className="absolute inset-0 w-20 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] animate-border-scan pointer-events-none" />
                         </div>
                     </div>
 

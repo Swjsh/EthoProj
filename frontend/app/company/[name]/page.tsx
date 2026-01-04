@@ -169,124 +169,126 @@ export default function CompanyPage() {
   // Save to History using AuthContext
   const { user, addToHistory } = useAuth()
 
-  // Firestore Real-time Listener & Analysis Trigger (or direct API call if Firebase unavailable)
+  // Optimized Cache-First Data Fetching with Background Refresh
   useEffect(() => {
     if (!companyName) return
 
     setLoading(true)
     setError(null)
 
-    // Simple slug generation to match backend
-    const companyId = companyName.toLowerCase().replace(/ /g, '-')
-    let analysisTriggered = false
+    // Generate stable cache key
+    const cacheKey = `${companyName.toLowerCase().replace(/[^a-z0-9]/g, '-')}${phases ? '_' + phases : ''}${framework && framework !== 'balanced' ? '_' + framework : ''}`
 
-    // If Firebase is available, use real-time listener
-    if (db) {
-      const unsubscribe = onSnapshot(doc(db, 'companies', companyId), async (docSnap) => {
-        if (docSnap.exists()) {
-          const docData = docSnap.data() as SummaryData
-          setData(docData)
-          setLoading(false)
-          setAnalyzing(false)
-          setAnalyzeStatus('')
-        } else {
-          // Doc doesn't exist, trigger analysis if we haven't already
-          if (!analysisTriggered) {
-            analysisTriggered = true
-            setAnalyzing(true)
-            setAnalyzeStatus(`Initiating analysis for ${companyName}...`)
-
-            try {
-              const token = user ? await user.getIdToken() : null
-
-              const headers: Record<string, string> = {
-                'Content-Type': 'application/json'
-              }
-              if (token) headers['Authorization'] = `Bearer ${token}`
-
-              // Construct query params
-              const params = new URLSearchParams()
-              if (phases) params.append('phases', phases)
-              if (framework) params.append('framework', framework)
-
-              // Trigger analysis
-              const res = await fetch(`/api/analyze?${params.toString()}`, {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ company_name: companyName })
-              })
-
-              if (!res.ok) {
-                const err = await res.json().catch(() => ({}))
-                throw new Error(err.error || `Analysis failed: ${res.statusText}`)
-              }
-
-              const resData = await res.json()
-              setData(resData)
-              setAnalyzing(false)
-              setLoading(false)
-
-            } catch (err: unknown) {
-              console.error("Analysis Error:", err)
-              const message = err instanceof Error ? err.message : "Failed to analyze company"
-              setError(message)
-              setAnalyzing(false)
-              setLoading(false)
-            }
+    // Check local storage cache first (instant load)
+    const checkLocalCache = () => {
+      try {
+        const cached = localStorage.getItem(`cache_${cacheKey}`)
+        if (cached) {
+          const entry = JSON.parse(cached)
+          const age = Date.now() - entry.timestamp
+          // Use cache if less than 1 hour old
+          if (age < 60 * 60 * 1000) {
+            console.log(`[FRONTEND CACHE] Using local cache for ${companyName} (${Math.floor(age / 1000)}s old)`)
+            setData(entry.data)
+            setLoading(false)
+            return true
           }
         }
-      }, (err) => {
-        console.error("Firestore Listen Error:", err)
-        setError("Unable to connect to live database")
-        setLoading(false)
-      })
+      } catch (e) {
+        console.warn('Local cache check failed:', e)
+      }
+      return false
+    }
 
-      return () => unsubscribe()
-    } else {
-      // Firebase not available - call API directly
-      const fetchCompanyData = async () => {
-        try {
+    // If we have fresh local cache, use it immediately
+    if (checkLocalCache()) {
+      // Still trigger background refresh for fresh data
+      setTimeout(() => refreshData(true), 100)
+      return
+    }
+
+    // Fetch with cache-first strategy
+    const fetchCompanyData = async (isBackground = false) => {
+      try {
+        if (!isBackground) {
           setAnalyzing(true)
           setAnalyzeStatus(`Analyzing ${companyName}...`)
+        }
 
-          const headers: Record<string, string> = {
-            'Content-Type': 'application/json'
-          }
+        // Construct query params
+        const params = new URLSearchParams()
+        if (phases) params.append('phases', phases)
+        if (framework && framework !== 'balanced') params.append('framework', framework)
 
-          // Construct query params
-          const params = new URLSearchParams()
-          if (phases) params.append('phases', phases)
-          if (framework) params.append('framework', framework)
+        // Call our optimized API route
+        const res = await fetch(`/api/analyze?${params.toString()}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Request-Type': isBackground ? 'background' : 'primary'
+          },
+          body: JSON.stringify({ company_name: companyName })
+        })
 
-          // Call analyze API
-          const res = await fetch(`/api/analyze?${params.toString()}`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ company_name: companyName })
-          })
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}))
+          throw new Error(err.error || `Analysis failed: ${res.statusText}`)
+        }
 
-          if (!res.ok) {
-            const err = await res.json().catch(() => ({}))
-            throw new Error(err.error || `Analysis failed: ${res.statusText}`)
-          }
+        const resData = await res.json()
 
-          const resData = await res.json()
+        // Save to local storage for instant future loads
+        try {
+          localStorage.setItem(`cache_${cacheKey}`, JSON.stringify({
+            data: resData,
+            timestamp: Date.now(),
+            version: '1.0'
+          }))
+        } catch (e) {
+          console.warn('Failed to save to local cache:', e)
+        }
+
+        if (!isBackground) {
           setData(resData)
           setAnalyzing(false)
           setLoading(false)
+        }
 
-        } catch (err: unknown) {
-          console.error("Analysis Error:", err)
-          const message = err instanceof Error ? err.message : "Failed to analyze company"
+        // Return data for background processing
+        return resData
+
+      } catch (err: unknown) {
+        console.error("Analysis Error:", err)
+        const message = err instanceof Error ? err.message : "Failed to analyze company"
+
+        if (!isBackground) {
           setError(message)
           setAnalyzing(false)
           setLoading(false)
         }
-      }
 
-      fetchCompanyData()
+        return null
+      }
     }
-  }, [companyName, db, user, phases, framework])
+
+    // Background refresh function
+    const refreshData = async (isBackground = false) => {
+      await fetchCompanyData(isBackground)
+    }
+
+    // Initial fetch
+    fetchCompanyData()
+
+    // Set up periodic background refresh (every 5 minutes)
+    const refreshInterval = setInterval(() => {
+      refreshData(true)
+    }, 5 * 60 * 1000)
+
+    // Cleanup
+    return () => {
+      clearInterval(refreshInterval)
+    }
+  }, [companyName, phases, framework])
 
 
 
@@ -583,18 +585,35 @@ export default function CompanyPage() {
           {/* ROW 2: Reliability, Sources & Action */}
           <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/5 bg-slate-950/30">
             {/* Reliability */}
-            <div className="p-6 flex items-center justify-between lg:justify-start gap-6 hover:bg-white/5 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                <ShieldCheck className="w-6 h-6 text-amber-500" />
-              </div>
-              <div>
-                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Data Reliability</div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-white tracking-tight">{data.reliability_score || 85}%</span>
-                  <span className="text-xs font-bold text-emerald-500 uppercase px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">High Confidence</span>
+            {data.reliability_score ? (
+              <div className="p-6 flex items-center justify-between lg:justify-start gap-6 hover:bg-white/5 transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                  <ShieldCheck className="w-6 h-6 text-amber-500" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Data Reliability</div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-black text-white tracking-tight">{data.reliability_score}%</span>
+                    <span className={`text-xs font-bold uppercase px-2 py-0.5 rounded border ${data.reliability_score >= 80 ? 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20' :
+                      data.reliability_score >= 60 ? 'text-amber-500 bg-amber-500/10 border-amber-500/20' :
+                        'text-orange-500 bg-orange-500/10 border-orange-500/20'
+                      }`}>
+                      {data.reliability_score >= 80 ? 'High Confidence' : data.reliability_score >= 60 ? 'Moderate' : 'Limited Data'}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="p-6 flex items-center justify-between lg:justify-start gap-6 opacity-40">
+                <div className="w-12 h-12 rounded-xl bg-slate-800/50 border border-white/5 flex items-center justify-center">
+                  <ShieldCheck className="w-6 h-6 text-slate-600" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-1">Data Reliability</div>
+                  <span className="text-sm text-slate-600 font-medium">Calculating...</span>
+                </div>
+              </div>
+            )}
 
             {/* Sources */}
             <div className="p-6 flex items-center justify-around hover:bg-white/5 transition-colors">
@@ -604,7 +623,9 @@ export default function CompanyPage() {
                 </div>
                 <div>
                   <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Gov Records</div>
-                  <div className="text-lg font-black text-white">{data.official_sources_count || 4} <span className="text-sm text-slate-500 font-medium">Verified</span></div>
+                  <div className="text-lg font-black text-white">
+                    {data.official_sources_count ?? data.sources_used?.official_government?.length ?? 0} <span className="text-sm text-slate-500 font-medium">Verified</span>
+                  </div>
                 </div>
               </div>
               <div className="w-px h-8 bg-white/10" />
@@ -614,7 +635,7 @@ export default function CompanyPage() {
                 </div>
                 <div>
                   <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Sources</div>
-                  <div className="text-lg font-black text-white">{data.sources?.length || 12} <span className="text-sm text-slate-500 font-medium">Total</span></div>
+                  <div className="text-lg font-black text-white">{data.sources?.length ?? 0} <span className="text-sm text-slate-500 font-medium">Total</span></div>
                 </div>
               </div>
             </div>
@@ -671,17 +692,8 @@ export default function CompanyPage() {
 
               const evidence = data.key_evidence || [];
 
-              // Pad with placeholders to ensure exactly 2 items
+              // Only show items if we have real evidence
               const displayItems: (KeyEvidence & { _displayImage?: string; _isAbstractVisual?: boolean })[] = evidence.slice(0, 2);
-              while (displayItems.length < 2) {
-                displayItems.push({
-                  claim: "Analysis of visual evidence in progress for this entity.",
-                  source: "EthoScan Verified",
-                  source_url: "#",
-                  source_type: "system",
-                  severity: 3
-                });
-              }
 
               // Helper for deterministic randomness
               const getPseudoRandom = (seed: string) => {
@@ -695,8 +707,8 @@ export default function CompanyPage() {
 
               // Assign unique abstract images based on content hash
               return displayItems.map((item, idx) => {
-                // Use claim text + company name + index as seed to ensure variety
-                const seed = (item.claim || '') + (data.company_name || '') + idx.toString();
+                // Use claim text + company name + reportId + index as seed to ensure uniqueness across reports
+                const seed = (item.claim || '') + (data.company_name || '') + reportId + idx.toString();
                 const imageIndex = getPseudoRandom(seed) % abstractImages.length;
 
                 return {
@@ -714,7 +726,7 @@ export default function CompanyPage() {
                   href={item.source_url || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-[21/9] rounded-[2rem] overflow-hidden shadow-2xl shadow-black/50 border border-white/10 block w-full bg-slate-900"
+                  className="group relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl shadow-black/50 border border-white/10 block bg-slate-900"
                 >
                   {/* Background: Gradient base */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${idx === 0 ? 'from-slate-800 to-slate-950' : 'from-slate-900 to-slate-950'}`} />
@@ -722,15 +734,20 @@ export default function CompanyPage() {
                   {/* Image - always show (either real or AI-generated fallback) */}
                   <img
                     src={item._displayImage}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-110 opacity-60 group-hover:opacity-40"
                     alt={item.claim}
                     loading="lazy"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center'
+                    }}
                     onError={(e) => {
                       // If even the fallback fails, hide the img and show gradient only
                       e.currentTarget.style.display = 'none';
                     }}
                   />
-
 
                   {/* Abstract visual indicator badge */}
                   {item._isAbstractVisual && (
@@ -831,7 +848,7 @@ export default function CompanyPage() {
 
               const displaySummary = item?.one_liner ||
                 (item?.verified_issues ? (item.verified_issues.split('.')[0] + '.') : null) ||
-                "Critical analysis in progress for this dimension...";
+                null;
 
               const displayLinks = (item?.links && item.links.length > 0) ? item.links :
                 (data.key_evidence || [])
@@ -871,21 +888,31 @@ export default function CompanyPage() {
 
                   <div className="p-8 flex flex-col flex-1">
                     {/* QUOTE - CLICKABLE & PREMIUM */}
-                    <a
-                      href={primaryLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block mb-8 group/quote focus:outline-none"
-                    >
-                      <div className="relative p-6 rounded-[1.5rem] bg-white/[0.03] border border-white/5 group-hover/quote:border-amber-500/30 group-hover/quote:bg-white/[0.05] transition-all cursor-pointer">
-                        <div className="absolute top-4 right-4 opacity-0 group-hover/quote:opacity-100 transition-opacity">
-                          <ExternalLink className="w-3 h-3 text-amber-500" />
+                    {displaySummary && (
+                      <a
+                        href={primaryLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block mb-8 group/quote focus:outline-none"
+                      >
+                        <div className="relative p-6 rounded-[1.5rem] bg-white/[0.03] border border-white/5 group-hover/quote:border-amber-500/30 group-hover/quote:bg-white/[0.05] transition-all cursor-pointer">
+                          <div className="absolute top-4 right-4 opacity-0 group-hover/quote:opacity-100 transition-opacity">
+                            <ExternalLink className="w-3 h-3 text-amber-500" />
+                          </div>
+                          <p className="text-slate-300 text-base leading-relaxed font-medium italic relative z-10">
+                            &quot;{displaySummary}&quot;
+                          </p>
                         </div>
-                        <p className="text-slate-300 text-base leading-relaxed font-medium italic relative z-10">
-                          &quot;{displaySummary}&quot;
+                      </a>
+                    )}
+
+                    {!displaySummary && (
+                      <div className="mb-8 p-6 rounded-[1.5rem] bg-white/[0.01] border border-dashed border-white/5 text-center">
+                        <p className="text-slate-600 text-sm font-medium italic">
+                          Analysis data pending for this pillar
                         </p>
                       </div>
-                    </a>
+                    )}
 
                     {/* EVIDENCE LEDGER - SCROLLABLE SOURCES LIST */}
                     <div className="space-y-6 flex-1">

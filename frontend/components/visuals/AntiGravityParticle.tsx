@@ -366,68 +366,7 @@ export const AntiGravityParticle: React.FC<AntiGravityParticleProps> = ({ classN
                 }}
             />
 
-            {/* Animated border effect - Using fixed positioning for viewport edges */}
-            <div className="fixed inset-0 z-50 pointer-events-none" style={{ overflow: 'visible' }}>
-                {/* Right border - Full viewport height */}
-                <div
-                    className="absolute top-0 right-0 w-[2px] h-full animate-pulse"
-                    style={{
-                        background: 'linear-gradient(to bottom, transparent 0%, rgba(59, 130, 246, 0.5) 30%, rgba(147, 51, 234, 0.5) 70%, transparent 100%)'
-                    }}
-                />
 
-                {/* Bottom border - Full viewport width */}
-                <div
-                    className="absolute bottom-0 left-0 w-full h-[2px] animate-pulse"
-                    style={{
-                        background: 'linear-gradient(to right, transparent 0%, rgba(59, 130, 246, 0.5) 30%, rgba(147, 51, 234, 0.5) 70%, transparent 100%)'
-                    }}
-                />
-
-                {/* Left border - Full viewport height */}
-                <div
-                    className="absolute top-0 left-0 w-[2px] h-full animate-pulse"
-                    style={{
-                        background: 'linear-gradient(to bottom, transparent 0%, rgba(147, 51, 234, 0.5) 30%, rgba(59, 130, 246, 0.5) 70%, transparent 100%)',
-                        animationDelay: '-1s'
-                    }}
-                />
-
-                {/* Top border - Full viewport width */}
-                <div
-                    className="absolute top-0 left-0 w-full h-[2px] animate-pulse"
-                    style={{
-                        background: 'linear-gradient(to right, transparent 0%, rgba(147, 51, 234, 0.5) 30%, rgba(59, 130, 246, 0.5) 70%, transparent 100%)',
-                        animationDelay: '-1s'
-                    }}
-                />
-
-                {/* Corner glow accents */}
-                <div className="absolute top-0 right-0 w-16 h-16 opacity-60 animate-pulse"
-                    style={{
-                        background: 'radial-gradient(circle at 100% 0%, rgba(147, 51, 234, 0.4) 0%, transparent 70%)',
-                        animationDelay: '-0.5s'
-                    }}
-                />
-                <div className="absolute bottom-0 right-0 w-16 h-16 opacity-60 animate-pulse"
-                    style={{
-                        background: 'radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.4) 0%, transparent 70%)',
-                        animationDelay: '-1.5s'
-                    }}
-                />
-                <div className="absolute bottom-0 left-0 w-16 h-16 opacity-60 animate-pulse"
-                    style={{
-                        background: 'radial-gradient(circle at 0% 100%, rgba(147, 51, 234, 0.4) 0%, transparent 70%)',
-                        animationDelay: '-2s'
-                    }}
-                />
-                <div className="absolute top-0 left-0 w-16 h-16 opacity-60 animate-pulse"
-                    style={{
-                        background: 'radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.4) 0%, transparent 70%)',
-                        animationDelay: '-2.5s'
-                    }}
-                />
-            </div>
 
             {/* Debug Info Overlay */}
             <div className="absolute bottom-4 right-4 pointer-events-none text-xs text-white/20 font-mono text-right">

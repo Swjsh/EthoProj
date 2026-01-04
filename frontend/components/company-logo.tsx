@@ -1,11 +1,34 @@
 "use client"
 
 import { useMemo } from "react"
+import { cn } from "@/lib/utils"
 
 interface CompanyLogoProps {
     companyName: string
     className?: string
     size?: "sm" | "md" | "lg"
+}
+
+// Map of common companies to their brand colors
+const BRAND_COLORS: Record<string, { bg: string, text: string }> = {
+    "Amazon": { bg: "bg-[#FF9900]", text: "text-black" }, // Amazon Orange
+    "Apple": { bg: "bg-[#000000]", text: "text-white" }, // Apple Black
+    "Tesla": { bg: "bg-[#cc0000]", text: "text-white" }, // Tesla Red
+    "Microsoft": { bg: "bg-[#00A4EF]", text: "text-white" }, // Microsoft Blue
+    "Google": { bg: "bg-[#4285F4]", text: "text-white" }, // Google Blue
+    "Meta": { bg: "bg-[#0668E1]", text: "text-white" }, // Meta Blue
+    "Netflix": { bg: "bg-[#E50914]", text: "text-white" }, // Netflix Red
+    "Starbucks": { bg: "bg-[#00704A]", text: "text-white" }, // Starbucks Green
+    "Nike": { bg: "bg-[#000000]", text: "text-white" }, // Nike Black
+    "Patagonia": { bg: "bg-[#29176E]", text: "text-white" }, // Patagonia Purple/Blue ish
+    "Nestle": { bg: "bg-[#643e1d]", text: "text-white" }, // Nestle Brownish
+    "Home Depot": { bg: "bg-[#F96302]", text: "text-white" }, // Home Depot Orange
+    "Target": { bg: "bg-[#CC0000]", text: "text-white" }, // Target Red
+    "Coca-Cola": { bg: "bg-[#F40009]", text: "text-white" },
+    "Pepsi": { bg: "bg-[#004B93]", text: "text-white" },
+    "Walmart": { bg: "bg-[#0071CE]", text: "text-white" },
+    "Disney": { bg: "bg-[#113CCF]", text: "text-white" },
+    "McDonald's": { bg: "bg-[#FFC72C]", text: "text-black" },
 }
 
 // Generate consistent color from company name (deterministic)
@@ -15,71 +38,62 @@ function stringToColor(str: string): string {
         hash = str.charCodeAt(i) + ((hash << 5) - hash)
     }
     const hue = Math.abs(hash % 360)
-    return `hsl(${hue}, 70%, 45%)`
+    // Darker, more professional saturation/lightness
+    return `hsl(${hue}, 60%, 35%)`
 }
 
-// Generate gradient based on company name
+// Generate gradient based on company name - IMPROVED for less "shiny" look
 function getGradient(companyName: string): string {
+    // Check if we have a brand color
+    const brand = BRAND_COLORS[companyName] || BRAND_COLORS[Object.keys(BRAND_COLORS).find(k => companyName.includes(k)) || ""]
+
+    if (brand) {
+        // For branded companies, return just the background class/value logic is handled in component
+        // This function is kept for backward compat if needed, but we'll largely bypass it
+        return ""
+    }
+
     const color1 = stringToColor(companyName)
     const color2 = stringToColor(companyName + "x")
     return `linear-gradient(135deg, ${color1}, ${color2})`
 }
 
-// Generate abstract geometric pattern
-function getPattern(companyName: string): string {
-    const hash = companyName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-    const patterns = [
-        "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%)",
-        "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)",
-        "linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%)",
-        "radial-gradient(ellipse at top right, rgba(255,255,255,0.1) 0%, transparent 50%)",
-        "conic-gradient(from 45deg at 50% 50%, transparent 0deg, rgba(255,255,255,0.1) 90deg, transparent 180deg)"
-    ]
-    return patterns[hash % patterns.length]
-}
-
 const sizeClasses = {
-    sm: "w-10 h-10 text-sm",
-    md: "w-14 h-14 text-lg",
-    lg: "w-20 h-20 text-2xl",
+    sm: "w-8 h-8 text-xs",
+    md: "w-12 h-12 text-base",
+    lg: "w-16 h-16 text-xl",
 }
 
 export function CompanyLogo({ companyName, className = "", size = "md" }: CompanyLogoProps) {
-    // Memoize calculations
-    const gradient = useMemo(() => getGradient(companyName), [companyName])
-    const pattern = useMemo(() => getPattern(companyName), [companyName])
     const initial = useMemo(() => companyName.charAt(0).toUpperCase(), [companyName])
 
-    // Generate a subtle border color from the company name
-    const borderColor = useMemo(() => {
-        const color = stringToColor(companyName)
-        return color.replace('45%', '60%').replace('70%', '80%')
+    // Check for brand match
+    const brandMatch = useMemo(() => {
+        return BRAND_COLORS[companyName] ||
+            BRAND_COLORS[Object.keys(BRAND_COLORS).find(k => companyName.toLowerCase().includes(k.toLowerCase())) || ""]
     }, [companyName])
+
+    const gradient = useMemo(() => getGradient(companyName), [companyName])
 
     return (
         <div
-            className={`${sizeClasses[size]} ${className} rounded-xl overflow-hidden flex items-center justify-center font-display font-black text-white shadow-lg border-2 relative group transition-all duration-500 hover:scale-105`}
-            style={{
-                background: gradient,
-                borderColor: borderColor,
-                boxShadow: `0 8px 24px -8px ${borderColor}40`
-            }}
+            className={cn(
+                sizeClasses[size],
+                "rounded-lg overflow-hidden flex items-center justify-center font-display font-bold shadow-md relative group transition-all duration-300",
+                brandMatch ? `${brandMatch.bg} ${brandMatch.text}` : "text-white",
+                className
+            )}
+            style={!brandMatch ? { background: gradient } : {}}
         >
-            {/* Abstract pattern overlay */}
-            <div
-                className="absolute inset-0 opacity-30 group-hover:opacity-40 transition-opacity duration-500"
-                style={{ background: pattern }}
-            />
+            {/* Gloss effect - much more subtle now */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-50" />
 
             {/* Company initial */}
-            <span className="relative z-10 drop-shadow-lg filter">
+            <span className="relative z-10 drop-shadow-sm">
                 {initial}
             </span>
-
-            {/* Subtle shine effect on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
     )
 }
 
-export { stringToColor, getGradient, getPattern }
+export { stringToColor, getGradient }

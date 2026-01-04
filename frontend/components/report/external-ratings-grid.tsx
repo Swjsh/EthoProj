@@ -66,7 +66,7 @@ export function ExternalRatingsGrid({ ratings }: { ratings: ExternalRatings }) {
         },
         {
             label: 'B Corp Score',
-            val: ratings.b_corp?.score || '0.0',
+            val: ratings.b_corp?.score || 'N/A',
             url: ratings.b_corp?.url,
             iconType: 'bcorp',
             description: 'Certified B Corporations are verified for social and environmental performance.'

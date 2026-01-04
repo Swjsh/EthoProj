@@ -409,10 +409,10 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                             </div>
                                         </div>
 
-                                        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-4 custom-scrollbar">
-                                            <div className="flex gap-3 items-start pl-2 pr-2">
+                                        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
+                                            <div className="flex gap-2 items-start px-1 pr-1">
                                                 {[0, 1].map((colIndex) => (
-                                                    <div key={colIndex} className="flex-1 flex flex-col gap-3">
+                                                    <div key={colIndex} className="flex-1 flex flex-col gap-3 min-w-0">
                                                         {Object.values(CHANNEL_CONFIGS)
                                                             .filter((_, index) => index % 2 === colIndex)
                                                             .map((phase) => {
@@ -422,7 +422,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                                                 return (
                                                                     <div
                                                                         key={phase.id}
-                                                                        className={`w-[95%] mx-auto rounded-[1.25rem] border transition-all duration-300 overflow-hidden ${isEnabled
+                                                                        className={`w-full rounded-[1.25rem] border transition-all duration-300 overflow-hidden ${isEnabled
                                                                             ? "bg-gradient-to-br from-orange-500/15 via-purple-500/10 to-transparent border-orange-500/40 shadow-[0_0_20px_rgba(245,158,11,0.12)]"
                                                                             : "bg-white/5 border-white/10 hover:border-purple-500/20 hover:bg-white/8"
                                                                             }`}
@@ -486,7 +486,7 @@ export function EnhancedOnboardingTour({ isOpen, onClose }: EnhancedOnboardingTo
                                                                                                 <button
                                                                                                     key={source.id}
                                                                                                     onClick={() => toggleSource(source.id)}
-                                                                                                    className={`flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl transition-all border cursor-pointer group/source ${isSourceEnabled
+                                                                                                    className={`flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl transition-all border cursor-pointer group/source w-full ${isSourceEnabled
                                                                                                         ? "bg-amber-500/20 border-amber-500/40 text-amber-100 shadow-[0_0_10px_rgba(245,158,11,0.08)]"
                                                                                                         : "bg-slate-900/50 border-white/10 text-slate-400 hover:bg-white/10 hover:border-white/20"
                                                                                                         }`}

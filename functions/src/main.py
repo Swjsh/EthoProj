@@ -27,6 +27,7 @@ from security import (
 )
 
 from cache_manager import CacheManager
+from cache_optimizer import CacheOptimizer
 
 # Use project root logs directory (best practice)
 LOGS_DIR = os.path.join(os.path.dirname(__file__), '..', 'logs')
@@ -36,6 +37,16 @@ os.makedirs(LOGS_DIR, exist_ok=True)
 setup_secure_logging(os.path.join(LOGS_DIR, 'app.log'))
 
 logger = logging.getLogger(__name__)
+
+# Global cache optimizer instance
+cache_optimizer = None
+
+def get_cache_optimizer():
+    """Get or create cache optimizer instance"""
+    global cache_optimizer
+    if cache_optimizer is None:
+        cache_optimizer = CacheOptimizer()
+    return cache_optimizer
 
 def main():
     parser = argparse.ArgumentParser(description="Company Ethics Explorer CLI")
@@ -83,16 +94,31 @@ def main():
 
     # CACHE: Check for cached result
     cache_manager = CacheManager()
+    cache_optimizer = get_cache_optimizer()
+    
     if not args.force and not args.template_only:
         cached_result = cache_manager.get(sanitized_company)
         if cached_result:
             print(f"[CACHE] ⚡ Found cached analysis for '{sanitized_company}'")
+            
+            # Record cache hit metrics
+            cache_path = cache_manager._get_cache_path(sanitized_company)
+            if cache_path.exists():
+                load_time = 0.1  # Approximate
+                size_bytes = cache_path.stat().st_size
+                cache_optimizer.record_access(sanitized_company, hit=True, load_time=load_time, size_bytes=size_bytes)
+            
             # Write to logs dir so frontend can read it
             with open(assessment_file, 'w', encoding='utf-8') as f:
                 json.dump(cached_result, f, indent=2, ensure_ascii=False)
             
             print(f"[OK] Rating: {cached_result.get('overall_ethics_rating', 'Unknown')}")
             print(f"     Headline: {cached_result.get('headline_verdict', 'N/A')[:80]}...")
+            
+            # Trigger background cache warming for related companies
+            if len(args.company) > 3:  # Only for substantial company names
+                cache_optimizer.smart_warm_cache([args.company])
+            
             return
 
     if os.path.exists(assessment_file) and not args.force:
@@ -177,6 +203,17 @@ def main():
                 "context_count": len(context),
                 "verification_score": verification['verification_score']
             })
+            
+            # Record cache metrics
+            cache_path = cache_manager._get_cache_path(sanitized_company)
+            if cache_path.exists():
+                size_bytes = cache_path.stat().st_size
+                cache_optimizer.record_access(sanitized_company, hit=False, load_time=0, size_bytes=size_bytes)
+            
+            # Trigger smart cache warming for popular companies
+            # If this company has high verification score, it might be popular
+            if verification['verification_score'] > 70:
+                cache_optimizer.smart_warm_cache([sanitized_company])
             
         except Exception as llm_error:
             error_str = str(llm_error).lower()

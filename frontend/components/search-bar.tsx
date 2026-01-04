@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { Search, Sparkles, TrendingUp } from "lucide-react"
 import { DeepDiveModal } from "./DeepDiveModal"
@@ -14,9 +14,12 @@ export function SearchBar() {
   const router = useRouter()
   const [query, setQuery] = useState("")
   const [isFocused, setIsFocused] = useState(false)
-  const [enabledPhases, setEnabledPhases] = useState<string[]>([])
-  const [journalismSources, setJournalismSources] = useState<string[]>([])
+  const [enabledPhases, setEnabledPhases] = useState<string[]>(() => Object.keys(CHANNEL_CONFIGS))
+  const [journalismSources, setJournalismSources] = useState<string[]>(() => Object.values(CHANNEL_CONFIGS).flatMap(c => c.sources.map(s => s.id)))
   const [framework, setFramework] = useState<EthicalFramework>('balanced')
+
+  // Ref for pre-warm timeout
+  const preWarmTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   // Load saved preferences on mount
   useEffect(() => {
@@ -72,8 +75,64 @@ export function SearchBar() {
       if (framework !== 'balanced') params.append('framework', framework)
 
       const queryString = params.toString() ? `?${params.toString()}` : ""
+
+      // Pre-warm cache for the search query before navigation
+      preWarmCache(query.trim())
+
       router.push(`/company/${encodeURIComponent(query)}${queryString}`)
     }
+  }
+
+  // Cache pre-warming for search queries
+  const preWarmCache = async (companyName: string) => {
+    try {
+      const cacheKey = `${companyName.toLowerCase().replace(/[^a-z0-9]/g, '-')}`
+
+      // Check if already cached
+      const cached = localStorage.getItem(`cache_${cacheKey}`)
+      if (cached) {
+        const entry = JSON.parse(cached)
+        const age = Date.now() - entry.timestamp
+        // Skip if cache is fresh (< 30 minutes)
+        if (age < 30 * 60 * 1000) {
+          console.log(`[PRE-WARM] Cache already fresh for ${companyName}`)
+          return
+        }
+      }
+
+      // Pre-warm cache in background
+      const params = new URLSearchParams()
+      if (framework !== 'balanced') params.append('framework', framework)
+
+      console.log(`[PRE-WARM] Starting cache warm for ${companyName}`)
+      fetch(`/api/analyze?${params.toString()}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company_name: companyName }),
+        priority: 'low'
+      }).then(async (res) => {
+        if (res.ok) {
+          console.log(`[PRE-WARM] Success for ${companyName}`)
+        }
+      }).catch(() => {
+        console.log(`[PRE-WARM] Failed for ${companyName}`)
+      })
+
+    } catch (e) {
+      console.log(`[PRE-WARM] Error for ${companyName}:`, e)
+    }
+  }
+
+  // Pre-warm cache when user hovers over search suggestions
+  const handleSuggestionHover = (companyName: string) => {
+    // Debounce to avoid excessive requests
+    if (preWarmTimeoutRef.current) {
+      clearTimeout(preWarmTimeoutRef.current)
+    }
+
+    preWarmTimeoutRef.current = setTimeout(() => {
+      preWarmCache(companyName)
+    }, 300)
   }
 
   return (
