@@ -1,0 +1,182 @@
+{
+  "company_name": "marcos",
+  "timestamp": "2026-01-04T15:17:47.774719-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "marcos",
+    "sector": "Government",
+    "corporate_persona": "The Public Servant",
+    "overall_ethics_rating": "Positive",
+    "overall_score": 100.0,
+    "ethics_confidence": "High",
+    "reliability_score": 95,
+    "headline_verdict": "Marcos appears to be a government official with no significant ethics violations found in official records.",
+    "human_cost_summary": "There is no evidence of harm to workers, consumers, or communities. Marcos is mentioned in a positive context in relation to law enforcement initiatives.",
+    "risk_metrics": {
+      "severity_impact": 1,
+      "evidence_strength": 100,
+      "sector_benchmark": 80
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "cdp_water": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "sbti": {
+        "status": "Not Available",
+        "url": ""
+      },
+      "know_the_chain": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "chrb": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "sp_global_esg": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "b_corp": {
+        "score": "Not Available",
+        "url": ""
+      },
+      "just_capital": {
+        "rank": "Not Available",
+        "url": ""
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No labor ethics issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "consumer_protection": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No consumer protection issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "communities": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No community issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "environment": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No environmental issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "lobbying_influence": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No lobbying influence issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "security_privacy": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No security or privacy issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      },
+      "supply_chain": {
+        "rating": "Positive",
+        "score": 100,
+        "one_liner": "No supply chain issues found.",
+        "verified_issues": "None",
+        "severity": 1,
+        "links": []
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Marcos is a United States Attorney mentioned in an FTC press release.",
+        "source_type": "government",
+        "source": "https://www.ftc.gov/news-events/news/press-releases/2004/07/ftc-doj-us-attorney-announce-indictment-worldwide-coffee-franchisors",
+        "human_impact": "None",
+        "severity": 1,
+        "certainty": 100,
+        "image_url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "acceptable",
+      "emoji": "✅",
+      "summary": "Marcos appears to be a government official with no significant ethics violations found, making it an acceptable choice.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": false
+    },
+    "unverified_leads": [],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/news-events/news/press-releases/2004/07/ftc-doj-us-attorney-announce-indictment-worldwide-coffee-franchisors"
+      ],
+      "legal_records": [],
+      "investigative_journalism": [],
+      "community_leads": []
+    },
+    "ethics_timeline": [],
+    "learn_more_document_outline": [],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 100.0,
+        "consumer_protection": 100.0,
+        "communities": 100.0,
+        "environment": 100.0,
+        "lobbying_influence": 100.0,
+        "security_privacy": 100.0,
+        "supply_chain": 100.0
+      },
+      "overall_score": 100.0,
+      "raw_overall_score": 90,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 90,
+    "official_sources_count": 3,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

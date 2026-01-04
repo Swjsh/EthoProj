@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ArrowRight, Globe } from "lucide-react"
+import { Globe } from "lucide-react"
 import { CompanyLogo } from "./company-logo"
 import Link from "next/link"
 import SpotlightCard from "./visuals/SpotlightCard"
@@ -209,7 +209,7 @@ export function CompanyTiles() {
             href={`/company/${encodeURIComponent(company.name)}`}
             className="group relative"
           >
-            <SpotlightCard className="h-[260px] rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900/95 via-slate-800/90 to-slate-900/95 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1 backdrop-blur-md">
+            <SpotlightCard className="h-[200px] rounded-2xl overflow-hidden bg-slate-950 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1">
 
               {/* Subtle background glow */}
               <div className="absolute inset-0 opacity-20">
@@ -219,37 +219,52 @@ export function CompanyTiles() {
               {/* Grid pattern overlay */}
               <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-60" />
 
-              {/* Top section: Logo and Score */}
-              <div className="relative p-4 flex justify-between items-start">
-                <CompanyLogo
-                  companyName={company.name}
-                  size="lg"
-                  className="relative z-10 group-hover:scale-110 transition-transform duration-500"
-                />
+              {/* Header Section: Logo and Score - Distinct Header */}
+              <div className="relative bg-[#0B0F17] border-b border-white/5 h-[60px] flex items-center">
+                <div className="px-5 w-full flex justify-between items-center">
+                  <CompanyLogo
+                    companyName={company.name}
+                    size="md"
+                    className="relative z-10 group-hover:scale-105 transition-transform duration-500"
+                  />
 
-                {/* Score Badge */}
-                <div
-                  className={cn(
-                    "relative z-10 transition-all duration-300 group-hover:scale-105 cursor-help",
-                  )}
-                  title="Experimental Metric: AI-generated estimation based on public data."
-                >
-                  <div className={cn(
-                    "px-3 py-1.5 rounded-xl border backdrop-blur-xl flex items-baseline gap-1",
-                    company.rating === 'Positive' ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' :
-                      company.rating === 'Negative' ? 'bg-rose-500/15 border-rose-500/30 text-rose-400' :
-                        'bg-amber-500/15 border-amber-500/30 text-amber-400'
-                  )}>
-                    <span className="text-xl font-black tracking-tight leading-none">{company.score}</span>
-                    <span className="text-[9px] uppercase font-bold tracking-wider opacity-60">/100</span>
+                  {/* Score Badge */}
+                  <div
+                    className={cn(
+                      "relative z-10 flex items-center gap-3",
+                    )}
+                    title="Experimental Metric: AI-generated estimation based on public data."
+                  >
+                    <div className="flex items-center gap-2">
+                      {/* Colored Dot */}
+                      <div className={cn(
+                        "w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.5)]",
+                        company.rating === 'Positive' ? 'bg-emerald-500 shadow-emerald-500/50' :
+                          company.rating === 'Negative' ? 'bg-rose-500 shadow-rose-500/50' :
+                            'bg-amber-500 shadow-amber-500/50'
+                      )} />
+
+                      {/* Score Number */}
+                      <span className={cn(
+                        "text-lg font-black tracking-tight leading-none",
+                        company.rating === 'Positive' ? 'text-emerald-400' :
+                          company.rating === 'Negative' ? 'text-rose-400' :
+                            'text-amber-400'
+                      )}>{company.score}</span>
+                    </div>
+
+                    {/* Label */}
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none pt-0.5">
+                      Ethical<br />Score
+                    </span>
                   </div>
                 </div>
               </div>
 
               {/* Content Body */}
-              <div className="px-4 pb-4 flex-1 flex flex-col relative z-20">
+              <div className="px-4 py-3.5 flex-1 flex flex-col relative z-20">
                 {/* Company Name */}
-                <h4 className="text-lg font-display font-black text-white mb-1.5 tracking-tight group-hover:text-amber-500 transition-colors">
+                <h4 className="text-lg font-display font-black text-white mb-2 tracking-tight group-hover:text-amber-400 transition-colors">
                   {company.name}
                 </h4>
 
@@ -264,25 +279,18 @@ export function CompanyTiles() {
                 </div>
 
                 {/* Description */}
-                <p className="text-[13px] text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mb-3">
+                <p className="text-[13px] text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mb-4">
                   {company.description}
                 </p>
 
                 {/* Tags */}
                 {company.tags && company.tags.length > 0 && (
-                  <div className="mt-auto flex flex-wrap gap-1.5">
-                    {company.tags.slice(0, 2).map((tag, i) => (
-                      <span key={i} className="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-white/5 text-slate-400 border border-white/5 group-hover:border-amber-500/10 group-hover:text-slate-300 transition-all duration-300">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="mt-auto">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-slate-400 border border-white/5 group-hover:border-amber-500/20 group-hover:text-slate-300 transition-all duration-300">
+                      {company.tags[0]}
+                    </span>
                   </div>
                 )}
-
-                {/* Arrow indicator on hover */}
-                <div className="mt-2 flex items-center justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <ArrowRight className="w-4 h-4 text-amber-500 translate-x-1 group-hover:translate-x-2 transition-transform" />
-                </div>
               </div>
 
             </SpotlightCard>

@@ -19,6 +19,7 @@ import SpotlightCard from "@/components/visuals/SpotlightCard"
 import { ReportLoadingScreen } from "@/components/ReportLoadingScreen"
 import HeroParticle from "@/components/visuals/HeroParticle"
 import { List2 } from "@/components/ui/list-2"
+import { LegalDisclaimer } from "@/components/LegalDisclaimer"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // EthoScan Premium Company Report Page
@@ -663,6 +664,9 @@ export default function CompanyPage() {
                 "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80", // AI brain visualization
                 "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80", // Server room
                 "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80", // Analytics dashboard
+                "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80", // Cyber grid
+                "https://images.unsplash.com/photo-1531297461136-82lw9z2x3b89?auto=format&fit=crop&w=1200&q=80", // AI chip
+                "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1200&q=80", // Tech lab
               ];
 
               const evidence = data.key_evidence || [];
@@ -679,12 +683,28 @@ export default function CompanyPage() {
                 });
               }
 
-              // ALWAYS use abstract images - never scraped content for legal safety
-              return displayItems.map((item, idx) => ({
-                ...item,
-                _displayImage: abstractImages[idx % abstractImages.length],
-                _isAbstractVisual: true // Flag that this is an abstract visual representation
-              }));
+              // Helper for deterministic randomness
+              const getPseudoRandom = (seed: string) => {
+                let hash = 0;
+                for (let i = 0; i < seed.length; i++) {
+                  hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+                  hash |= 0;
+                }
+                return Math.abs(hash);
+              };
+
+              // Assign unique abstract images based on content hash
+              return displayItems.map((item, idx) => {
+                // Use claim text + company name + index as seed to ensure variety
+                const seed = (item.claim || '') + (data.company_name || '') + idx.toString();
+                const imageIndex = getPseudoRandom(seed) % abstractImages.length;
+
+                return {
+                  ...item,
+                  _displayImage: abstractImages[imageIndex],
+                  _isAbstractVisual: true // Flag that this is an abstract visual representation
+                };
+              });
             })().map((item, idx) => {
               const severityStyle = item.severity && item.severity >= 4 ? 'bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.5)]' : 'bg-amber-500';
 
@@ -694,7 +714,7 @@ export default function CompanyPage() {
                   href={item.source_url || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-[21/9] rounded-[2rem] overflow-hidden shadow-2xl shadow-black/50 border border-white/10 block bg-slate-900"
+                  className="group relative aspect-[21/9] rounded-[2rem] overflow-hidden shadow-2xl shadow-black/50 border border-white/10 block w-full bg-slate-900"
                 >
                   {/* Background: Gradient base */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${idx === 0 ? 'from-slate-800 to-slate-950' : 'from-slate-900 to-slate-950'}`} />
@@ -704,6 +724,7 @@ export default function CompanyPage() {
                     src={item._displayImage}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-60 group-hover:opacity-40"
                     alt={item.claim}
+                    loading="lazy"
                     onError={(e) => {
                       // If even the fallback fails, hide the img and show gradient only
                       e.currentTarget.style.display = 'none';
@@ -1000,6 +1021,11 @@ export default function CompanyPage() {
               <LiveRiskPanel metrics={data.risk_metrics as any} />
             )}
           </div>
+        </div>
+
+        {/* Legal Disclaimer */}
+        <div className="max-w-7xl mx-auto px-6 mb-12">
+          <LegalDisclaimer />
         </div>
       </main>
     </div>

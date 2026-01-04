@@ -40,6 +40,7 @@ export const metadata: Metadata = {
 }
 
 import { AuthProvider } from "@/context/AuthContext"
+import { FooterLegalDisclaimer } from "@/components/LegalDisclaimer"
 
 export default function RootLayout({
   children,
@@ -51,6 +52,7 @@ export default function RootLayout({
       <body className={`${spaceGrotesk.variable} ${inter.variable} font-sans antialiased bg-slate-950 text-slate-100`} suppressHydrationWarning>
         <AuthProvider>
           {children}
+          <FooterLegalDisclaimer />
         </AuthProvider>
         <Analytics />
       </body>

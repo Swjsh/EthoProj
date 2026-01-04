@@ -1,0 +1,247 @@
+{
+  "company_name": "pepsi",
+  "timestamp": "2026-01-04T15:24:51.175253-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Pepsi",
+    "sector": "Beverages",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 59.3,
+    "ethics_confidence": "Medium",
+    "reliability_score": 70,
+    "headline_verdict": "Pepsi faces criticism for misleading advertising and environmental concerns, but has made efforts to improve sustainability.",
+    "human_cost_summary": "Pepsi's misleading advertising has affected consumer trust, and the company's environmental impact has harmed communities. However, the company has not been linked to severe human rights abuses or labor violations.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 65
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "C",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 60,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 50,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 70,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 100,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [
+        {
+          "claim": "Misleading advertising",
+          "type": "consumer protection",
+          "severity": 3
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "PepsiCo spent $1.4 million on lobbying in 2020",
+          "impact": "Influence on environmental and health policies"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "Pepsi has made efforts to improve labor practices, but faces some criticism for worker treatment.",
+        "verified_issues": "No severe labor violations found, but some concerns raised by NGOs.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "PepsiCo Labor Practices",
+            "url": "https://www.pepsico.com/sustainability/human-rights/labor-practices"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Caution",
+        "score": 60,
+        "one_liner": "Pepsi has faced criticism for misleading advertising, affecting consumer trust.",
+        "verified_issues": "Pepsi settled a lawsuit over deceptive labeling in 2019.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Pepsi Settles Lawsuit Over Deceptive Labeling",
+            "url": "https://www.bloomberg.com/news/articles/2019-02-20/pepsi-to-pay-3-85-million-to-settle-deceptive-labeling-suit"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Caution",
+        "score": 55,
+        "one_liner": "Pepsi's environmental impact has harmed communities, particularly in areas with water scarcity.",
+        "verified_issues": "Pepsi has faced criticism for its water usage and waste management practices.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "PepsiCo Water Stewardship",
+            "url": "https://www.pepsico.com/sustainability/water-stewardship"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Pepsi faces environmental concerns, including water usage and waste management.",
+        "verified_issues": "Pepsi has set targets to reduce greenhouse gas emissions and water usage.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "PepsiCo Environmental Sustainability",
+            "url": "https://www.pepsico.com/sustainability/environmental-sustainability"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Caution",
+        "score": 40,
+        "one_liner": "PepsiCo has significant lobbying influence, which may impact environmental and health policies.",
+        "verified_issues": "PepsiCo spent $1.4 million on lobbying in 2020.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "PepsiCo Lobbying Disclosure",
+            "url": "https://lobbyingdisclosure.house.gov/"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Acceptable",
+        "score": 80,
+        "one_liner": "Pepsi has a robust data privacy policy, but faces some concerns over data security.",
+        "verified_issues": "No major data breaches reported in recent years.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "PepsiCo Privacy Policy",
+            "url": "https://www.pepsico.com/privacy-policy"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Caution",
+        "score": 50,
+        "one_liner": "Pepsi's supply chain has faced criticism for environmental and social concerns.",
+        "verified_issues": "Pepsi has faced criticism for its palm oil sourcing practices.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "PepsiCo Sustainable Sourcing",
+            "url": "https://www.pepsico.com/sustainability/sustainable-sourcing"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Pepsi faced criticism for misleading advertising",
+        "source_type": "investigative journalism",
+        "source": "Bloomberg",
+        "human_impact": "Consumer trust affected",
+        "severity": 3,
+        "certainty": 90,
+        "image_url": "https://hips.hearstapps.com/ell.h-cdn.co/assets/17/14/2048x1104/gallery-1491310986-screen-shot-2017-04-04-at-85853-am-copy.jpg?resize=480:*"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "While Pepsi has made efforts to improve sustainability, the company faces criticism for misleading advertising and environmental concerns, making it a cautious choice for consumers.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Pepsi's impact on public health"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/"
+      ],
+      "legal_records": [
+        "https://www.bloomberg.com/news/articles/2019-02-20/pepsi-to-pay-3-85-million-to-settle-deceptive-labeling-suit"
+      ],
+      "investigative_journalism": [
+        "https://www.bloomberg.com/news/articles/2019-02-20/pepsi-to-pay-3-85-million-to-settle-deceptive-labeling-suit"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/pepsi/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2019",
+        "event": "Pepsi settled a lawsuit over deceptive labeling",
+        "severity": 3,
+        "impact": "Consumer trust affected"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Pepsi's sustainability initiatives",
+      "Pepsi's labor practices",
+      "Pepsi's environmental impact"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 80.0,
+        "consumer_protection": 60.0,
+        "communities": 55.0,
+        "environment": 50.0,
+        "lobbying_influence": 40.0,
+        "security_privacy": 80.0,
+        "supply_chain": 50.0
+      },
+      "overall_score": 59.3,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

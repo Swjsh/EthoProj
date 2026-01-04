@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useCallback } from "react"
+import { useMemo } from "react"
 
 interface CompanyLogoProps {
     companyName: string
@@ -8,130 +8,78 @@ interface CompanyLogoProps {
     size?: "sm" | "md" | "lg"
 }
 
-// Map company names to their domains for logo lookup
-const knownDomains: Record<string, string> = {
-    "patagonia": "patagonia.com",
-    "tesla": "tesla.com",
-    "nike": "nike.com",
-    "starbucks": "starbucks.com",
-    "amazon": "amazon.com",
-    "walmart": "walmart.com",
-    "apple": "apple.com",
-    "nestle": "nestle.com",
-    "google": "google.com",
-    "microsoft": "microsoft.com",
-    "meta": "meta.com",
-    "facebook": "facebook.com",
-    "twitter": "twitter.com",
-    "x": "x.com",
-    "coca-cola": "coca-cola.com",
-    "pepsi": "pepsi.com",
-    "mcdonald's": "mcdonalds.com",
-    "mcdonalds": "mcdonalds.com",
-    "disney": "disney.com",
-    "shell": "shell.com",
-    "exxon": "exxonmobil.com",
-    "chevron": "chevron.com",
-    "bp": "bp.com",
-    "volkswagen": "vw.com",
-    "toyota": "toyota.com",
-    "ford": "ford.com",
-    "general motors": "gm.com",
-    "gm": "gm.com",
-    "samsung": "samsung.com",
-    "sony": "sony.com",
-    "lg": "lg.com",
-    "adidas": "adidas.com",
-    "unilever": "unilever.com",
-    "procter & gamble": "pg.com",
-    "johnson & johnson": "jnj.com",
-    "pfizer": "pfizer.com",
-    "moderna": "modernatx.com",
-    "uber": "uber.com",
-    "lyft": "lyft.com",
-    "airbnb": "airbnb.com",
-    "netflix": "netflix.com",
-    "spotify": "spotify.com",
-    "exxonmobil": "exxonmobil.com",
-    "ugg": "ugg.com",
-    "lowes": "lowes.com",
-    "sephora": "sephora.com",
-}
-
-// Get domain for a company name
-function getDomain(companyName: string): string {
-    const normalized = companyName.toLowerCase().trim()
-
-    // Check known domains first
-    if (knownDomains[normalized]) {
-        return knownDomains[normalized]
+// Generate consistent color from company name (deterministic)
+function stringToColor(str: string): string {
+    let hash = 0
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash)
     }
-
-    // Fallback: guess domain from company name
-    const cleaned = normalized
-        .replace(/[^a-z0-9]/g, "") // Remove special chars
-    return `${cleaned}.com`
+    const hue = Math.abs(hash % 360)
+    return `hsl(${hue}, 70%, 45%)`
 }
 
-// Multiple logo sources with fallbacks
-function getLogoUrls(domain: string): string[] {
-    return [
-        // Clearbit (best for transparent logos)
-        `https://logo.clearbit.com/${domain}`,
-        // DuckDuckGo icons (good fallback)
-        `https://icons.duckduckgo.com/ip3/${domain}.ico`,
-        // Google's favicon service (failsafe, but often has white backgrounds)
-        `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+// Generate gradient based on company name
+function getGradient(companyName: string): string {
+    const color1 = stringToColor(companyName)
+    const color2 = stringToColor(companyName + "x")
+    return `linear-gradient(135deg, ${color1}, ${color2})`
+}
+
+// Generate abstract geometric pattern
+function getPattern(companyName: string): string {
+    const hash = companyName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
+    const patterns = [
+        "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%)",
+        "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)",
+        "linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%)",
+        "radial-gradient(ellipse at top right, rgba(255,255,255,0.1) 0%, transparent 50%)",
+        "conic-gradient(from 45deg at 50% 50%, transparent 0deg, rgba(255,255,255,0.1) 90deg, transparent 180deg)"
     ]
+    return patterns[hash % patterns.length]
 }
 
 const sizeClasses = {
-    sm: "w-10 h-10",
-    md: "w-14 h-14",
-    lg: "w-20 h-20",
+    sm: "w-10 h-10 text-sm",
+    md: "w-14 h-14 text-lg",
+    lg: "w-20 h-20 text-2xl",
 }
 
 export function CompanyLogo({ companyName, className = "", size = "md" }: CompanyLogoProps) {
-    const [currentUrlIndex, setCurrentUrlIndex] = useState(0)
-    const [failed, setFailed] = useState(false)
+    // Memoize calculations
+    const gradient = useMemo(() => getGradient(companyName), [companyName])
+    const pattern = useMemo(() => getPattern(companyName), [companyName])
+    const initial = useMemo(() => companyName.charAt(0).toUpperCase(), [companyName])
 
-    // Memoize domain and URLs to prevent re-creation on each render
-    const domain = useMemo(() => getDomain(companyName), [companyName])
-    const logoUrls = useMemo(() => getLogoUrls(domain), [domain])
-
-    // useCallback to prevent error handler from causing re-renders
-    const handleError = useCallback(() => {
-        setCurrentUrlIndex(prev => {
-            if (prev < logoUrls.length - 1) {
-                return prev + 1
-            } else {
-                setFailed(true)
-                return prev
-            }
-        })
-    }, [logoUrls.length])
-
-    if (failed) {
-        // Fallback: show company initial
-        return (
-            <div
-                className={`${sizeClasses[size]} rounded-xl flex items-center justify-center text-2xl font-display font-black bg-amber-500/20 border-2 border-amber-500/40 text-amber-400 ${className}`}
-            >
-                {companyName.charAt(0).toUpperCase()}
-            </div>
-        )
-    }
+    // Generate a subtle border color from the company name
+    const borderColor = useMemo(() => {
+        const color = stringToColor(companyName)
+        return color.replace('45%', '60%').replace('70%', '80%')
+    }, [companyName])
 
     return (
-        <div className={`${sizeClasses[size]} rounded-2xl overflow-hidden flex items-center justify-center bg-white/[0.03] border border-white/10 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)] group-hover:border-amber-500/30 transition-all duration-500 ${className}`}>
-            <img
-                src={logoUrls[currentUrlIndex]}
-                alt={`${companyName} logo`}
-                className="w-[85%] h-[85%] object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
-                onError={handleError}
+        <div
+            className={`${sizeClasses[size]} ${className} rounded-xl overflow-hidden flex items-center justify-center font-display font-black text-white shadow-lg border-2 relative group transition-all duration-500 hover:scale-105`}
+            style={{
+                background: gradient,
+                borderColor: borderColor,
+                boxShadow: `0 8px 24px -8px ${borderColor}40`
+            }}
+        >
+            {/* Abstract pattern overlay */}
+            <div
+                className="absolute inset-0 opacity-30 group-hover:opacity-40 transition-opacity duration-500"
+                style={{ background: pattern }}
             />
+
+            {/* Company initial */}
+            <span className="relative z-10 drop-shadow-lg filter">
+                {initial}
+            </span>
+
+            {/* Subtle shine effect on hover */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
     )
 }
 
-export { getDomain, getLogoUrls }
+export { stringToColor, getGradient, getPattern }

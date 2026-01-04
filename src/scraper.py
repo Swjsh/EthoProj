@@ -103,8 +103,7 @@ TIER_4_BUSINESS = [
 ]
 
 TIER_5_COMMUNITY = [
-    'reddit.com', 'quora.com', 'trustpilot.com', 'glassdoor.com',
-    'indeed.com', 'bbb.org'
+    'reddit.com', 'quora.com', 'indeed.com', 'bbb.org'
 ]
 
 
@@ -264,7 +263,6 @@ def search_company(company_name: str, max_results: int = 25, fast_mode: bool = T
     # PHASE 7: WORKPLACE CULTURE & SATISFACTION
     # ═══════════════════════════════════════════════════════════════════
     culture_queries = [
-        f'site:glassdoor.com "{company_name}" reviews ethics',
         f'site:indeed.com "{company_name}" employee problems',
         f'site:reddit.com "{company_name}" working conditions',
         f'"{company_name}" union busting labor disputes',
@@ -455,7 +453,7 @@ def get_source_type(url: str) -> str:
         return 'investigative_journalism'
     if any(d in url_lower for d in ['bloomberg', 'forbes', 'wsj', 'ft.com', 'businessinsider', 'cnbc']):
         return 'business_news'
-    if any(d in url_lower for d in ['glassdoor', 'indeed', 'trustpilot', 'bbb.org']):
+    if any(d in url_lower for d in ['indeed', 'bbb.org']):
         return 'reviews_ratings'
     return 'web_source'
 

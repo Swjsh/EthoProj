@@ -258,9 +258,20 @@ export default function LandingPage() {
                     </div>
                 </div>
 
-                {/* Floating Disclaimer - Bottom Left Corner */}
-                <div className="absolute bottom-4 left-4 z-20 text-[10px] text-neutral-600 max-w-xs pointer-events-auto">
-                    <span className="opacity-60">Demo Only • AI-Generated Data • Not Financial Advice</span>
+                {/* Legal Disclaimer - Bottom Left Corner */}
+                <div className="absolute bottom-4 left-4 z-20 text-[10px] text-neutral-400 max-w-xs pointer-events-auto bg-black/60 backdrop-blur-sm p-3 rounded-lg border border-white/10">
+                    <div className="font-bold text-neutral-300 mb-1">⚠️ Legal Notice</div>
+                    <ul className="space-y-0.5 opacity-80">
+                        <li>• Independent research tool</li>
+                        <li>• Abstract logos (not official trademarks)</li>
+                        <li>• Public data only</li>
+                        <li>• Not professional advice</li>
+                    </ul>
+                    <div className="mt-2 pt-2 border-t border-white/10 flex gap-2">
+                        <a href="/legal/terms" className="hover:text-amber-400 transition-colors">Terms</a>
+                        <span>•</span>
+                        <a href="/legal/privacy" className="hover:text-amber-400 transition-colors">Privacy</a>
+                    </div>
                 </div>
 
                 {/* Bottom gradient fade */}
