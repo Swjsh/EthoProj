@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: ethoscan-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:8080
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+      # In production, this should point to the domain or reverse proxy
+      # On Hetzner, usually Nginx listens on 80/443 and proxies to 3000
+    depends_on:
+      - backend
+    networks:
+      - ethoscan-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: ethoscan-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - PORT=8080
+      # Google Credentials must be mounted if using Firestore
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/service-account.json
+    volumes:
+      # Mount the service account key (user must provide this safely)
+      - ./service-account.json:/app/service-account.json:ro
+    networks:
+      - ethoscan-network
+
+networks:
+  ethoscan-network:
+    driver: bridge

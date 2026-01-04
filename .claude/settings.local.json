@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx kill-port:*)",
+      "Bash(python:*)",
+      "Bash(set GROQ_API_KEY=)",
+      "Bash(venv\\Scripts\\activate:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(node:*)",
+      "Skill(ralph-wiggum:help)",
+      "Skill(ralph-wiggum:help:*)",
+      "Skill(ralph-wiggum:ralph-loop)",
+      "Skill(ralph-wiggum:ralph-loop:*)",
+      "Bash(pip install:*)",
+      "Bash(bash:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run build:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(dir:*)"
+    ],
+    "deny": []
+  }
+}

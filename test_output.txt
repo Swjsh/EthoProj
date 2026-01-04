@@ -1,0 +1,44 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.9, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\jackw\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jackw\Desktop\EthoScan
+plugins: anyio-4.12.0
+collecting ... collected 4 items
+
+tests/test_scraper.py::TestScraper::test_fetch_full_content_no_content FAILED [ 25%]
+tests/test_scraper.py::TestScraper::test_fetch_full_content_success FAILED [ 50%]
+tests/test_scraper.py::TestScraper::test_scrape_context_flow PASSED      [ 75%]
+tests/test_scraper.py::TestScraper::test_search_company_success FAILED   [100%]
+
+================================== FAILURES ===================================
+_______________ TestScraper.test_fetch_full_content_no_content ________________
+tests\test_scraper.py:75: in test_fetch_full_content_no_content
+    self.assertIsNone(result)
+E   AssertionError: {'text': <MagicMock name='trafilatura.bare_extraction().text.__getitem__()' id='2906722112512'>, 'image': <MagicMock name='trafilatura.bare_extraction().image' id='2906722112848'>, 'sitename': <MagicMock name='trafilatura.bare_extraction().sitename' id='2906722113184'>, 'date': <MagicMock name='trafilatura.bare_extraction().date' id='2906722113520'>} is not None
+_________________ TestScraper.test_fetch_full_content_success _________________
+tests\test_scraper.py:57: in test_fetch_full_content_success
+    self.assertIsInstance(result, str)
+E   AssertionError: {'text': <MagicMock name='trafilatura.bare_extraction().text.__getitem__()' id='2906722119904'>, 'image': <MagicMock name='trafilatura.bare_extraction().image' id='2906722120240'>, 'sitename': <MagicMock name='trafilatura.bare_extraction().sitename' id='2906722120576'>, 'date': <MagicMock name='trafilatura.bare_extraction().date' id='2906722120912'>} is not an instance of <class 'str'>
+___________________ TestScraper.test_search_company_success ___________________
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:1423: in patched
+    with self.decoration_helper(patched,
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:1405: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:530: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:1497: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.2544.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py:1467: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'scraper' from 'C:\\Users\\jackw\\Desktop\\EthoScan\\src\\scraper.py'> does not have the attribute 'DDGS'
+=========================== short test summary info ===========================
+FAILED tests/test_scraper.py::TestScraper::test_fetch_full_content_no_content
+FAILED tests/test_scraper.py::TestScraper::test_fetch_full_content_success - ...
+FAILED tests/test_scraper.py::TestScraper::test_search_company_success - Attr...
+========================= 3 failed, 1 passed in 0.41s =========================

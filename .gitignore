@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build
+.next/
+frontend/.next/
+out/
+dist/
+
+# Logs (keep assessment data, ignore raw logs)
+*.log
+
+# Vault (sensitive/personal data)
+vault/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# Backup files
+*.backup.*
+*.backup
+*.bak
+*.old
+*~

@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1633336/000119312519287394/d825795d10q.htm",
+      "title": "10-Q - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1633336/000119312518161000/d585546d10q.htm",
+      "title": "10-Q - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1633336/000119312519083496/d694158d10k.htm",
+      "title": "10-K - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2025.04.04-Overview-Healthcare.pdf",
+      "title": "OVERVIEW OF FTC ACTIONS IN HEALTH CARE SERVICES AND PRODUCTS",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/advertising-marketing/health-claims",
+      "title": "Health Claims | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/reports/annual-highlights-2020/enforcement",
+      "title": "Enforcement | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-ct/pr/healthcare-company-and-lab-pay-845k-resolve-federal-and-state-false-claims-act",
+      "title": "District of Connecticut | Healthcare Company and Lab Pay $845K to Resolve Federal and State False Claims Act Allegations | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-wdwa/pr/doj-settles-false-claims-act-allegations-against-drug-testing-lab-operations-tacoma-and",
+      "title": "Western District of Washington | DOJ settles False Claims Act allegations against drug testing lab with operations in Tacoma and Denver | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/opa/pr/endo-pharmaceuticals-and-endo-health-solutions-pay-1927-million-resolve-criminal-and-civil",
+      "title": "Office of Public Affairs | Endo Pharmaceuticals and Endo Health Solutions to Pay $192.7 Million to Resolve Criminal and Civil Liability Relating to Marketing of Prescription Drug Lidoderm for Unapproved Uses | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 5,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

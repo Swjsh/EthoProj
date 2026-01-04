@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1005607/000100560715000009/xslForm13F_X01/inftable.xml",
+      "title": "SEC FORM 13-F Information Table",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1005607/000100560715000007/xslForm13F_X01/inftable.xml",
+      "title": "SEC FORM 13-F Information Table",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1009022/000100902215000008/xslForm13F_X01/imva.xml",
+      "title": "SEC FORM 13-F Information Table",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/comment/2720",
+      "title": "FTC says NetSpend decked consumers with deceptive claims for...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/reports/annual-highlights-2017/enforcement",
+      "title": "Enforcement | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/enforcement-policy-statement-us-origin-claims",
+      "title": "Enforcement Policy Statement on U.S. Origin Claims | Federal",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/opa/pr/court-sides-justice-department-stopping-michigan-shutting-down-critical-international",
+      "title": "Office of Public Affairs | Court Sides with Justice Department",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/opa/pr/justice-department-files-complaint-against-state-texas-illegally-placing-floating-buoy",
+      "title": "Office of Public Affairs | Justice Department Files Complaint",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/opa/pr/justice-department-ensures-jeffrey-and-lauren-lowe-are-permanently-prohibited-exhibiting",
+      "title": "Office of Public Affairs | Justice Department Ensures Jeffrey",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 0,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

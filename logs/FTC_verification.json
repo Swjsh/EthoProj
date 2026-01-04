@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-21052",
+      "title": "SEC.gov | FTC Capital Markets, Inc., FTC Emerging Markets, Inc. also d/b/a FTC Group, Guillermo David Clamens and Lina Lopez a/k/a Nazly Cucunuba Lopez",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1828161/000114036121010337/nt10018987x5_ex21-1.htm",
+      "title": "Sec",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1828161/000000000022007066/filename1.pdf",
+      "title": "United States securities and exchange commission logo July 1, 2022 Jacob Wolf",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/enforcement",
+      "title": "Enforcement | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/about-ftc/bureaus-offices/bureau-consumer-protection/our-divisions/division-enforcement",
+      "title": "Division of Enforcement | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/about-ftc/mission/enforcement-authority",
+      "title": "A Brief Overview of the Federal Trade Commission's Investigative, Law Enforcement, and Rulemaking Authority",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-ndal/pr/ftc-takes-action-against-alabama-operators-copycat-military-websites",
+      "title": "Northern District of Alabama | FTC Takes Action against Alabama",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/opa/pr/justice-department-and-ftc-update-guidance-reinforces-parties-preservation-obligations",
+      "title": "Office of Public Affairs | Justice Department and the FTC",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archives/opa/pr/justice-department-and-ftc-file-suit-stop-deceptive-marketing-nasal-spray-product-advertised",
+      "title": "Office of Public Affairs | Justice Department and FTC File Suit",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 4,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

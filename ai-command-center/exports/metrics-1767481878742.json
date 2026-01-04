@@ -1,0 +1,22 @@
+{
+  "tokenHistory": [],
+  "efficiencyHistory": [],
+  "currentTokenUsage": {
+    "used": 0,
+    "remaining": 200000,
+    "total": 200000,
+    "percentage": 0
+  },
+  "trends": {
+    "last7Days": {
+      "totalTokens": 0,
+      "tasksCompleted": 0,
+      "averageEfficiency": 0
+    },
+    "last24Hours": {
+      "totalTokens": 0,
+      "tasksCompleted": 0,
+      "averageEfficiency": 0
+    }
+  }
+}

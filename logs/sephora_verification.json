@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/912242/000104746907001438/a2175451z10-k.htm",
+      "title": "sec.gov/Archives/edgar/data/912242/000104746907001438/a2175451z10-k.htm",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1819584/000121390021009217/ea135643-425_tortoise2.htm",
+      "title": "sec.gov/Archives/edgar/data/1819584/000121390021009217/ea135643-425_tortoise2.htm",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1517137/000119380525000113/prec14a06297362_02032025.htm",
+      "title": "sec.gov/Archives/edgar/data/1517137/000119380525000113/prec14a06297362_02032025.htm",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2020/11/ftc-approves-final-consent-agreement-sunday-riley-modern-skincare-llc",
+      "title": "FTC Approves Final Consent Agreement with Sunday Riley Modern Skincare ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2019/10/devumi-owner-ceo-settle-ftc-charges-they-sold-fake-indicators-social-media-influence-cosmetics-firm",
+      "title": "Devumi, Owner and CEO Settle FTC Charges They Sold Fake Indicators of ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/system/files/documents/cases/final_rchopra_sunday_riley_statement_dated_11.6.pdf",
+      "title": "PDF Statement of Commissioner Rohit Chopra Joined by Commissioner Rebecca ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/",
+      "title": "Department of Justice | Homepage | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/epstein/doj-disclosures/data-set-5-files",
+      "title": "Department of Justice | Data Set 5 Files | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/ovw/sexual-assault-services-formula-grant-program-sasp",
+      "title": "Office on Violence Against Women (OVW) | Sexual Assault Services Formula Grant Program (SASP) | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 1,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

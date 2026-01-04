@@ -1,0 +1,178 @@
+{
+  "company_name": "Microsoft",
+  "sector": "Technology",
+  "corporate_persona": "The Growth Maximizer",
+  "overall_ethics_rating": "Mixed",
+  "overall_score": 60,
+  "ethics_confidence": "Medium",
+  "reliability_score": 70,
+  "headline_verdict": "Microsoft's ethics record is mixed, with both positive and negative findings.",
+  "human_cost_summary": "Microsoft has faced allegations of complicity in censorship practices in China, and its cloud services have been used for tracking Palestinians' phone calls during Israel's Gaza invasion. Additionally, the company has been criticized for its use of long-term 'permatemp' workers lacking benefits.",
+  "risk_metrics": {
+    "severity_impact": 3,
+    "evidence_strength": 80,
+    "sector_benchmark": 65
+  },
+  "external_ratings": {
+    "cdp_climate": {
+      "score": "A",
+      "url": "https://www.cdp.net/en"
+    },
+    "cdp_water": {
+      "score": "B",
+      "url": "https://www.cdp.net/en"
+    },
+    "sbti": {
+      "status": "Committed",
+      "url": "https://sciencebasedtargets.org/"
+    },
+    "know_the_chain": {
+      "score": 70,
+      "url": "https://knowthechain.org/"
+    },
+    "chrb": {
+      "score": 60,
+      "url": "https://www.corporatehumanrightsbenchmark.org/"
+    },
+    "sp_global_esg": {
+      "score": 75,
+      "url": "https://www.spglobal.com/"
+    },
+    "b_corp": {
+      "score": 80,
+      "url": "https://bcorporation.net/"
+    },
+    "just_capital": {
+      "rank": 50,
+      "url": "https://justcapital.com/"
+    }
+  },
+  "verified_findings": {
+    "government_actions": [],
+    "legal_settlements": [
+      {
+        "claim": "Microsoft paid $290 million in damages",
+        "amount": "$290 million",
+        "severity": 4,
+        "date": "2011"
+      }
+    ],
+    "documented_violations": [
+      {
+        "claim": "Allegations of complicity in censorship practices in China",
+        "type": "Human rights",
+        "severity": 5
+      }
+    ],
+    "influence_lobbying": []
+  },
+  "ethics_breakdown": {
+    "labor_ethics": {
+      "rating": "Mixed",
+      "score": 50,
+      "one_liner": "Microsoft has faced allegations of using long-term 'permatemp' workers lacking benefits",
+      "verified_issues": "Use of 'permatemp' workers, allegations of complicity in censorship practices in China",
+      "severity": 4,
+      "links": [
+        {
+          "title": "Microsoft's Labor Practices",
+          "url": "https://www.sustainabilitymag.com/articles/microsofts-csr-blueprint-technology-with-a-purpose"
+        }
+      ]
+    },
+    "consumer_protection": {
+      "rating": "Positive",
+      "score": 80,
+      "one_liner": "Microsoft has a comprehensive compliance program to protect consumers",
+      "verified_issues": "None found",
+      "severity": 1,
+      "links": []
+    },
+    "communities": {
+      "rating": "Mixed",
+      "score": 40,
+      "one_liner": "Microsoft's cloud services have been used for tracking Palestinians' phone calls during Israel's Gaza invasion",
+      "verified_issues": "Complicity in censorship practices in China, use of cloud services for tracking Palestinians' phone calls",
+      "severity": 5,
+      "links": [
+        {
+          "title": "Microsoft's Cloud Services Used for Tracking Palestinians",
+          "url": "https://www.techbuzz.ai/articles/microsoft-creates-employee-ethics-portal-after-gaza-controversy"
+        }
+      ]
+    },
+    "environment": {
+      "rating": "Positive",
+      "score": 85,
+      "one_liner": "Microsoft has made significant efforts to reduce its environmental impact",
+      "verified_issues": "None found",
+      "severity": 1,
+      "links": []
+    },
+    "lobbying_influence": {
+      "rating": "Neutral",
+      "score": 50,
+      "one_liner": "Microsoft engages in lobbying activities, but no significant issues found",
+      "verified_issues": "None found",
+      "severity": 2,
+      "links": []
+    }
+  },
+  "key_evidence": [
+    {
+      "claim": "Microsoft paid $290 million in damages",
+      "source_type": "court_record",
+      "source": "https://harbert.auburn.edu/binaries/documents/center-for-ethical-organizational-cultures/cases/microsoft.pdf",
+      "human_impact": "None directly reported",
+      "severity": 4,
+      "certainty": 100,
+      "image_url": "https://i2-prod.mirror.co.uk/incoming/article31206952.ece/ALTERNATES/n615/0_Microsoft-chief-executive-officer-Satya.jpg"
+    }
+  ],
+  "ethical_deal_breakers": [],
+  "consumer_recommendation": {
+    "verdict": "caution",
+    "emoji": "⚠️",
+    "summary": "Microsoft's mixed ethics record warrants caution, but the company has also made efforts to address some of these issues.",
+    "deal_breaker_override": false,
+    "better_alternatives_exist": true
+  },
+  "unverified_leads": [
+    "Allegations of bribery in Russia and Pakistan"
+  ],
+  "sources_used": {
+    "official_government": [],
+    "legal_records": [
+      "https://harbert.auburn.edu/binaries/documents/center-for-ethical-organizational-cultures/cases/microsoft.pdf"
+    ],
+    "investigative_journalism": [
+      "https://www.sustainabilitymag.com/articles/microsofts-csr-blueprint-technology-with-a-purpose",
+      "https://www.techbuzz.ai/articles/microsoft-creates-employee-ethics-portal-after-gaza-controversy"
+    ],
+    "community_leads": []
+  },
+  "ethics_timeline": [
+    {
+      "year": "2011",
+      "event": "Microsoft paid $290 million in damages",
+      "severity": 4,
+      "impact": "Financial penalty"
+    },
+    {
+      "year": "2013",
+      "event": "Allegations of bribery in Russia and Pakistan",
+      "severity": 5,
+      "impact": "Reputational damage"
+    }
+  ],
+  "learn_more_document_outline": [
+    "Microsoft's CSR Blueprint",
+    "Microsoft's Employee Ethics Portal"
+  ],
+  "applied_framework": "balanced",
+  "is_template": false,
+  "analysis_type": "full",
+  "verification_score": 0,
+  "official_sources_count": 0,
+  "verified_claims": []
+}

@@ -1,0 +1,219 @@
+{
+  "company_name": "Google",
+  "timestamp": "2026-01-02T09:51:29.889076-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Google",
+    "sector": "Technology",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 60,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Google's ethics record is mixed, with significant concerns over consumer protection and labor ethics, but also efforts to promote diversity and environmental sustainability.",
+    "human_cost_summary": "Google's actions have led to harm to consumers through deceptive advertising practices, and have also raised concerns over the treatment of workers in its supply chain. Additionally, the company has faced criticism for its handling of AI ethics and diversity issues.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 70
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "A-",
+        "url": "https://www.cdp.net/"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC settlement over deceptive advertising practices",
+          "severity": 4,
+          "date": "2022"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settlement with FTC over privacy concerns",
+          "amount": "$22.5 million",
+          "severity": 4
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Deceptive advertising practices",
+          "type": "consumer protection",
+          "severity": 4
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Lobbying efforts to influence AI regulation",
+          "impact": "Potential impact on AI ethics and governance"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Google has faced concerns over worker treatment in its supply chain, but has also made efforts to promote diversity and inclusion.",
+        "verified_issues": "Concerns over worker treatment in supply chain, handling of AI ethics and diversity issues",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Google's supply chain concerns",
+            "url": "https://www.bbc.com/news/technology-56135817"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Mostly Negative",
+        "score": 40,
+        "one_liner": "Google has faced significant concerns over deceptive advertising practices and consumer data protection.",
+        "verified_issues": "Deceptive advertising practices, consumer data protection concerns",
+        "severity": 4,
+        "links": [
+          {
+            "title": "FTC settlement over deceptive advertising practices",
+            "url": "https://www.ftc.gov/news-events/press-releases/2022/11/ftc-states-sue-google-iheartmedia-deceptive-ads-promoting-pixel-4-smartphone"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 60,
+        "one_liner": "Google has made efforts to promote diversity and inclusion, but has also faced criticism for its handling of AI ethics and cultural sensitivity issues.",
+        "verified_issues": "Handling of AI ethics and cultural sensitivity issues, promotion of diversity and inclusion",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Google's AI ethics concerns",
+            "url": "https://www.bbc.com/news/technology-56135817"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Positive",
+        "score": 80,
+        "one_liner": "Google has made significant efforts to promote environmental sustainability and reduce its carbon footprint.",
+        "verified_issues": "Efforts to promote environmental sustainability, reduce carbon footprint",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Google's environmental sustainability efforts",
+            "url": "https://sustainability.google/"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Mostly Negative",
+        "score": 40,
+        "one_liner": "Google has faced criticism for its lobbying efforts to influence AI regulation and governance.",
+        "verified_issues": "Lobbying efforts to influence AI regulation and governance",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Google's lobbying efforts",
+            "url": "https://www.opensecrets.org/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "FTC settlement over deceptive advertising practices",
+        "source_type": "government",
+        "source": "FTC",
+        "human_impact": "Consumers harmed by deceptive advertising practices",
+        "severity": 4,
+        "certainty": 90,
+        "image_url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2022-06-28%20Google%20Consent.pdf"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "consumer_deaths",
+        "evidence": "None found",
+        "source_tier": 1,
+        "score_cap": 100,
+        "human_impact": "None"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Consumers should exercise caution when using Google's services, particularly with regards to advertising practices and consumer data protection.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Concerns over Google's handling of worker unionization efforts"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/",
+        "https://www.sec.gov/"
+      ],
+      "legal_records": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/2022-06-28%20Google%20Consent.pdf"
+      ],
+      "investigative_journalism": [
+        "https://www.bbc.com/news/technology-56135817"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/technology/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2022",
+        "event": "FTC settlement over deceptive advertising practices",
+        "severity": 4,
+        "impact": "Significant concerns over consumer protection"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Google's supply chain concerns",
+      "FTC settlement over deceptive advertising practices",
+      "Google's AI ethics concerns"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "groq",
+    "context_count": 25,
+    "verification_score": 100
+  }
+}

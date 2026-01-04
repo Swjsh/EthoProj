@@ -1,0 +1,17 @@
+{
+  "company_name": "Nike",
+  "timestamp": "2025-12-30T22:13:13.353308-05:00",
+  "version": "1.0",
+  "data": {
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "groq",
+    "context_count": 3,
+    "verification_score": 0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "company_name": "volkswagen",
+  "sector": "Unknown",
+  "overall_ethics_rating": "Under Investigation",
+  "ethics_confidence": "Low",
+  "is_template": true,
+  "ethics_tags": [
+    "Requires Analysis"
+  ],
+  "headline_verdict": "volkswagen ethics profile requires full analysis for accurate assessment.",
+  "short_summary": "Limited public information available. Run full analysis for comprehensive ethics report.",
+  "ethics_breakdown": {
+    "consumers": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for accurate consumer impact assessment."
+    },
+    "workers": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for accurate labor practices assessment."
+    },
+    "communities_culture": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for community impact assessment."
+    },
+    "environment": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for environmental impact assessment."
+    },
+    "governance": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for governance assessment."
+    }
+  },
+  "key_evidence_bullets": [
+    "⚠️ This is a basic template report",
+    "Full analysis with sources not yet completed",
+    "Click 'Run Full Analysis' for comprehensive report"
+  ],
+  "controversies": [
+    "Requires Analysis"
+  ],
+  "reddit_concerns": [
+    "Search Reddit for community discussions"
+  ],
+  "template_note": "This is a quick preview. Full analysis provides verified sources and detailed breakdown."
+}

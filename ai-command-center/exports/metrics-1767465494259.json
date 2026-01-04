@@ -1,0 +1,215 @@
+{
+  "tokenHistory": [
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "test task",
+      "timestamp": "2026-01-03T18:32:43.980Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 0",
+      "timestamp": "2026-01-03T18:32:43.982Z"
+    },
+    {
+      "tokensUsed": 2000,
+      "tokensRemaining": 198000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 1",
+      "timestamp": "2026-01-03T18:32:43.982Z"
+    },
+    {
+      "tokensUsed": 3000,
+      "tokensRemaining": 197000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 2",
+      "timestamp": "2026-01-03T18:32:43.983Z"
+    },
+    {
+      "tokensUsed": 4000,
+      "tokensRemaining": 196000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 3",
+      "timestamp": "2026-01-03T18:32:43.983Z"
+    },
+    {
+      "tokensUsed": 5000,
+      "tokensRemaining": 195000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 4",
+      "timestamp": "2026-01-03T18:32:43.983Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "test task",
+      "timestamp": "2026-01-03T18:35:40.419Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 0",
+      "timestamp": "2026-01-03T18:35:40.421Z"
+    },
+    {
+      "tokensUsed": 2000,
+      "tokensRemaining": 198000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 1",
+      "timestamp": "2026-01-03T18:35:40.422Z"
+    },
+    {
+      "tokensUsed": 3000,
+      "tokensRemaining": 197000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 2",
+      "timestamp": "2026-01-03T18:35:40.422Z"
+    },
+    {
+      "tokensUsed": 4000,
+      "tokensRemaining": 196000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 3",
+      "timestamp": "2026-01-03T18:35:40.422Z"
+    },
+    {
+      "tokensUsed": 5000,
+      "tokensRemaining": 195000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 4",
+      "timestamp": "2026-01-03T18:35:40.423Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "test task",
+      "timestamp": "2026-01-03T18:37:53.089Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 0",
+      "timestamp": "2026-01-03T18:37:53.091Z"
+    },
+    {
+      "tokensUsed": 2000,
+      "tokensRemaining": 198000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 1",
+      "timestamp": "2026-01-03T18:37:53.091Z"
+    },
+    {
+      "tokensUsed": 3000,
+      "tokensRemaining": 197000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 2",
+      "timestamp": "2026-01-03T18:37:53.092Z"
+    },
+    {
+      "tokensUsed": 4000,
+      "tokensRemaining": 196000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 3",
+      "timestamp": "2026-01-03T18:37:53.092Z"
+    },
+    {
+      "tokensUsed": 5000,
+      "tokensRemaining": 195000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 4",
+      "timestamp": "2026-01-03T18:37:53.092Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "test task",
+      "timestamp": "2026-01-03T18:38:14.254Z"
+    },
+    {
+      "tokensUsed": 1000,
+      "tokensRemaining": 199000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 0",
+      "timestamp": "2026-01-03T18:38:14.256Z"
+    },
+    {
+      "tokensUsed": 2000,
+      "tokensRemaining": 198000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 1",
+      "timestamp": "2026-01-03T18:38:14.256Z"
+    },
+    {
+      "tokensUsed": 3000,
+      "tokensRemaining": 197000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 2",
+      "timestamp": "2026-01-03T18:38:14.257Z"
+    },
+    {
+      "tokensUsed": 4000,
+      "tokensRemaining": 196000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 3",
+      "timestamp": "2026-01-03T18:38:14.257Z"
+    },
+    {
+      "tokensUsed": 5000,
+      "tokensRemaining": 195000,
+      "totalTokens": 200000,
+      "model": "claude-sonnet",
+      "task": "task 4",
+      "timestamp": "2026-01-03T18:38:14.258Z"
+    }
+  ],
+  "efficiencyHistory": [],
+  "currentTokenUsage": {
+    "used": 5000,
+    "remaining": 195000,
+    "total": 200000,
+    "percentage": 2.5
+  },
+  "trends": {
+    "last7Days": {
+      "totalTokens": 64000,
+      "tasksCompleted": 0,
+      "averageEfficiency": 0
+    },
+    "last24Hours": {
+      "totalTokens": 64000,
+      "tasksCompleted": 0,
+      "averageEfficiency": 0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "company_name": "Test Company",
+  "timestamp": "2026-01-02T08:24:47.233198-05:00",
+  "version": "1.0",
+  "data": {
+    "rating": "Mixed",
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 1,
+    "verification_score": 0
+  }
+}

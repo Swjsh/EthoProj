@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/containers/fix070/1169822/000104746903005681/a2103019zex-21_1.txt",
+      "title": "sec.gov/Archives/edgar/containers/fix070/1169822...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/containers/fix030/808303/0000808303-08-000004.txt",
+      "title": "sec.gov/Archives/edgar/containers/fix030/808303/0000808303-08...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/containers/fix230/1334426/0000921895-07-000251.txt",
+      "title": "sec.gov/Archives/edgar/containers/fix230/1334426/0000921895-07...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://reportfraud.ftc.gov/",
+      "title": "ReportFraud.ftc.gov",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/statutes/unlawful-internet-gambling-enforcement-act",
+      "title": "Unlawful Internet Gambling Enforcement Act | Federal Trade ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/08/latest-news-romance-scams",
+      "title": "The latest news on romance scams | Consumer Advice",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-ct/pr/new-haven-man-pleads-guilty-federal-assault-aid-racketeering-and-crack-distribution",
+      "title": "New Haven Man Pleads Guilty to Federal Assault in Aid of Racketeering and Crack Distribution Offenses | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-nj/pr/staten-island-man-admits-trafficking-over-25-million-counterfeit-footwear-through-port",
+      "title": "Staten Island Man Admits Trafficking Over $2.5 Million In Counterfeit Footwear Through Port Of Newark | United States Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-nj/pr/staten-island-man-gets-30-months-prison-trafficking-over-25-million-counterfeit-footwear",
+      "title": "Staten Island Man Gets 30 Months In Prison For Trafficking Over $2.5 Million In Counterfeit Footwear Through Port Of Newark - Department of Justice",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 0,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

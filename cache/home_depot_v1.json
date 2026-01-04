@@ -1,0 +1,192 @@
+{
+  "company_name": "Home Depot",
+  "timestamp": "2025-12-30T23:15:51.499351-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Home Depot",
+    "sector": "Retail",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 60,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Home Depot faces labor ethics concerns and lobbying influence issues, but demonstrates a commitment to environmental sustainability.",
+    "human_cost_summary": "Employees have been affected by labor ethics concerns, including the restriction of Black Lives Matter displays. Additionally, consumers may be impacted by the company's lobbying efforts.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 70
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://www.knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatebenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC actions against Henkel's acquisition of Liquid Nails",
+          "severity": 4,
+          "date": "2025"
+        }
+      ],
+      "legal_settlements": [],
+      "documented_violations": [
+        {
+          "claim": "Labor ethics concerns, including restriction of Black Lives Matter displays",
+          "type": "Labor ethics",
+          "severity": 3
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Lobbying efforts by Home Depot, including $3.4 million spent in 2024",
+          "impact": "Potential influence on policy decisions"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Concerns",
+        "score": 40,
+        "one_liner": "Home Depot faces labor ethics concerns, including the restriction of Black Lives Matter displays.",
+        "verified_issues": "Restriction of Black Lives Matter displays, potential labor rights violations",
+        "severity": 3,
+        "links": [
+          {
+            "title": "NLRB ruling on Home Depot's restriction of Black Lives Matter displays",
+            "url": "https://www.nlrb.gov/"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Generally Positive",
+        "score": 80,
+        "one_liner": "Home Depot has a generally positive record on consumer protection.",
+        "verified_issues": "No major concerns",
+        "severity": 1,
+        "links": []
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Home Depot's community impact is mixed, with both positive and negative effects.",
+        "verified_issues": "Potential negative impact on local communities, but also community development initiatives",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Home Depot's community development initiatives",
+            "url": "https://www.homedepot.com/"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Generally Positive",
+        "score": 80,
+        "one_liner": "Home Depot has made efforts to reduce its environmental impact.",
+        "verified_issues": "No major concerns",
+        "severity": 1,
+        "links": [
+          {
+            "title": "Home Depot's sustainability initiatives",
+            "url": "https://www.homedepot.com/"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Concerns",
+        "score": 30,
+        "one_liner": "Home Depot's lobbying efforts raise concerns about potential influence on policy decisions.",
+        "verified_issues": "Lobbying efforts, including $3.4 million spent in 2024",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Home Depot's lobbying disclosures",
+            "url": "https://www.opensecrets.org/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Home Depot restricted Black Lives Matter displays",
+        "source_type": "government",
+        "source": "NLRB",
+        "human_impact": "Employees affected by labor ethics concerns",
+        "severity": 3,
+        "certainty": 90,
+        "image_url": ""
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Home Depot faces labor ethics concerns and lobbying influence issues, but demonstrates a commitment to environmental sustainability. Consumers should be cautious when supporting the company.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [],
+    "sources_used": {
+      "official_government": [
+        "https://www.nlrb.gov/",
+        "https://www.ftc.gov/"
+      ],
+      "legal_records": [],
+      "investigative_journalism": [],
+      "community_leads": []
+    },
+    "ethics_timeline": [
+      {
+        "year": "2025",
+        "event": "FTC actions against Henkel's acquisition of Liquid Nails",
+        "severity": 4,
+        "impact": "Potential impact on competition in the construction adhesives market"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Home Depot's sustainability initiatives",
+      "Home Depot's community development initiatives",
+      "NLRB ruling on Home Depot's restriction of Black Lives Matter displays"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "groq",
+    "context_count": 25,
+    "verification_score": 0
+  }
+}

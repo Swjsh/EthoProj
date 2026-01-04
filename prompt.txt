@@ -1,0 +1,80 @@
+lets commit to https://github.com/Swjsh/AuthyProj and walk me through activating my website on https://vercel.com/new?teamSlug=jacks-projects-16ae7181
+
+goal is EthoScan.vercel.com or however short we can get the url 
+
+
+
+ok I need to in corporate this now into my new git hub repo https://github.com/Swjsh/EthoScan
+
+then i want to host it externally , i signed up for vercel. https://vercel.com/jacks-projects-16ae7181
+
+
+
+---
+
+I need you to rebuild the EthoScan homepage (based on the layout of reportLOOK.jpg) but apply the premium, polished aesthetic and dark wood-grain background from image_2.png. The final result should be an "epic," high-end dashboard using React and Tailwind CSS.
+
+Visual Style & Theme
+Background: Use the dark charcoal color with a subtle wood grain texture seen in the reference image.
+
+Overall Aesthetic: "Glassmorphism" and high-polish. Elements should have dark, semi-transparent backgrounds, soft glowing borders, and subtle shadows to create depth.
+
+Color Palette:
+
+Text: White for primary headers and company names; light gray (text-gray-400) for subtitles and descriptions.
+
+Accents: Use the glowing colors from the reference: Orange/Gold for "Moderate" scores, Red for "Poor"/"Concerning", and Blue/Purple for others.
+
+Font: A clean, modern sans-serif font (e.g., Inter, Roboto).
+
+Layout & Component Details
+1. Header & Search Section (Top)
+
+Logo & Title: "EthoScan" in large white text, with the subtitle below it.
+
+Search Bar: Redesign this to be a prominent, glowing "glass" element. It should have a dark, translucent background, a glowing blue/purple border, and a glowing "Scan" button inside it.
+
+Filters: The "All Companies," "Labor Rights," etc., buttons should also be glass-morphism style pills with subtle glows on hover.
+
+2. Company Grid Section (Main Content)
+
+Grid Layout: Keep the 2x4 grid from the original homepage.
+
+Card Design (The "Epic" Treatment):
+
+Container: Each card must be a dark, glass-morphism box (bg-gray-800 bg-opacity-50, backdrop-blur-md, border border-gray-700, rounded-xl, shadow-lg). Add a subtle hover effect where the card lifts and glows slightly.
+
+Top Section:
+
+Logo: Place the company logo in a prominent position.
+
+Score Badge: The score (e.g., "56") should be in a large, glowing badge in the top-right corner, styled exactly like the "Status 56 MODERATE" box in the reference image (double border, colored glow based on the score).
+
+Middle Section:
+
+Company Name: Large, bold, white text.
+
+Industry: Smaller, light gray text below the name.
+
+Bottom Section (Tags):
+
+The category tags (e.g., "Labor", "Environment") and status tags (e.g., "Moderate", "Concerning") must be redesigned as glowing pills.
+
+Use color-coding: Red glow for "Labor"/"Concerning", Green/Blue glow for "Environment", Orange glow for "Governance"/"Moderate".
+
+3. Footer Section (Bottom)
+
+"Don't see your company?": Style this text in white.
+
+"Start Searching" Button: Make this a large, glowing, polished button, matching the aesthetic of the search bar button.
+
+Links: Style the footer links in light gray, with a subtle hover glow.
+
+Technical Constraints
+Use React for components.
+
+Use Tailwind CSS for all styling.
+
+Ensure the design is responsive (stacking gracefully on smaller screens).
+
+Please generate the full React component code for this page

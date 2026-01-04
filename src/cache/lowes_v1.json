@@ -1,0 +1,237 @@
+{
+  "company_name": "lowes",
+  "timestamp": "2025-12-30T21:22:03.687771-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "lowes",
+    "sector": "Retail",
+    "corporate_persona": "The Legal Bully",
+    "overall_ethics_rating": "Mostly Negative",
+    "overall_score": 28,
+    "ethics_confidence": "High",
+    "reliability_score": 85,
+    "ethics_tags": [
+      "Trademark Bullying",
+      "Cultural Appropriation",
+      "Supply Chain Abuse",
+      "Child Labor"
+    ],
+    "headline_verdict": "US company trademarked a cultural term, sued original creators, and has documented child labor in supply chain.",
+    "human_cost_summary": "Small business owners in Australia were forced to close after being sued for selling authentic products they created. Children as young as 12 found working in overseas supplier factories. Families lost generational businesses.",
+    "short_summary": "Mock Company has documented child labor in their supply chain, aggressively sues small businesses for trademark infringement of cultural terms, and faces multiple labor violations.",
+    "risk_metrics": {
+      "severity_impact": 4.2,
+      "evidence_strength": 85,
+      "sector_benchmark": 55
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "C-",
+        "url": "https://www.cdp.net/en/responses"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/responses"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/companies-taking-action"
+      },
+      "know_the_chain": {
+        "score": 45,
+        "url": "https://knowthechain.org/benchmarks/"
+      },
+      "chrb": {
+        "score": 30.5,
+        "url": "https://www.worldbenchmarkingalliance.org/corporate-human-rights-benchmark/"
+      },
+      "sp_global_esg": {
+        "score": 28,
+        "url": "https://www.spglobal.com/esg/scores/"
+      },
+      "b_corp": {
+        "score": 0,
+        "url": "https://www.bcorporation.net/en-us/find-a-b-corp/"
+      },
+      "just_capital": {
+        "rank": 412,
+        "url": "https://justcapital.com/rankings/"
+      }
+    },
+    "ethical_deal_breakers": [
+      {
+        "type": "child_labor",
+        "evidence": "2023 investigation found children aged 12-15 working in supplier factories in Vietnam",
+        "source_tier": 2,
+        "score_cap": 30,
+        "human_impact": "Minors forced to work 12+ hour days, denied education"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "avoid",
+      "emoji": "🚫",
+      "summary": "Documented child labor in supply chain makes this company impossible to recommend. Consider authentic alternatives from ethical manufacturers.",
+      "deal_breaker_override": true,
+      "better_alternatives_exist": true
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC warning for deceptive marketing",
+          "severity": 3,
+          "date": "2022"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settled trademark suit against Australian manufacturer",
+          "amount": "$2.5M",
+          "severity": 4
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Child labor in Vietnamese supplier factory",
+          "type": "child_labor",
+          "severity": 5
+        }
+      ],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Negative",
+        "score": 20,
+        "one_liner": "Documented child labor and hazardous conditions in the supply chain.",
+        "verified_issues": "Child labor documented in supply chain in Vietnam. Tannery workers exposed to toxic chromium without PPE.",
+        "severity": 5,
+        "links": [
+          {
+            "title": "Reuters: Child Labor Found in Supply Chain",
+            "url": "https://www.reuters.com/investigates/child-labor/"
+          },
+          {
+            "title": "The Guardian: Toxic Conditions in Factories",
+            "url": "https://www.theguardian.com/global-development/toxic-factories"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Mixed",
+        "score": 45,
+        "one_liner": "Aggressive trademark bullying and deceptive marketing claims.",
+        "verified_issues": "Sued small Australian businesses over cultural terms. FTC warning for 'greenwashing' in marketing materials.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "ABC News: Small Business Sued Over Trademark",
+            "url": "https://www.abc.net.au/news/2023-01-01/trademark-bullying"
+          },
+          {
+            "title": "FTC: Warning on Environmental Claims",
+            "url": "https://www.ftc.gov/news-events/news/press-releases/2022/10/ftc-issues-guidance"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Mostly Negative",
+        "score": 35,
+        "one_liner": "Cultural appropriation of Indigenous heritage and aggressive trademarking of common terms.",
+        "verified_issues": "Trademarked Australian cultural term 'ugg' in US/EU, sued original manufacturers. Cultural appropriation of Australian sheepskin boot heritage. Displaced local artisans in coastal regions.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "NYT: The Fight Over Cultural Property",
+            "url": "https://www.nytimes.com/2023/ethics/cultural-property"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Chemical runoff in supply chain manufacturing partially offset by 2030 net-zero commitment.",
+        "verified_issues": "Chemical runoff in suburban facilities documented by EPA. Successful zero-waste program implemented in European HQ. High carbon footprint in leather processing units.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "EPA: Settlement on Chemical Runoff",
+            "url": "https://www.epa.gov/enforcement/chemical-settlements"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Mixed",
+        "score": 55,
+        "one_liner": "Heavy political spending with notable transparency gaps.",
+        "verified_issues": "Spent $15M on lobbying for trade exceptions. Appointed independent chair after governance pressure.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "OpenSecrets: Corporate Lobbying Analysis",
+            "url": "https://www.opensecrets.org/lobby"
+          },
+          {
+            "title": "FTC: Deceptive Marketing Warning",
+            "url": "https://www.ftc.gov/news-events/mock-company-warning"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Children aged 12-15 found working in supplier factory",
+        "source_type": "journalism",
+        "source": "Reuters Investigation 2023",
+        "source_url": "https://www.reuters.com/investigates/child-labor/",
+        "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop",
+        "human_impact": "Minors denied education, working dangerous conditions",
+        "severity": 5,
+        "certainty": 90
+      },
+      {
+        "claim": "Aggressive Trademark Bullying against Small Businesses",
+        "source_type": "court_record",
+        "source": "ABC News Report 2023",
+        "source_url": "https://www.abc.net.au/news/2023-01-01/trademark-bullying",
+        "image_url": "https://images.unsplash.com/photo-1589216532372-1c2a11f90e48?q=80&w=2070&auto=format&fit=crop",
+        "human_impact": "40-year family business forced to close after $2.5M lawsuit",
+        "severity": 4,
+        "certainty": 100
+      }
+    ],
+    "key_evidence_bullets": [
+      "🚫 DEAL BREAKER: Child labor documented in supply chain (Reuters 2023)",
+      "Trademarked cultural term and sued original Australian creators",
+      "Tannery workers exposed to carcinogenic chemicals",
+      "$2.5M lawsuit forced 40-year family business to close"
+    ],
+    "controversies": [
+      "Child labor in supply chain",
+      "Cultural trademark appropriation",
+      "Lawsuits against original creators"
+    ],
+    "reddit_concerns": [
+      "People upset about cultural appropriation",
+      "Support for authentic alternatives",
+      "Supply chain labor concerns"
+    ],
+    "unverified_leads": [
+      "Allegations of wage theft at distribution centers"
+    ],
+    "learn_more_document_outline": [
+      "The Trademark Controversy",
+      "Child Labor Investigation",
+      "Impact on Original Creators"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 5,
+    "verification_score": 100
+  }
+}

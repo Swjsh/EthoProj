@@ -1,0 +1,51 @@
+{
+  "company_name": "Walmart",
+  "sector": "Retail",
+  "overall_ethics_rating": "Mostly Negative",
+  "ethics_confidence": "Low",
+  "is_template": true,
+  "ethics_tags": [
+    "Low Wages",
+    "Anti-Union",
+    "Supplier Pressure",
+    "Healthcare Avoidance"
+  ],
+  "headline_verdict": "World's largest retailer faces persistent criticism for low wages, anti-union practices, and impact on small businesses.",
+  "short_summary": "Walmart's low prices come at a cost: workers on food stamps, destroyed small-town retail, and aggressive supplier negotiations.",
+  "ethics_breakdown": {
+    "consumers": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for accurate consumer impact assessment."
+    },
+    "workers": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for accurate labor practices assessment."
+    },
+    "communities_culture": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for community impact assessment."
+    },
+    "environment": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for environmental impact assessment."
+    },
+    "governance": {
+      "rating": "Unknown",
+      "summary": "Full analysis required for governance assessment."
+    }
+  },
+  "key_evidence_bullets": [
+    "⚠️ This is a basic template report",
+    "Full analysis with sources not yet completed",
+    "Click 'Run Full Analysis' for comprehensive report"
+  ],
+  "controversies": [
+    "Low Wages",
+    "Anti-Union",
+    "Supplier Pressure"
+  ],
+  "reddit_concerns": [
+    "Search Reddit for community discussions"
+  ],
+  "template_note": "This is a quick preview. Full analysis provides verified sources and detailed breakdown."
+}

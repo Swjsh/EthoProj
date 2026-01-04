@@ -1,0 +1,88 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "companies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "sector",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "overall_score",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "companies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "last_updated",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "companies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "overall_ethics_rating",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "overall_score",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "analysisCache",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "company_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "timestamp",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "updatedAt",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "companies",
+      "fieldPath": "report_markdown",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "companies",
+      "fieldPath": "sources",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "companies",
+      "fieldPath": "key_evidence",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "companies",
+      "fieldPath": "ethics_breakdown",
+      "indexes": []
+    }
+  ]
+}

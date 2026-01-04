@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1005284/000110465911048954/a11-24998_1ex99d2.htm",
+      "title": "sec.gov/Archives/edgar/data/1005284/000110465911048954/a11...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/containers/fix065/909994/000093041310001724/c60764_nq.htm",
+      "title": "sec.gov/Archives/edgar/containers/fix065/909994...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/containers/fix270/1378872/000110465911000770/a10-19390_1ncsr.htm",
+      "title": "sec.gov/Archives/edgar/containers/fix270/1378872...",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/closing-letters/samsung-electronics-america-inc",
+      "title": "Samsung Electronics America Inc. | Federal Trade Commission",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/early-termination-notices/20251466",
+      "title": "20251466: Samsung Electronics Co., Ltd.; Triton Fund IV L.P.",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/sites/default/files/documents/petitions-quash/google-inc./120618samsungletter.pdf",
+      "title": "[PDF] Commission Letter Denying Petition of Samsung Telecommunications ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archive/atr/public/press_releases/2005/212002.htm",
+      "title": "Samsung Agrees to Plead Guilty and to Pay $300 Million Criminal",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-nj/pr/former-samsung-america-director-sentenced-75-months-prison-embezzling-more-1-million",
+      "title": "District of New Jersey | Former Samsung America Director",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archive/atr/public/press_releases/2006/215326.htm",
+      "title": "Department of Justice Antitrust Division Statement on the",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 0,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

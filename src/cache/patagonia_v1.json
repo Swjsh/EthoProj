@@ -1,0 +1,96 @@
+{
+  "company_name": "Patagonia",
+  "timestamp": "2025-12-30T21:23:13.693005-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Patagonia",
+    "sector": "Retail",
+    "corporate_persona": "Analysis Pending",
+    "overall_ethics_rating": "Unknown",
+    "overall_score": 0,
+    "ethics_confidence": "Low",
+    "reliability_score": 0,
+    "ethics_tags": [],
+    "headline_verdict": "Ethical analysis pending for Patagonia. Please check back momentarily.",
+    "human_cost_summary": "Data unavailable. Verification in progress.",
+    "short_summary": "System is currently gathering data sources.",
+    "risk_metrics": {
+      "severity_impact": 0,
+      "evidence_strength": 0,
+      "sector_benchmark": 50
+    },
+    "external_ratings": {},
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Data unavailable for consumer recommendation.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": false
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Unknown",
+        "score": 0,
+        "one_liner": "Data unavailable.",
+        "verified_issues": "Pending verification.",
+        "severity": 1,
+        "links": []
+      },
+      "consumer_protection": {
+        "rating": "Unknown",
+        "score": 0,
+        "one_liner": "Data unavailable.",
+        "verified_issues": "Pending verification.",
+        "severity": 1,
+        "links": []
+      },
+      "communities": {
+        "rating": "Unknown",
+        "score": 0,
+        "one_liner": "Data unavailable.",
+        "verified_issues": "Pending verification.",
+        "severity": 1,
+        "links": []
+      },
+      "environment": {
+        "rating": "Unknown",
+        "score": 0,
+        "one_liner": "Data unavailable.",
+        "verified_issues": "Pending verification.",
+        "severity": 1,
+        "links": []
+      },
+      "lobbying_influence": {
+        "rating": "Unknown",
+        "score": 0,
+        "one_liner": "Data unavailable.",
+        "verified_issues": "Pending verification.",
+        "severity": 1,
+        "links": []
+      }
+    },
+    "key_evidence": [],
+    "key_evidence_bullets": [],
+    "controversies": [],
+    "reddit_concerns": [],
+    "unverified_leads": [],
+    "learn_more_document_outline": [],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 5,
+    "verification_score": 100
+  }
+}

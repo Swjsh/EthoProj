@@ -1,0 +1,47 @@
+{
+  "company_name": "TestComp123",
+  "timestamp": "2026-01-03T11:19:55.347594-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Test Company",
+    "overall_score": 50,
+    "overall_ethics_rating": "Mixed",
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Test"
+      },
+      "consumer_protection": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Test"
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Test"
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Test"
+      },
+      "lobbying_influence": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Test"
+      }
+    },
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 1,
+    "verification_score": 0
+  }
+}

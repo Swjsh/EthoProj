@@ -1,0 +1,57 @@
+{
+  "company_name": "Ghost Company",
+  "sector": "General Industry",
+  "overall_ethics_rating": "Mixed",
+  "overall_score": 50,
+  "ethics_confidence": "Low (Template)",
+  "is_template": true,
+  "corporate_persona": "The Modern Enterprise",
+  "headline_verdict": "Initial scan in progress for Ghost Company.",
+  "human_cost_summary": "Full investigative report required to assess human impact.",
+  "consumer_recommendation": {
+    "verdict": "caution",
+    "emoji": "⚖️",
+    "summary": "Analyzing ethical footprint. Exercise normal consumer discretion.",
+    "deal_breaker_override": false,
+    "better_alternatives_exist": false
+  },
+  "ethics_breakdown": {
+    "labor_ethics": {
+      "rating": "Unknown",
+      "score": 50,
+      "one_liner": "Analysis pending.",
+      "links": []
+    },
+    "consumer_protection": {
+      "rating": "Unknown",
+      "score": 50,
+      "one_liner": "Analysis pending.",
+      "links": []
+    },
+    "communities": {
+      "rating": "Unknown",
+      "score": 50,
+      "one_liner": "Analysis pending.",
+      "links": []
+    },
+    "environment": {
+      "rating": "Unknown",
+      "score": 50,
+      "one_liner": "Analysis pending.",
+      "links": []
+    },
+    "lobbying_influence": {
+      "rating": "Unknown",
+      "score": 50,
+      "one_liner": "Analysis pending.",
+      "links": []
+    }
+  },
+  "risk_metrics": {
+    "severity_impact": 2.5,
+    "evidence_strength": 30,
+    "sector_benchmark": 50
+  },
+  "key_evidence": [],
+  "external_ratings": {}
+}

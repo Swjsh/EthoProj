@@ -1,0 +1,471 @@
+[
+  {
+    "id": "TC001",
+    "title": "Company Search with valid input",
+    "description": "Verify that the search bar accepts valid company names and provides autocomplete suggestions and search history.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the homepage with the company search bar."
+      },
+      {
+        "type": "action",
+        "description": "Type a valid company name into the search bar."
+      },
+      {
+        "type": "assertion",
+        "description": "Autocomplete suggestions appear relevant to the typed input."
+      },
+      {
+        "type": "action",
+        "description": "Select a company from autocomplete or submit the query."
+      },
+      {
+        "type": "assertion",
+        "description": "The company search query is accepted without errors and added to recent search history."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Company Search input validation",
+    "description": "Verify that empty, overly long, or malicious inputs are rejected to ensure input sanitization and security.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the homepage search bar."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to submit an empty query."
+      },
+      {
+        "type": "assertion",
+        "description": "Input validation rejects the empty query with appropriate error message."
+      },
+      {
+        "type": "action",
+        "description": "Input a query exceeding the maximum allowed length and submit."
+      },
+      {
+        "type": "assertion",
+        "description": "Input validation rejects the overly long query with an error."
+      },
+      {
+        "type": "action",
+        "description": "Input a query containing potential malicious code or script tags."
+      },
+      {
+        "type": "assertion",
+        "description": "Input sanitization prevents execution and rejects the input safely."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Rate limiting enforcement on search API",
+    "description": "Ensure that users cannot perform more than 20 searches per minute to prevent abuse and maintain system stability.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform 20 valid search queries sequentially within one minute."
+      },
+      {
+        "type": "assertion",
+        "description": "All 20 queries return valid responses with no rate limit errors."
+      },
+      {
+        "type": "action",
+        "description": "Attempt the 21st search query within the same minute."
+      },
+      {
+        "type": "assertion",
+        "description": "API returns a rate limiting error preventing further searches temporarily."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Real-time streaming update of ethics analysis phases",
+    "description": "Verify that the UI receives and correctly reflects progressive updates via Server-Sent Events for researching, analyzing, and verifying phases.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Search for a company to trigger real-time ethics analysis."
+      },
+      {
+        "type": "assertion",
+        "description": "The UI displays a streaming progress indicator showing 'Researching' phase."
+      },
+      {
+        "type": "assertion",
+        "description": "The UI updates to show the 'Analyzing' phase without UI blocking or delays."
+      },
+      {
+        "type": "assertion",
+        "description": "The UI updates to show the 'Verifying' phase with appropriate messages."
+      },
+      {
+        "type": "assertion",
+        "description": "Upon completion, the ethics summary is displayed interactively with an overall ethics score."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Cached results load instantaneously for recent analyses",
+    "description": "Verify that cached ethics analyses less than 30 days old load instantly without reprocessing.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Search for a company with an existing cached analysis under 30 days old."
+      },
+      {
+        "type": "assertion",
+        "description": "The cached result is loaded and displayed immediately without triggering real-time processing."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Ethics Assessment Card displays complete and accurate data",
+    "description": "Ensure the ethics assessment card presents overall score, status, summary, and detailed breakdown covering environment, labor, social, governance ethical categories.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger an ethics analysis for a known company."
+      },
+      {
+        "type": "assertion",
+        "description": "The ethics assessment card displays an overall ethics score visibly."
+      },
+      {
+        "type": "assertion",
+        "description": "The card includes status and a brief summary of ethical evaluation."
+      },
+      {
+        "type": "assertion",
+        "description": "Breakdowns by environment, labor, social, and governance domains are displayed with scores or indicators."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Detailed report page renders markdown content with citations correctly",
+    "description": "Verify that the detailed ethics report page shows markdown formatted content with executive summary, domain-specific details, and clickable citations.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "From the assessment card, navigate to the detailed report page."
+      },
+      {
+        "type": "assertion",
+        "description": "The markdown formatted report is rendered cleanly with proper headings, paragraphs, and lists."
+      },
+      {
+        "type": "assertion",
+        "description": "Source citations appear as clickable links opening credible external authorities."
+      },
+      {
+        "type": "action",
+        "description": "Navigate back to the dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Navigation back is smooth and without errors."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Claim Verification System cross-references claims correctly",
+    "description": "Test that ethical claims are verified against authoritative sources and cross-check accuracy in the analysis output.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Initiate an ethics analysis involving commonly verified claims."
+      },
+      {
+        "type": "assertion",
+        "description": "Verification results referencing government databases and authoritative sources are included in the analysis."
+      },
+      {
+        "type": "assertion",
+        "description": "Discrepancies or unresolved claims are flagged appropriately in the UI."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "3D Spline scenes load asynchronously without UI blocking",
+    "description": "Verify that 3D visual elements load in the background, do not block user interaction, and degrade gracefully on mobile devices.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the homepage and analysis dashboard on desktop device."
+      },
+      {
+        "type": "assertion",
+        "description": "3D Spline scenes and mascot hero visuals load asynchronously without UI freezing."
+      },
+      {
+        "type": "action",
+        "description": "Load the same pages on a small mobile device."
+      },
+      {
+        "type": "assertion",
+        "description": "3D elements are disabled or simplified to conserve resources without breaking layout."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Security module prevents injection and logs securely",
+    "description": "Test input sanitization, rate limiting, API key protection and secure logging to ensure robust security measures.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit inputs with scripts and injection attempts to company search API."
+      },
+      {
+        "type": "assertion",
+        "description": "Inputs are sanitized and rejected properly without system compromise."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to bypass API key protections by sending unauthorized requests."
+      },
+      {
+        "type": "assertion",
+        "description": "API denies unauthorized access with security error."
+      },
+      {
+        "type": "action",
+        "description": "Perform legitimate searches generating logs."
+      },
+      {
+        "type": "assertion",
+        "description": "Logs do not contain sensitive data and are stored securely."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Onboarding tour delivers smooth introduction for new users",
+    "description": "Verify the onboarding tour triggers on first visit, guides through key features, and does not disrupt returning users.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Launch the app as a new user with cleared cookies/sessions."
+      },
+      {
+        "type": "assertion",
+        "description": "Onboarding tour starts automatically, covering main features and navigation steps."
+      },
+      {
+        "type": "action",
+        "description": "Complete or dismiss the onboarding tour."
+      },
+      {
+        "type": "action",
+        "description": "Reload the app as the same user."
+      },
+      {
+        "type": "assertion",
+        "description": "Onboarding tour does not appear again for returning users."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Graceful error handling and fallbacks",
+    "description": "Verify that UI displays appropriate user-friendly error messages and fallbacks for no data, API downtime, and timeout cases.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Search for a company with no available ethics data."
+      },
+      {
+        "type": "assertion",
+        "description": "UI shows a clear, helpful 'no data found' message."
+      },
+      {
+        "type": "action",
+        "description": "Simulate API service downtime or network failure during analysis."
+      },
+      {
+        "type": "assertion",
+        "description": "UI shows an appropriate error notification and suggests retry options."
+      },
+      {
+        "type": "action",
+        "description": "Simulate analysis request exceeding 60 seconds timeout."
+      },
+      {
+        "type": "assertion",
+        "description": "UI displays a timeout error message and graceful fallback."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Recent search history functionalities",
+    "description": "Ensure recent company searches are stored, displayed correctly, and allow quick re-access.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform multiple company searches."
+      },
+      {
+        "type": "assertion",
+        "description": "Each search query is added to the recent history list."
+      },
+      {
+        "type": "action",
+        "description": "From the homepage or dashboard, access the recent search history component."
+      },
+      {
+        "type": "assertion",
+        "description": "Listed companies are clickable and re-trigger or navigate to their ethics analysis page."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Custom loading states for async operations",
+    "description": "Verify that custom loading tiles and screens appear correctly during asynchronous processing and keep user informed.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Initiate a company ethics analysis with simulated network latency."
+      },
+      {
+        "type": "assertion",
+        "description": "Custom loading tiles or screen are displayed immediately."
+      },
+      {
+        "type": "assertion",
+        "description": "Loading states visually indicate current phase or progress."
+      },
+      {
+        "type": "assertion",
+        "description": "Loading states disappear promptly once data is ready."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Modal components open and close correctly with contextual content",
+    "description": "Test reusable modals for showing journalism sources, deep dives, and source configurations provide correct content and behave properly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger the journalism source modal from the ethics assessment card."
+      },
+      {
+        "type": "assertion",
+        "description": "Modal opens with source details and credible links."
+      },
+      {
+        "type": "action",
+        "description": "Close the modal by clicking outside or the close button."
+      },
+      {
+        "type": "assertion",
+        "description": "Modal closes smoothly without UI glitches."
+      },
+      {
+        "type": "action",
+        "description": "Open deep dive and source config modals and verify similar behavior."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Global layout applies theme and dark mode correctly",
+    "description": "Verify that the app root layout supports theme switching including dark mode with glassmorphism and color-coded score indicators.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load the app in default theme (light)."
+      },
+      {
+        "type": "assertion",
+        "description": "UI reflects light theme styling with score colors and glass panel effects."
+      },
+      {
+        "type": "action",
+        "description": "Switch to dark mode using theme toggle."
+      },
+      {
+        "type": "assertion",
+        "description": "UI updates to dark mode styling preserving all interactive elements and score coloring."
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Command Line Interface (CLI) tool runs ethics analysis successfully",
+    "description": "Test the CLI tool for running ethics analyses programmatically supporting multiple LLM providers with correct outputs and error handling.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Run CLI with a valid company name using default LLM provider."
+      },
+      {
+        "type": "assertion",
+        "description": "CLI returns structured ethics analysis output without error."
+      },
+      {
+        "type": "action",
+        "description": "Run CLI with an invalid or unknown company name."
+      },
+      {
+        "type": "assertion",
+        "description": "CLI returns user-friendly error or fallback template generation."
+      },
+      {
+        "type": "action",
+        "description": "Run CLI specifying an alternate LLM provider (e.g. Anthropic Claude)."
+      },
+      {
+        "type": "assertion",
+        "description": "CLI completes analysis with the selected provider and outputs structured results."
+      }
+    ]
+  }
+]

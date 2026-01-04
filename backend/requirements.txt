@@ -1,0 +1,10 @@
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.2.0
+google-cloud-firestore>=2.14.0
+requests>=2.31.0
+trafilatura>=1.6.0
+duckduckgo-search>=4.1.1
+groq>=0.4.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0

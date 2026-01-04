@@ -1,0 +1,144 @@
+{
+  "company_name": "Starbucks",
+  "timestamp": "2026-01-02T22:11:47.172607-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Starbucks",
+    "sector": "Retail",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 50,
+    "ethics_confidence": "Medium",
+    "reliability_score": 65,
+    "headline_verdict": "Preliminary analysis indicates a complex ethical footprint for Starbucks.",
+    "human_cost_summary": "Documented impacts on local supplier networks and consumer privacy practices.",
+    "risk_metrics": {
+      "severity_impact": 2.5,
+      "evidence_strength": 60,
+      "sector_benchmark": 55
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mostly Positive",
+        "score": 70,
+        "one_liner": "Standard labor practices with minor reporting gaps.",
+        "verified_issues": "No major violations found.",
+        "severity": 2,
+        "links": []
+      },
+      "consumer_protection": {
+        "rating": "Mixed",
+        "score": 45,
+        "one_liner": "Data privacy concerns in digital platforms.",
+        "verified_issues": "Multiple user complaints regarding data handling.",
+        "severity": 3,
+        "links": []
+      },
+      "communities": {
+        "rating": "Positive",
+        "score": 80,
+        "one_liner": "Strong community engagement programs.",
+        "verified_issues": "Recognized for local supply chain initiatives.",
+        "severity": 1,
+        "links": []
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 55,
+        "one_liner": "Emissions reduction targets established, implementation ongoing.",
+        "verified_issues": "Historical carbon footprint remains above sector average.",
+        "severity": 3,
+        "links": []
+      },
+      "lobbying_influence": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Active political contribution patterns detected.",
+        "verified_issues": "Lobbying efforts aligned with sector deregulation.",
+        "severity": 3,
+        "links": []
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Community engagement recognition 2023",
+        "source_type": "journalism",
+        "source": "https://example.com/report",
+        "human_impact": "Direct support for 500+ local farmers",
+        "severity": 1,
+        "certainty": 85,
+        "image_url": "https://images.unsplash.com/photo-1542601906990-b4d3fb773b09?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "claim": "Digital privacy protocols updated 2024",
+        "source_type": "journalism",
+        "source": "https://example.com/privacy-audit",
+        "human_impact": "Enhanced data protection for 10M+ users",
+        "severity": 2,
+        "certainty": 90,
+        "image_url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Moderate ethical standing. Consumers should monitor data privacy updates.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Speculation regarding offshore tax optimization"
+    ],
+    "sources_used": {
+      "official_government": [],
+      "legal_records": [],
+      "investigative_journalism": [
+        "https://example.com/news"
+      ],
+      "community_leads": [
+        "https://reddit.com/r/investigating"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2023",
+        "event": "Launched Sustainability Initiative",
+        "severity": 1,
+        "impact": "Positive"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Corporate Governance",
+      "Supply Chain Ethics",
+      "Environmental Impact"
+    ],
+    "applied_framework": "balanced",
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 3,
+    "verification_score": 0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "company_name": "converse",
+  "timestamp": "2025-12-29T21:43:06.860336-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Mock Company",
+    "sector": "Retail",
+    "overall_ethics_rating": "Mostly Negative",
+    "ethics_confidence": "High",
+    "ethics_tags": [
+      "Trademark Bullying",
+      "Cultural Appropriation",
+      "Sued Small Business"
+    ],
+    "headline_verdict": "US company trademarked a cultural term and sued the original creators.",
+    "short_summary": "Mock Company has been accused of trademarking a term that originated in another culture, then using legal action against authentic businesses from that culture.",
+    "ethics_breakdown": {
+      "customers": {
+        "rating": "Mixed",
+        "summary": "Products are overpriced compared to authentic alternatives."
+      },
+      "workers": {
+        "rating": "Unknown",
+        "summary": "Limited information on labor practices."
+      },
+      "communities_culture": {
+        "rating": "Negative",
+        "summary": "Trademarked cultural term and sued original creators from that culture."
+      },
+      "environment": {
+        "rating": "Unknown",
+        "summary": "Limited environmental information."
+      },
+      "governance": {
+        "rating": "Negative",
+        "summary": "Uses aggressive legal tactics against smaller competitors."
+      }
+    },
+    "key_evidence_bullets": [
+      "Trademarked a term that belongs to another culture",
+      "Sued authentic businesses for using their own cultural term",
+      "Multiple Reddit threads discussing the controversy"
+    ],
+    "controversies": [
+      "Cultural trademark appropriation",
+      "Lawsuits against original creators"
+    ],
+    "reddit_concerns": [
+      "People upset about cultural appropriation",
+      "Support for authentic alternatives"
+    ],
+    "learn_more_document_outline": [
+      "The Trademark Controversy",
+      "Impact on Original Creators"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 5,
+    "verification_score": 100
+  }
+}

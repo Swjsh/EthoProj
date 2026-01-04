@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/googexhibit991q22025.htm",
+      "title": "Document - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000115/googexhibit991q32024.htm",
+      "title": "Document - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000513/goog012714-ars.pdf",
+      "title": "PDF Alphabet 2024 Annual Report - SEC.gov",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2025/05/ftc-files-amicus-brief-dojs-proposed-final-judgment-against-google-antitrust-violations",
+      "title": "FTC Files Amicus Brief on DOJ’s Proposed Final Judgment ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-outlines-remedy-concerns-amicus-brief-after-jury-finds-google-illegally-monopolized-app-store",
+      "title": "FTC Outlines Remedy Concerns in Amicus Brief After Jury Finds ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/p859910epicvgoogleamicusbrief.jan2025.pdf",
+      "title": "24-6256 151-01 - Amicus Brief by Government or with Consent ...",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archive/opa/pr/2008/November/08-at-981.html",
+      "title": "#08-981: Yahoo! Inc. and Google Inc. Abandon Their Advertising...",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archive/atr/public/press_releases/2008/239167.htm",
+      "title": "Yahoo! Inc. and Google Inc. Abandon Their Advertising Agreement",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2004/bradleyArrest.htm",
+      "title": "Oak Park, California Computer Programmer Arrested for Extortion and...",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 4,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

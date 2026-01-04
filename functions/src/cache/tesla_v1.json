@@ -1,0 +1,152 @@
+{
+  "company_name": "Tesla",
+  "timestamp": "2025-12-29T22:56:42.122580-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Mock Company",
+    "sector": "Retail",
+    "corporate_persona": "The Legal Bully",
+    "overall_ethics_rating": "Mostly Negative",
+    "overall_score": 28,
+    "ethics_confidence": "High",
+    "reliability_score": 85,
+    "ethics_tags": [
+      "Trademark Bullying",
+      "Cultural Appropriation",
+      "Supply Chain Abuse",
+      "Child Labor"
+    ],
+    "headline_verdict": "US company trademarked a cultural term, sued original creators, and has documented child labor in supply chain.",
+    "human_cost_summary": "Small business owners in Australia were forced to close after being sued for selling authentic products they created. Children as young as 12 found working in overseas supplier factories. Families lost generational businesses.",
+    "short_summary": "Mock Company has documented child labor in their supply chain, aggressively sues small businesses for trademark infringement of cultural terms, and faces multiple labor violations.",
+    "risk_metrics": {
+      "severity_impact": 4.2,
+      "evidence_strength": 85,
+      "sector_benchmark": 55
+    },
+    "ethical_deal_breakers": [
+      {
+        "type": "child_labor",
+        "evidence": "2023 investigation found children aged 12-15 working in supplier factories in Vietnam",
+        "source_tier": 2,
+        "score_cap": 30,
+        "human_impact": "Minors forced to work 12+ hour days, denied education"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "avoid",
+      "emoji": "🚫",
+      "summary": "Documented child labor in supply chain makes this company impossible to recommend. Consider authentic alternatives from ethical manufacturers.",
+      "deal_breaker_override": true,
+      "better_alternatives_exist": true
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC warning for deceptive marketing",
+          "severity": 3,
+          "date": "2022"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settled trademark suit against Australian manufacturer",
+          "amount": "$2.5M",
+          "severity": 4
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Child labor in Vietnamese supplier factory",
+          "type": "child_labor",
+          "severity": 5
+        }
+      ],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "consumers": {
+        "rating": "Mixed",
+        "score": 45,
+        "verified_issues": "Overpriced products, some quality complaints.",
+        "severity": 2
+      },
+      "workers": {
+        "rating": "Negative",
+        "score": 20,
+        "verified_issues": "Child labor documented in supply chain. Tannery workers exposed to toxic chemicals.",
+        "severity": 5
+      },
+      "communities_culture": {
+        "rating": "Negative",
+        "score": 25,
+        "verified_issues": "Trademarked cultural term and sued original creators from that culture.",
+        "severity": 4
+      },
+      "environment": {
+        "rating": "Mostly Negative",
+        "score": 35,
+        "verified_issues": "Leather tanning uses toxic chromium. Limited transparency on environmental practices.",
+        "severity": 3
+      },
+      "governance_lobbying": {
+        "rating": "Mostly Negative",
+        "score": 40,
+        "verified_issues": "Uses aggressive legal tactics against smaller competitors.",
+        "severity": 3
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Children aged 12-15 found working in supplier factory",
+        "source_type": "journalism",
+        "source": "Reuters Investigation 2023",
+        "human_impact": "Minors denied education, working dangerous conditions",
+        "severity": 5,
+        "certainty": 90
+      },
+      {
+        "claim": "Sued Australian family business for $2.5M over trademark",
+        "source_type": "court_record",
+        "source": "Australian Federal Court 2019",
+        "human_impact": "40-year family business forced to close",
+        "severity": 4,
+        "certainty": 100
+      }
+    ],
+    "key_evidence_bullets": [
+      "🚫 DEAL BREAKER: Child labor documented in supply chain (Reuters 2023)",
+      "Trademarked cultural term and sued original Australian creators",
+      "Tannery workers exposed to carcinogenic chemicals",
+      "$2.5M lawsuit forced 40-year family business to close"
+    ],
+    "controversies": [
+      "Child labor in supply chain",
+      "Cultural trademark appropriation",
+      "Lawsuits against original creators"
+    ],
+    "reddit_concerns": [
+      "People upset about cultural appropriation",
+      "Support for authentic alternatives",
+      "Supply chain labor concerns"
+    ],
+    "unverified_leads": [
+      "Allegations of wage theft at distribution centers"
+    ],
+    "learn_more_document_outline": [
+      "The Trademark Controversy",
+      "Child Labor Investigation",
+      "Impact on Original Creators"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "mock",
+    "context_count": 5,
+    "verification_score": 100
+  }
+}

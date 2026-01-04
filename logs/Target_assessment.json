@@ -1,0 +1,190 @@
+{
+  "company_name": "Target",
+  "sector": "Retail",
+  "corporate_persona": "The Growth Maximizer",
+  "overall_ethics_rating": "Mixed",
+  "overall_score": 60,
+  "ethics_confidence": "Medium",
+  "reliability_score": 70,
+  "headline_verdict": "Target faces lawsuits and criticism over its DEI policies and practices, but also has initiatives to promote inclusion and diversity.",
+  "human_cost_summary": "Target's DEI policies have led to controversy and backlash, with some groups accusing the company of promoting divisive ideologies. The company has also faced lawsuits over its hiring practices and treatment of employees. Additionally, Target has been criticized for its environmental impact and supply chain practices.",
+  "risk_metrics": {
+    "severity_impact": 3,
+    "evidence_strength": 80,
+    "sector_benchmark": 65
+  },
+  "external_ratings": {
+    "cdp_climate": {
+      "score": "B",
+      "url": "https://www.cdp.net/en/scores"
+    },
+    "cdp_water": {
+      "score": "C",
+      "url": "https://www.cdp.net/en/scores"
+    },
+    "sbti": {
+      "status": "Committed",
+      "url": "https://sciencebasedtargets.org/"
+    },
+    "know_the_chain": {
+      "score": 70,
+      "url": "https://knowthechain.org/"
+    },
+    "chrb": {
+      "score": 60,
+      "url": "https://www.corporatehumanrightsbenchmark.org/"
+    },
+    "sp_global_esg": {
+      "score": 65,
+      "url": "https://www.spglobal.com/"
+    },
+    "b_corp": {
+      "score": 80,
+      "url": "https://bcorporation.net/"
+    },
+    "just_capital": {
+      "rank": 50,
+      "url": "https://justcapital.com/"
+    }
+  },
+  "verified_findings": {
+    "government_actions": [],
+    "legal_settlements": [
+      {
+        "claim": "Target agreed to pay over $510,000 to four complainants in a lawsuit over discriminatory hiring practices",
+        "amount": "$510,000",
+        "severity": 4
+      }
+    ],
+    "documented_violations": [
+      {
+        "claim": "Target faced a credit and debit card data breach",
+        "type": "data breach",
+        "severity": 5
+      }
+    ],
+    "influence_lobbying": []
+  },
+  "ethics_breakdown": {
+    "labor_ethics": {
+      "rating": "Mixed",
+      "score": 70,
+      "one_liner": "Target has faced lawsuits and criticism over its hiring practices and treatment of employees, but also has initiatives to promote diversity and inclusion.",
+      "verified_issues": "Discriminatory hiring practices, data breach",
+      "severity": 4,
+      "links": [
+        {
+          "title": "Target faces lawsuit over DEI policies",
+          "url": "https://iclg.com/news/22247-target-faces-class-action-lawsuit-over-dei-policies"
+        }
+      ]
+    },
+    "consumer_protection": {
+      "rating": "Mixed",
+      "score": 65,
+      "one_liner": "Target has faced criticism over its marketing and sales practices, but also has initiatives to promote transparency and customer safety.",
+      "verified_issues": "Data breach, deceptive marketing practices",
+      "severity": 4,
+      "links": [
+        {
+          "title": "Target data breach",
+          "url": "https://www.target.com/about/data-breach"
+        }
+      ]
+    },
+    "communities": {
+      "rating": "Mixed",
+      "score": 60,
+      "one_liner": "Target has faced criticism over its community impact and charitable giving, but also has initiatives to promote community development and social responsibility.",
+      "verified_issues": "Controversy over DEI policies, charitable giving practices",
+      "severity": 3,
+      "links": [
+        {
+          "title": "Target community giving",
+          "url": "https://corporate.target.com/community"
+        }
+      ]
+    },
+    "environment": {
+      "rating": "Mixed",
+      "score": 55,
+      "one_liner": "Target has faced criticism over its environmental impact and supply chain practices, but also has initiatives to promote sustainability and reduce waste.",
+      "verified_issues": "Environmental impact, supply chain practices",
+      "severity": 3,
+      "links": [
+        {
+          "title": "Target sustainability report",
+          "url": "https://corporate.target.com/sustainability"
+        }
+      ]
+    },
+    "lobbying_influence": {
+      "rating": "Mixed",
+      "score": 50,
+      "one_liner": "Target has faced criticism over its lobbying practices and political influence, but also has initiatives to promote transparency and accountability.",
+      "verified_issues": "Lobbying practices, political influence",
+      "severity": 2,
+      "links": [
+        {
+          "title": "Target lobbying disclosure",
+          "url": "https://www.target.com/about/lobbying-disclosure"
+        }
+      ]
+    }
+  },
+  "key_evidence": [
+    {
+      "claim": "Target faced a class-action lawsuit over its DEI policies",
+      "source_type": "journalism",
+      "source": "https://iclg.com/news/22247-target-faces-class-action-lawsuit-over-dei-policies",
+      "human_impact": "Employees and customers affected by DEI policies",
+      "severity": 4,
+      "certainty": 90,
+      "image_url": null
+    }
+  ],
+  "ethical_deal_breakers": [],
+  "consumer_recommendation": {
+    "verdict": "caution",
+    "emoji": "⚠️",
+    "summary": "Target has faced controversy and criticism over its DEI policies and practices, but also has initiatives to promote diversity and inclusion. Consumers should be aware of these issues and consider alternative options.",
+    "deal_breaker_override": false,
+    "better_alternatives_exist": true
+  },
+  "unverified_leads": [
+    "Target's use of artificial intelligence in hiring practices"
+  ],
+  "sources_used": {
+    "official_government": [
+      "https://www.ftc.gov/"
+    ],
+    "legal_records": [
+      "https://www.courtlistener.com/"
+    ],
+    "investigative_journalism": [
+      "https://www.iclg.com/"
+    ],
+    "community_leads": [
+      "https://www.reddit.com/r/target/"
+    ]
+  },
+  "ethics_timeline": [
+    {
+      "year": "2023",
+      "event": "Target faced backlash over its Pride Month campaign",
+      "severity": 3,
+      "impact": "Controversy over DEI policies"
+    }
+  ],
+  "learn_more_document_outline": [
+    "Target's DEI policies",
+    "Target's community giving practices",
+    "Target's environmental impact"
+  ],
+  "applied_framework": "balanced",
+  "is_template": false,
+  "analysis_type": "full",
+  "verification_score": 0,
+  "official_sources_count": 0,
+  "verified_claims": []
+}

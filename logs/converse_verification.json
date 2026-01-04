@@ -1,0 +1,83 @@
+{
+  "verification_score": 100,
+  "verified_claims": [],
+  "official_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1005516/000117891313001267/zk1313012.htm",
+      "title": "zk1313012.htm",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1001039/000119312507252227/d10k.htm",
+      "title": "Form 10-K",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1005516/000117891312001252/zk1211382.htm",
+      "title": "zk1211382.htm",
+      "source_name": "SEC EDGAR",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/c-3614-alpine-industries-inc-william-j-converse",
+      "title": "Alpine Industries, Inc. and William J. Converse",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2000/04/government-seeks-civil-contempt-against-alpine-industries",
+      "title": "Government Seeks Civil Contempt Against Alpine Industries",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/alpine-industries-inc-william-j-converse-timeline-item-2000-04-18",
+      "title": "Alpine Industries, Inc. and William J. Converse (timeline item)",
+      "source_name": "FTC",
+      "source_type": "regulatory",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-sdoh/pr/logan-county-man-sentenced-attempting-have-sex-minor-daughters-exchange-handyman-work",
+      "title": "Southern District of Ohio | Logan County Man Sentenced for ...",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-ks/pr/former-vice-president-sentenced-embezzling-100000-bank",
+      "title": "Former Vice President Sentenced For Embezzling $100,000+ from ...",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    },
+    {
+      "url": "https://www.justice.gov/usao-wdla/pr/federal-grand-jury-returns-indictment-charging-local-physician-and-lpn-illegally",
+      "title": "Western District of Louisiana | Federal Grand Jury Returns ...",
+      "source_name": "DOJ",
+      "source_type": "legal",
+      "weight": 0.95,
+      "related_claim": ""
+    }
+  ],
+  "reddit_sources_count": 1,
+  "total_claims_found": 0,
+  "regulatory_sources": 6,
+  "legal_sources": 3,
+  "news_sources": 0
+}

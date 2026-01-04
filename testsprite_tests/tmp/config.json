@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "EthoScan",
+    "projectPath": "c:\\Users\\jackw\\Desktop\\EthoScan",
+    "testIds": [],
+    "additionalInstruction": "Run comprehensive frontend tests covering the main pages, components, and user flows. Focus on testing the landing page, company search, and dashboard functionality.",
+    "envs": {
+      "API_KEY": "sk-user-653gM-qXidvGmDLwio7zye7vt810JT5NKA7hPB7Tgwt4ISPW8F3NlBqi1EnNdrGWrO0eltxEHvp6XVwDUAcEcCDot9vuHVNNyNVUSPtGoUacZ0cOXt6cSMFDyGoQh8dyBj8"
+    }
+  },
+  "proxy": "http://df9d2a6d-e691-439e-988d-26fa078c84ed:rCLbmXsMKtJZwHAI5YRArgNrc7EBbH82@tun.testsprite.com:8080"
+}

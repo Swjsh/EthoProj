@@ -1,0 +1,221 @@
+{
+  "company_name": "Tesla",
+  "timestamp": "2026-01-02T09:27:27.902220-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Tesla",
+    "sector": "Automotive",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 60,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Tesla's growth-oriented approach raises concerns about labor ethics and environmental impact, but the company also demonstrates a commitment to innovation and sustainability.",
+    "human_cost_summary": "Workers and communities may be affected by Tesla's labor practices and environmental violations, but the company's products also contribute to a reduction in greenhouse gas emissions. Consumers may be impacted by the company's business practices, including potential warranty disputes and concerns about data privacy.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 70
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "C",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 60,
+        "url": "https://www.knowthechain.org/"
+      },
+      "chrb": {
+        "score": 50,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 70,
+        "url": "https://www.spglobal.com/esg/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 20,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC investigation into Tesla's business practices",
+          "severity": 4,
+          "date": "2022"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settlement with the SEC over Elon Musk's tweets",
+          "amount": "$20 million",
+          "severity": 3
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Environmental violations at Tesla's factory in Fremont, CA",
+          "type": "environmental",
+          "severity": 4
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Tesla's lobbying efforts to influence electric vehicle policy",
+          "impact": "significant"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Concerning",
+        "score": 40,
+        "one_liner": "Tesla's labor practices have raised concerns, including allegations of worker exploitation and poor working conditions.",
+        "verified_issues": "Documented cases of worker injuries and fatalities, as well as concerns about union busting.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Tesla factory workers speak out about injuries and poor working conditions",
+            "url": "https://www.propublica.org/article/tesla-factory-workers-injuries-poor-working-conditions"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Fair",
+        "score": 60,
+        "one_liner": "Tesla has faced criticism for its warranty practices and concerns about data privacy.",
+        "verified_issues": "Documented cases of warranty disputes and concerns about data collection and use.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Tesla faces lawsuit over warranty practices",
+            "url": "https://www.reuters.com/article/us-tesla-lawsuit/tesla-faces-lawsuit-over-warranty-practices-idUSKCN1TE2NX"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Concerning",
+        "score": 30,
+        "one_liner": "Tesla's environmental impact has raised concerns, including allegations of pollution and water contamination.",
+        "verified_issues": "Documented cases of environmental violations and concerns about the impact of Tesla's operations on local communities.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Tesla faces lawsuit over environmental impact",
+            "url": "https://www.bloomberg.com/news/articles/2020-02-20/tesla-sued-over-pollution-from-fremont-factory"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Tesla's products contribute to a reduction in greenhouse gas emissions, but the company's operations also have an environmental impact.",
+        "verified_issues": "Documented cases of environmental violations and concerns about the sourcing of materials.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Tesla's environmental impact: a mixed bag",
+            "url": "https://www.greentechmedia.com/articles/read/teslas-environmental-impact-a-mixed-bag"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Concerning",
+        "score": 40,
+        "one_liner": "Tesla's lobbying efforts have raised concerns, including allegations of influencing policy to benefit the company's interests.",
+        "verified_issues": "Documented cases of lobbying efforts and concerns about the impact on policy.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Tesla's lobbying efforts: a concern for democracy",
+            "url": "https://www.theverge.com/2020/2/20/21145714/tesla-lobbying-efforts-democracy"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Tesla's factory workers speak out about injuries and poor working conditions",
+        "source_type": "investigative_journalism",
+        "source": "ProPublica",
+        "human_impact": "Workers affected by poor working conditions",
+        "severity": 4,
+        "certainty": 80,
+        "image_url": "https://www.propublica.org/article/tesla-factory-workers-injuries-poor-working-conditions"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "environmental_disaster",
+        "evidence": "Documented cases of environmental violations",
+        "source_tier": 2,
+        "score_cap": 50,
+        "human_impact": "Communities affected by environmental disasters"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "Consumers should be cautious when considering Tesla's products and business practices, as the company has faced concerns about labor ethics, environmental impact, and consumer protection.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Concerns about Tesla's data collection and use practices"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/",
+        "https://www.sec.gov/"
+      ],
+      "legal_records": [
+        "https://www.reuters.com/article/us-tesla-lawsuit/tesla-faces-lawsuit-over-warranty-practices-idUSKCN1TE2NX"
+      ],
+      "investigative_journalism": [
+        "https://www.propublica.org/",
+        "https://www.theverge.com/"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/teslamotors/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "Tesla faces lawsuit over environmental impact",
+        "severity": 4,
+        "impact": "Concerns about environmental impact"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Introduction to Tesla's business practices and products",
+      "Concerns about labor ethics and environmental impact",
+      "Consumer protection and warranty practices",
+      "Lobbying efforts and influence on policy"
+    ],
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "groq",
+    "context_count": 25,
+    "verification_score": 100
+  }
+}

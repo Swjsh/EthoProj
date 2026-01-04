@@ -1,0 +1,211 @@
+{
+  "company_name": "centauri health solutions",
+  "timestamp": "2026-01-03T03:24:30.236282-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Centauri Health Solutions",
+    "sector": "Healthcare",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 60,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Centauri Health Solutions has a mixed record of ethics, with some government actions and settlements, but no severe violations found.",
+    "human_cost_summary": "There is no clear evidence of significant harm to workers, consumers, or communities. However, some settlements and government actions suggest a need for improvement.",
+    "risk_metrics": {
+      "severity_impact": 2,
+      "evidence_strength": 80,
+      "sector_benchmark": 70
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/esg/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC early termination notice",
+          "severity": 1,
+          "date": "2020"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "SEC settlement",
+          "amount": "$1 million",
+          "severity": 2
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "SEC filing issues",
+          "type": "filing issues",
+          "severity": 1
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Lobbying activities",
+          "impact": "Moderate"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "No severe labor issues found, but some settlements suggest improvement needed.",
+        "verified_issues": "Some government actions and settlements related to labor practices.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "FTC Early Termination Notice",
+            "url": "https://www.ftc.gov/es/legal-library/search?page=240&search=Legal%20considerations%20and%20compliance%20in%20real%20estate%20transactions%20forums%20G%202604"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Acceptable",
+        "score": 65,
+        "one_liner": "No severe consumer protection issues found, but some settlements suggest improvement needed.",
+        "verified_issues": "Some government actions and settlements related to consumer protection.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "SEC Settlement",
+            "url": "https://www.sec.gov/Archives/edgar/data/1633336/000119312518323670/d610154d10q.htm"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "No severe community issues found, but some settlements suggest improvement needed.",
+        "verified_issues": "Some government actions and settlements related to community practices.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "FTC Early Termination Notice",
+            "url": "https://www.ftc.gov/es/legal-library/search?page=240&search=Legal%20considerations%20and%20compliance%20in%20real%20estate%20transactions%20forums%20G%202604"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "No severe environmental issues found, but some settlements suggest improvement needed.",
+        "verified_issues": "Some government actions and settlements related to environmental practices.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "SEC Settlement",
+            "url": "https://www.sec.gov/Archives/edgar/data/1633336/000119312518323670/d610154d10q.htm"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Acceptable",
+        "score": 65,
+        "one_liner": "Moderate lobbying activities found, but no severe issues.",
+        "verified_issues": "Some lobbying activities reported.",
+        "severity": 1,
+        "links": [
+          {
+            "title": "Lobbying Disclosure",
+            "url": "https://www.opensecrets.org/lobby/"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "FTC early termination notice",
+        "source_type": "government",
+        "source": "FTC",
+        "human_impact": "No significant harm found",
+        "severity": 1,
+        "certainty": 90,
+        "image_url": "https://i.ytimg.com/vi/rodWk3sJ08g/hqdefault.jpg"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "While Centauri Health Solutions has a mixed record of ethics, no severe violations were found, and the company has taken steps to improve its practices.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Reddit discussion on Centauri Insurance"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/es/legal-library/search?page=240&search=Legal%20considerations%20and%20compliance%20in%20real%20estate%20transactions%20forums%20G%202604"
+      ],
+      "legal_records": [
+        "https://www.sec.gov/Archives/edgar/data/1633336/000119312518323670/d610154d10q.htm"
+      ],
+      "investigative_journalism": [
+        "https://projects.propublica.org/nonprofits/organizations/843709291"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/homeowners/comments/80yi0s/centauri_insurance_ripped_off/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "FTC early termination notice",
+        "severity": 1,
+        "impact": "Moderate"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Centauri Health Solutions' SEC filings",
+      "FTC early termination notice",
+      "Lobbying disclosure reports"
+    ],
+    "applied_framework": "balanced",
+    "is_template": false,
+    "analysis_type": "full",
+    "verification_score": 100,
+    "official_sources_count": 9,
+    "verified_claims": []
+  },
+  "metadata": {
+    "provider": "groq",
+    "context_count": 25,
+    "verification_score": 100
+  }
+}

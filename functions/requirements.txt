@@ -1,0 +1,13 @@
+# Cloud Function Dependencies
+functions-framework==3.*
+firebase-functions
+google-cloud-firestore
+requests>=2.31.0
+trafilatura>=1.6.0
+duckduckgo-search>=4.1.1
+groq>=0.4.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+
+# Performance Optimization Dependencies
+cachetools>=5.3.0

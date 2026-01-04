@@ -1,0 +1,66 @@
+{
+  "tech_stack": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Python 3.11",
+    "Firebase (Hosting, Cloud Functions, Firestore)",
+    "Groq API (Llama 3 models)",
+    "Spline 3D",
+    "Radix UI",
+    "React Hook Form",
+    "Zod validation",
+    "Framer Motion",
+    "DuckDuckGo Search",
+    "Trafilatura",
+    "Google Cloud Platform"
+  ],
+  "features": [
+    {
+      "name": "Company Search API",
+      "description": "POST endpoint that validates and searches for companies with rate limiting (20 req/min per IP)",
+      "files": ["frontend/app/api/company/search/route.ts"]
+    },
+    {
+      "name": "Landing Page",
+      "description": "Home/hero page with Spline 3D visualization and company search interface",
+      "files": ["frontend/app/page.tsx"]
+    },
+    {
+      "name": "Company Dashboard",
+      "description": "Dynamic company analysis page with streaming analysis and ethical scoring",
+      "files": ["frontend/app/company/[name]/page.tsx"]
+    },
+    {
+      "name": "Search Bar Component",
+      "description": "Interactive search input with autocomplete and company validation",
+      "files": ["frontend/components/search-bar.tsx"]
+    },
+    {
+      "name": "Auth Context",
+      "description": "Global authentication state management with Firebase Auth and guest mode",
+      "files": ["frontend/context/AuthContext.tsx"]
+    },
+    {
+      "name": "LLM Service",
+      "description": "Groq API integration with dual-key load balancing and token optimization",
+      "files": ["src/llm_service.py"]
+    },
+    {
+      "name": "Web Scraper",
+      "description": "Multi-source web scraping with DuckDuckGo, Reddit, and .gov sites",
+      "files": ["src/scraper.py"]
+    },
+    {
+      "name": "Security Module",
+      "description": "Input validation, sanitization, rate limiting, and secure logging",
+      "files": ["src/security.py"]
+    },
+    {
+      "name": "CLI Orchestrator",
+      "description": "Main entry point coordinating entire analysis workflow",
+      "files": ["src/main.py"]
+    }
+  ]
+}

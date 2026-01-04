@@ -1,0 +1,184 @@
+{
+  "company_name": "Adidas",
+  "sector": "Sportswear",
+  "corporate_persona": "The Growth Maximizer",
+  "overall_ethics_rating": "Mostly Negative",
+  "overall_score": 40,
+  "ethics_confidence": "Medium",
+  "reliability_score": 60,
+  "headline_verdict": "Adidas faces criticism for labor practices, environmental impact, and cultural appropriation, raising concerns about its commitment to ethical standards.",
+  "human_cost_summary": "Adidas has been linked to wage theft, union busting, and exploitation of workers in its supply chain, with over 30,000 workers affected. The company has also been accused of cultural appropriation and contributing to deforestation and modern slavery.",
+  "risk_metrics": {
+    "severity_impact": 4,
+    "evidence_strength": 80,
+    "sector_benchmark": 50
+  },
+  "external_ratings": {
+    "cdp_climate": {
+      "score": "C",
+      "url": "https://www.cdp.net/"
+    },
+    "cdp_water": {
+      "score": "B",
+      "url": "https://www.cdp.net/"
+    },
+    "sbti": {
+      "status": "Committed",
+      "url": "https://sciencebasedtargets.org/"
+    },
+    "know_the_chain": {
+      "score": 60,
+      "url": "https://www.knowthechain.org/"
+    },
+    "chrb": {
+      "score": 40,
+      "url": "https://www.corporatehumanrightsbenchmark.org/"
+    },
+    "sp_global_esg": {
+      "score": 50,
+      "url": "https://www.spglobal.com/"
+    },
+    "b_corp": {
+      "score": 0,
+      "url": "https://bcorporation.net/"
+    },
+    "just_capital": {
+      "rank": 100,
+      "url": "https://justcapital.com/"
+    }
+  },
+  "verified_findings": {
+    "government_actions": [],
+    "legal_settlements": [],
+    "documented_violations": [
+      {
+        "claim": "Wage theft and union busting",
+        "type": "Labor violation",
+        "severity": 5
+      }
+    ],
+    "influence_lobbying": []
+  },
+  "ethics_breakdown": {
+    "labor_ethics": {
+      "rating": "Mostly Negative",
+      "score": 30,
+      "one_liner": "Adidas has been linked to labor violations, including wage theft and union busting.",
+      "verified_issues": "Over 30,000 workers affected by wage theft, and allegations of union busting in Myanmar.",
+      "severity": 5,
+      "links": [
+        {
+          "title": "Adidas linked to wage theft and union busting",
+          "url": "https://www.ethicalconsumer.org/company-profile/adidas-ag"
+        }
+      ]
+    },
+    "consumer_protection": {
+      "rating": "Neutral",
+      "score": 50,
+      "one_liner": "No significant consumer protection issues found.",
+      "verified_issues": "",
+      "severity": 1,
+      "links": []
+    },
+    "communities": {
+      "rating": "Mostly Negative",
+      "score": 30,
+      "one_liner": "Adidas has been accused of cultural appropriation and contributing to deforestation and modern slavery.",
+      "verified_issues": "Allegations of cultural appropriation and contribution to deforestation and modern slavery.",
+      "severity": 5,
+      "links": [
+        {
+          "title": "Adidas accused of cultural appropriation",
+          "url": "https://www.ainvest.com/news/brand-sustainability-cultural-sensitivity-adidas-missteps-reveal-risks-global-investors-2508/"
+        }
+      ]
+    },
+    "environment": {
+      "rating": "Mostly Negative",
+      "score": 30,
+      "one_liner": "Adidas has been accused of contributing to deforestation and modern slavery.",
+      "verified_issues": "Allegations of contribution to deforestation and modern slavery.",
+      "severity": 5,
+      "links": [
+        {
+          "title": "Adidas linked to deforestation and modern slavery",
+          "url": "https://fashionunited.com/news/business/adidas-responds-to-accusations-that-sports-shoes-contribute-to-deforestation-and-modern-slavery/2024011857939"
+        }
+      ]
+    },
+    "lobbying_influence": {
+      "rating": "Neutral",
+      "score": 50,
+      "one_liner": "No significant lobbying influence issues found.",
+      "verified_issues": "",
+      "severity": 1,
+      "links": []
+    }
+  },
+  "key_evidence": [
+    {
+      "claim": "Adidas linked to wage theft and union busting",
+      "source_type": "investigative journalism",
+      "source": "https://www.ethicalconsumer.org/company-profile/adidas-ag",
+      "human_impact": "Over 30,000 workers affected",
+      "severity": 5,
+      "certainty": 80,
+      "image_url": ""
+    }
+  ],
+  "ethical_deal_breakers": [
+    {
+      "type": "modern_slavery",
+      "evidence": "Allegations of contribution to modern slavery",
+      "source_tier": 3,
+      "score_cap": 20,
+      "human_impact": "Workers affected by modern slavery"
+    }
+  ],
+  "consumer_recommendation": {
+    "verdict": "find_alternatives",
+    "emoji": "⚠️",
+    "summary": "While Adidas has made some efforts to improve its sustainability and labor practices, the company's history of labor violations and environmental impact raises concerns. Consumers may want to consider alternative brands with better track records.",
+    "deal_breaker_override": false,
+    "better_alternatives_exist": true
+  },
+  "unverified_leads": [
+    "Allegations of tax avoidance and excessive executive pay"
+  ],
+  "sources_used": {
+    "official_government": [],
+    "legal_records": [],
+    "investigative_journalism": [
+      "https://www.ethicalconsumer.org/company-profile/adidas-ag",
+      "https://www.ainvest.com/news/brand-sustainability-cultural-sensitivity-adidas-missteps-reveal-risks-global-investors-2508/",
+      "https://fashionunited.com/news/business/adidas-responds-to-accusations-that-sports-shoes-contribute-to-deforestation-and-modern-slavery/2024011857939"
+    ],
+    "community_leads": []
+  },
+  "ethics_timeline": [
+    {
+      "year": "2021",
+      "event": "Adidas linked to wage theft and union busting",
+      "severity": 5,
+      "impact": "Over 30,000 workers affected"
+    },
+    {
+      "year": "2022",
+      "event": "Adidas accused of cultural appropriation",
+      "severity": 5,
+      "impact": "Contribution to deforestation and modern slavery"
+    }
+  ],
+  "learn_more_document_outline": [
+    "Introduction to Adidas' ethics controversies",
+    "Labor practices and wage theft",
+    "Cultural appropriation and environmental impact",
+    "Consumer recommendations and alternatives"
+  ],
+  "is_template": false,
+  "analysis_type": "full",
+  "verification_score": 0,
+  "official_sources_count": 0,
+  "verified_claims": []
+}
