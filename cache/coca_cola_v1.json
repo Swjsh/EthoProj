@@ -1,0 +1,15 @@
+{
+  "company_name": "coca cola",
+  "timestamp": "2026-01-04T19:16:39.416747-05:00",
+  "version": "1.0",
+  "data": {
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

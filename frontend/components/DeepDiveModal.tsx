@@ -246,7 +246,7 @@ export function DeepDiveModal({
                                 <div className="flex flex-col">
                                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Active Search Coverage</span>
                                     <span className="text-xl font-display font-black text-emerald-500">
-                                        {activeCount}/8 Channels
+                                        {activeCount}/{Object.keys(CHANNEL_CONFIGS).length} Channels
                                     </span>
                                 </div>
 

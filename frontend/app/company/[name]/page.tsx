@@ -19,7 +19,8 @@ import SpotlightCard from "@/components/visuals/SpotlightCard"
 import { ReportLoadingScreen } from "@/components/ReportLoadingScreen"
 import HeroParticle from "@/components/visuals/HeroParticle"
 import { List2 } from "@/components/ui/list-2"
-import { LegalDisclaimer } from "@/components/LegalDisclaimer"
+import { UnifiedFooter } from "@/components/LegalDisclaimer"
+import { HeroReportSlide } from "@/components/HeroReportSlide"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // EthoScan Premium Company Report Page
@@ -149,9 +150,14 @@ export default function CompanyPage() {
   const [analyzing, setAnalyzing] = useState(false)
   const [analyzeStatus, setAnalyzeStatus] = useState<string>('')
   const [error, setError] = useState<string | null>(null)
+  const [minimumTimeMet, setMinimumTimeMet] = useState(false)
+  const [showHeroSlide, setShowHeroSlide] = useState(false)
+  const [heroSlideDismissed, setHeroSlideDismissed] = useState(false)
 
   const abortControllerRef = useRef<AbortController | null>(null)
   const isMountedRef = useRef(true)
+  const minimumTimeRef = useRef<NodeJS.Timeout | null>(null)
+  const heroSlideDismissedRef = useRef(false)
 
   // Stable report identity to prevent flickering
   const reportId = useMemo(() => {
@@ -175,6 +181,19 @@ export default function CompanyPage() {
 
     setLoading(true)
     setError(null)
+    setMinimumTimeMet(false)
+    // Reset hero slide state when company changes
+    setShowHeroSlide(false)
+    setHeroSlideDismissed(false)
+    heroSlideDismissedRef.current = false
+
+    // Enforce 10-second minimum loading time
+    if (minimumTimeRef.current) {
+      clearTimeout(minimumTimeRef.current)
+    }
+    minimumTimeRef.current = setTimeout(() => {
+      setMinimumTimeMet(true)
+    }, 10000)
 
     // Generate stable cache key
     const cacheKey = `${companyName.toLowerCase().replace(/[^a-z0-9]/g, '-')}${phases ? '_' + phases : ''}${framework && framework !== 'balanced' ? '_' + framework : ''}`
@@ -191,6 +210,12 @@ export default function CompanyPage() {
             console.log(`[FRONTEND CACHE] Using local cache for ${companyName} (${Math.floor(age / 1000)}s old)`)
             setData(entry.data)
             setLoading(false)
+            // Show hero slide after cache load (if not already dismissed)
+            setTimeout(() => {
+              if (!heroSlideDismissedRef.current) {
+                setShowHeroSlide(true)
+              }
+            }, 500)
             return true
           }
         }
@@ -252,6 +277,12 @@ export default function CompanyPage() {
           setData(resData)
           setAnalyzing(false)
           setLoading(false)
+          // Show hero slide after data loads (if not already dismissed)
+          setTimeout(() => {
+            if (!heroSlideDismissedRef.current) {
+              setShowHeroSlide(true)
+            }
+          }, 500)
         }
 
         // Return data for background processing
@@ -287,13 +318,13 @@ export default function CompanyPage() {
     // Cleanup
     return () => {
       clearInterval(refreshInterval)
+      if (minimumTimeRef.current) {
+        clearTimeout(minimumTimeRef.current)
+      }
     }
   }, [companyName, phases, framework])
 
-
-
   // Save to History for UX
-
   useEffect(() => {
     if (data && !loading && !analyzing && data.company_name) {
       // Use the most descriptive text available for the tile description
@@ -310,10 +341,19 @@ export default function CompanyPage() {
     }
   }, [data, loading, analyzing, addToHistory])
 
+  // Reset hero slide state when data changes to prevent infinite loops
+  useEffect(() => {
+    if (!data) {
+      setShowHeroSlide(false)
+      setHeroSlideDismissed(false)
+      heroSlideDismissedRef.current = false
+    }
+  }, [data])
+
   // ═══════════════════════════════════════════════════════════════════════════
   // Loading State
   // ═══════════════════════════════════════════════════════════════════════════
-  if (loading || analyzing) {
+  if (loading || analyzing || !minimumTimeMet) {
     return (
       <ReportLoadingScreen
         message={analyzing ? `Analyzing ${companyName}` : `Scanning ${companyName}`}
@@ -325,6 +365,7 @@ export default function CompanyPage() {
           "Financial Filings",
           "Government Records"
         ]}
+        enforceMinimumTime={10000}
       />
     )
   }
@@ -403,6 +444,42 @@ export default function CompanyPage() {
   // ═══════════════════════════════════════════════════════════════════════════
   if (!data) return null
 
+  // Show hero slide if data is loaded and hero slide is active
+  if (showHeroSlide && data && !heroSlideDismissed) {
+    // Extract key findings for the hero slide
+    const keyFindings = data.key_findings ||
+      data.key_evidence?.slice(0, 4).map(e => e.claim) ||
+      data.controversies?.slice(0, 4) ||
+      [data.short_summary || data.headline_verdict || `Analysis of ${companyName} completed with overall score of ${score}.`]
+
+    return (
+      <HeroReportSlide
+        companyName={displayName}
+        overallScore={score}
+        keyFindings={keyFindings}
+        sourcesData={{
+          sources: data.sources,
+          sources_used: data.sources_used
+        }}
+        onContinue={() => {
+          // Prevent multiple calls
+          if (heroSlideDismissedRef.current) return
+          setHeroSlideDismissed(true)
+          heroSlideDismissedRef.current = true
+          setShowHeroSlide(false)
+        }}
+        onBack={() => {
+          // Prevent multiple calls
+          if (heroSlideDismissedRef.current) return
+          setHeroSlideDismissed(true)
+          heroSlideDismissedRef.current = true
+          setShowHeroSlide(false)
+          // Navigate back to explore
+          window.location.href = '/explore'
+        }}
+      />
+    )
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-amber-500/30">
@@ -675,6 +752,7 @@ export default function CompanyPage() {
             {/* Hero Selection Logic: ALWAYS use abstract imagery for legal safety (no faces) */}
             {(() => {
               // LEGAL CYA: Only use abstract/tech images - never scraped images that might contain faces
+              // Using reliable placeholder service as fallback for Unsplash
               const abstractImages = [
                 "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80", // Tech chip/circuit
                 "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80", // Data visualization
@@ -688,6 +766,15 @@ export default function CompanyPage() {
                 "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80", // Cyber grid
                 "https://images.unsplash.com/photo-1531297461136-82lw9z2x3b89?auto=format&fit=crop&w=1200&q=80", // AI chip
                 "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1200&q=80", // Tech lab
+              ];
+
+              // Fallback gradient colors if images fail
+              const fallbackGradients = [
+                "from-slate-800 to-slate-950",
+                "from-slate-900 to-slate-950",
+                "from-amber-900 to-slate-950",
+                "from-emerald-900 to-slate-950",
+                "from-blue-900 to-slate-950"
               ];
 
               const evidence = data.key_evidence || [];
@@ -710,10 +797,12 @@ export default function CompanyPage() {
                 // Use claim text + company name + reportId + index as seed to ensure uniqueness across reports
                 const seed = (item.claim || '') + (data.company_name || '') + reportId + idx.toString();
                 const imageIndex = getPseudoRandom(seed) % abstractImages.length;
+                const gradientIndex = getPseudoRandom(seed + 'gradient') % fallbackGradients.length;
 
                 return {
                   ...item,
                   _displayImage: abstractImages[imageIndex],
+                  _fallbackGradient: fallbackGradients[gradientIndex],
                   _isAbstractVisual: true // Flag that this is an abstract visual representation
                 };
               });
@@ -731,10 +820,13 @@ export default function CompanyPage() {
                   {/* Background: Gradient base */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${idx === 0 ? 'from-slate-800 to-slate-950' : 'from-slate-900 to-slate-950'}`} />
 
+                  {/* Background gradient fallback */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${item._fallbackGradient} opacity-80`} />
+
                   {/* Image - always show (either real or AI-generated fallback) */}
                   <img
                     src={item._displayImage}
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-110 opacity-60 group-hover:opacity-40 mix-blend-overlay"
                     alt={item.claim}
                     loading="lazy"
                     style={{
@@ -744,8 +836,9 @@ export default function CompanyPage() {
                       objectPosition: 'center'
                     }}
                     onError={(e) => {
-                      // If even the fallback fails, hide the img and show gradient only
+                      // If image fails, hide it and rely on the gradient background
                       e.currentTarget.style.display = 'none';
+                      e.currentTarget.parentElement?.classList.add('bg-gradient-to-br', item._fallbackGradient);
                     }}
                   />
 
@@ -832,7 +925,7 @@ export default function CompanyPage() {
                     </div>
                     <h3 className="text-2xl font-display font-black text-white mb-4">Investigative Ledger</h3>
                     <p className="text-sm text-slate-400 leading-relaxed italic mb-8 max-w-xs">
-                      &quot;Collective analysis across 6 dimensions identifies core ethical trends and systemic risks.&quot;
+                      "Collective analysis across 6 dimensions identifies core ethical trends and systemic risks."
                     </p>
                     <div className="w-full pt-8 border-t border-white/10">
                       <div className="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em] mb-2 font-display">Verified Evidence Pilled</div>
@@ -900,7 +993,7 @@ export default function CompanyPage() {
                             <ExternalLink className="w-3 h-3 text-amber-500" />
                           </div>
                           <p className="text-slate-300 text-base leading-relaxed font-medium italic relative z-10">
-                            &quot;{displaySummary}&quot;
+                            "{displaySummary}"
                           </p>
                         </div>
                       </a>
@@ -1016,7 +1109,6 @@ export default function CompanyPage() {
                         );
                       })()}
 
-
                       {item?.verified_issues && (
                         <div className="mt-8 pt-6 border-t border-white/5">
                           <div className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-3">Narrative Analysis</div>
@@ -1050,9 +1142,9 @@ export default function CompanyPage() {
           </div>
         </div>
 
-        {/* Legal Disclaimer */}
+        {/* Unified Footer */}
         <div className="max-w-7xl mx-auto px-6 mb-12">
-          <LegalDisclaimer />
+          <UnifiedFooter />
         </div>
       </main>
     </div>

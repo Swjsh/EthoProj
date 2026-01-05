@@ -1,15 +1,37 @@
 'use client'
 
-import { useRef, useCallback, useState, useEffect } from 'react'
-import { SplineScene, SplineApp } from "@/components/ui/splite"
+import { useRef, useCallback, useState, useEffect, Suspense } from 'react'
+import dynamic from 'next/dynamic'
 import { Card } from "@/components/ui/card"
-import { AntiGravityParticle } from "@/components/visuals/AntiGravityParticle"
 import Link from "next/link"
-import { EnhancedOnboardingTour } from "@/components/EnhancedOnboardingTour"
+
+// Dynamic imports to prevent HMR issues
+const AntiGravityParticle = dynamic(
+    () => import('@/components/visuals/AntiGravityParticle').then(mod => mod.AntiGravityParticle),
+    { ssr: false, loading: () => null }
+)
+
+const EnhancedOnboardingTour = dynamic(
+    () => import('@/components/EnhancedOnboardingTour').then(mod => mod.EnhancedOnboardingTour),
+    { ssr: false, loading: () => null }
+)
+
+const SplineScene = dynamic(
+    () => import('@/components/ui/splite').then(mod => mod.SplineScene),
+    { ssr: false, loading: () => null }
+)
+
+// Type for SplineApp (defined locally to avoid import issues)
+interface SplineApp {
+    emitEvent: (eventName: string, objectName: string) => void;
+    setVariable: (variableName: string, value: unknown) => void;
+    findObjectByName: (name: string) => unknown;
+}
 
 const ROBOT_SCENE_URL = "/robot_v2.splinecode"
 
-export default function LandingPage() {
+// Separate component for the main content to isolate HMR scope
+function MainContent() {
     const splineRef = useRef<SplineApp | null>(null)
     const [walkthroughOpen, setWalkthroughOpen] = useState(false)
     const [isSplineReady, setIsSplineReady] = useState(false)
@@ -19,29 +41,46 @@ export default function LandingPage() {
         setIsSplineReady(true)
     }, [])
 
-    // Mouse tracking effect - Spline handles native tracking on full viewport
+    // Enhanced mouse tracking effect - tracks across entire landing page
     useEffect(() => {
         if (!isSplineReady || !splineRef.current) return
 
         let mouseX = 0
         let mouseY = 0
         let rafId: number | null = null
+        let isTracking = true
 
         const handleMouseMove = (e: MouseEvent) => {
-            // Store mouse position without immediate update
-            mouseX = (e.clientX / window.innerWidth) * 200 - 100
-            mouseY = (e.clientY / window.innerHeight) * 200 - 100
+            if (!isTracking) return
+
+            // Calculate normalized coordinates across entire viewport
+            // This ensures robot tracks mouse anywhere on the landing page
+            const normalizedX = (e.clientX / window.innerWidth) * 2 - 1  // -1 to 1
+            const normalizedY = (e.clientY / window.innerHeight) * 2 - 1  // -1 to 1
+
+            // Scale to Spline's expected range (-100 to 100)
+            mouseX = normalizedX * 100
+            mouseY = normalizedY * 100
         }
 
         const updateSplineVariables = () => {
-            if (!splineRef.current) return
+            if (!splineRef.current || !isTracking) return
 
             // Update Spline variables synchronized with browser refresh rate
             try {
+                // Try multiple variable names for maximum compatibility
                 splineRef.current.setVariable?.('MouseX', mouseX)
                 splineRef.current.setVariable?.('MouseY', mouseY)
                 splineRef.current.setVariable?.('mouseX', mouseX)
                 splineRef.current.setVariable?.('mouseY', mouseY)
+                splineRef.current.setVariable?.('globalMouseX', mouseX)
+                splineRef.current.setVariable?.('globalMouseY', mouseY)
+                splineRef.current.setVariable?.('cursorX', mouseX)
+                splineRef.current.setVariable?.('cursorY', mouseY)
+                splineRef.current.setVariable?.('targetX', mouseX)
+                splineRef.current.setVariable?.('targetY', mouseY)
+                splineRef.current.setVariable?.('lookX', mouseX)
+                splineRef.current.setVariable?.('lookY', mouseY)
             } catch {
                 // Variables may not exist - that's OK
             }
@@ -49,14 +88,41 @@ export default function LandingPage() {
             rafId = requestAnimationFrame(updateSplineVariables)
         }
 
+        // Listen to mouse movements across entire document
         window.addEventListener('mousemove', handleMouseMove)
         rafId = requestAnimationFrame(updateSplineVariables)
 
+        // Add subtle visual indicator that tracking is active (optional enhancement)
+        const handleMouseEnter = () => { isTracking = true }
+        const handleMouseLeave = () => { isTracking = false }
+
+        window.addEventListener('mouseenter', handleMouseEnter)
+        window.addEventListener('mouseleave', handleMouseLeave)
+
         return () => {
             window.removeEventListener('mousemove', handleMouseMove)
+            window.removeEventListener('mouseenter', handleMouseEnter)
+            window.removeEventListener('mouseleave', handleMouseLeave)
             if (rafId !== null) cancelAnimationFrame(rafId)
+            isTracking = false
         }
     }, [isSplineReady])
+
+    // Add visual indicator for tracking status (optional debug feature)
+    const [showTrackingIndicator, setShowTrackingIndicator] = useState(false)
+
+    useEffect(() => {
+        // Toggle indicator with Ctrl+Shift+T for debugging
+        const handleKeyPress = (e: KeyboardEvent) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'T') {
+                e.preventDefault()
+                setShowTrackingIndicator(prev => !prev)
+            }
+        }
+
+        window.addEventListener('keydown', handleKeyPress)
+        return () => window.removeEventListener('keydown', handleKeyPress)
+    }, [])
 
     // Emit hover events to Spline scene
     const handleButtonHover = useCallback((isHovering: boolean) => {
@@ -284,6 +350,15 @@ export default function LandingPage() {
                 {/* Bottom gradient fade */}
                 <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent pointer-events-none" />
 
+                {/* Tracking Status Indicator (Debug Feature - Ctrl+Shift+T to toggle) */}
+                {showTrackingIndicator && (
+                    <div className="absolute top-4 right-4 z-30 bg-black/80 backdrop-blur-sm p-3 rounded-lg border border-amber-500/30 text-xs font-mono text-amber-400">
+                        <div className="font-bold mb-1">🤖 Robot Tracking Active</div>
+                        <div>Mouse moves anywhere on page</div>
+                        <div className="opacity-70 mt-1">Press Ctrl+Shift+T to hide</div>
+                    </div>
+                )}
+
                 {/* Onboarding Tour */}
                 <EnhancedOnboardingTour
                     isOpen={walkthroughOpen}
@@ -291,5 +366,13 @@ export default function LandingPage() {
                 />
             </Card>
         </main>
+    )
+}
+
+export default function LandingPage() {
+    return (
+        <Suspense fallback={null}>
+            <MainContent />
+        </Suspense>
     )
 }

@@ -1,0 +1,245 @@
+{
+  "company_name": "ugg",
+  "timestamp": "2026-01-04T19:07:49.317999-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Ugg",
+    "sector": "Fashion",
+    "corporate_persona": "The Trademark Enforcer",
+    "overall_ethics_rating": "Mostly Negative",
+    "overall_score": 44.3,
+    "ethics_confidence": "Medium",
+    "reliability_score": 60,
+    "headline_verdict": "Ugg's trademark bullying and potential animal welfare concerns raise significant ethical red flags.",
+    "human_cost_summary": "Small business owners and animals may be harmed by Ugg's actions. The company's trademark disputes have affected longstanding businesses, and its animal welfare standards have been questioned by PETA.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 60,
+      "sector_benchmark": 50
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "C",
+        "url": "https://www.cdp.net/"
+      },
+      "cdp_water": {
+        "score": "D",
+        "url": "https://www.cdp.net/"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 40,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 30,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 20,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": null,
+        "url": null
+      },
+      "just_capital": {
+        "rank": null,
+        "url": null
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [
+        {
+          "claim": "Ugg's trademark disputes have affected small businesses",
+          "severity": 3,
+          "date": "2020"
+        }
+      ],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Ugg's labor practices are not well-documented, but the company has faced criticism for its trademark disputes.",
+        "verified_issues": "Trademark disputes affecting small businesses",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Ugg's Trademark Disputes",
+            "url": "https://www.reddit.com/r/Boots/comments/1ab6h32/i_discourage_supporting_the_ugg_brand_for_ethical/"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Ugg's consumer protection practices are not well-documented, but the company has faced criticism for its marketing claims.",
+        "verified_issues": "Potential deceptive marketing practices",
+        "severity": 2,
+        "links": [
+          {
+            "title": "PETA Calls Out Ugg for Marketing Claims",
+            "url": "https://www.yahoo.com/lifestyle/exclusive-peta-calls-ugg-marketing-234410013.html"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Negative",
+        "score": 30,
+        "one_liner": "Ugg's trademark disputes have harmed small businesses and communities.",
+        "verified_issues": "Trademark disputes affecting small businesses and communities",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Ugg's Trademark Disputes",
+            "url": "https://www.reddit.com/r/Boots/comments/1ab6h32/i_discourage_supporting_the_ugg_brand_for_ethical/"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "Ugg's environmental practices are not well-documented, but the company has faced criticism for its use of animal products.",
+        "verified_issues": "Potential environmental impact of animal products",
+        "severity": 2,
+        "links": [
+          {
+            "title": "Ugg's Environmental Impact",
+            "url": "https://thegoodshoppingguide.com/brand-directory/ugg/"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Neutral",
+        "score": 50,
+        "one_liner": "Ugg's lobbying practices are not well-documented.",
+        "verified_issues": "No documented lobbying issues",
+        "severity": 1,
+        "links": []
+      },
+      "security_privacy": {
+        "rating": "Neutral",
+        "score": 50,
+        "one_liner": "Ugg's security and privacy practices are not well-documented.",
+        "verified_issues": "No documented security or privacy issues",
+        "severity": 1,
+        "links": []
+      },
+      "supply_chain": {
+        "rating": "Negative",
+        "score": 30,
+        "one_liner": "Ugg's supply chain practices have been criticized for potential animal welfare concerns.",
+        "verified_issues": "Potential animal welfare concerns in supply chain",
+        "severity": 3,
+        "links": [
+          {
+            "title": "PETA Calls Out Ugg for Marketing Claims",
+            "url": "https://www.yahoo.com/lifestyle/exclusive-peta-calls-ugg-marketing-234410013.html"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Ugg's trademark disputes have affected small businesses",
+        "source_type": "community_discussion",
+        "source": "Reddit",
+        "human_impact": "Small business owners harmed",
+        "severity": 3,
+        "certainty": 60,
+        "image_url": "https://static01.nyt.com/images/2021/05/05/world/05oz-ugg-B-MATTER01/05oz-ugg-B-MATTER01-videoSixteenByNine3000.jpg?year=2021&h=1688&w=3000&s=1821a213c2f7d6b62692f5586eeac41a59a521736224e50a59455355dde9141c&k=ZQJBKqZ0VN&tw=1"
+      },
+      {
+        "claim": "Ugg's marketing claims have been criticized by PETA",
+        "source_type": "investigative_journalism",
+        "source": "Yahoo",
+        "human_impact": "Potential harm to animals",
+        "severity": 2,
+        "certainty": 80,
+        "image_url": "https://img.youtube.com/vi/PHMUrejRTA0/hqdefault.jpg"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "small_business_harm",
+        "evidence": "Ugg's trademark disputes have affected small businesses",
+        "source_tier": 5,
+        "score_cap": 50,
+        "human_impact": "Small business owners harmed"
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "find_alternatives",
+      "emoji": "⚠️",
+      "summary": "Consider alternative brands with better ethical track records.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Potential labor rights issues in Ugg's supply chain"
+    ],
+    "sources_used": {
+      "official_government": [],
+      "legal_records": [],
+      "investigative_journalism": [
+        "https://www.yahoo.com/lifestyle/exclusive-peta-calls-ugg-marketing-234410013.html"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/Boots/comments/1ab6h32/i_discourage_supporting_the_ugg_brand_for_ethical/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "Ugg's trademark disputes affect small businesses",
+        "severity": 3,
+        "impact": "Small business owners harmed"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Ugg's Trademark Disputes",
+      "PETA's Criticism of Ugg's Marketing Claims",
+      "Ugg's Environmental Impact"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 50.0,
+        "consumer_protection": 50.0,
+        "communities": 30.0,
+        "environment": 50.0,
+        "lobbying_influence": 50.0,
+        "security_privacy": 50.0,
+        "supply_chain": 30.0
+      },
+      "overall_score": 44.3,
+      "raw_overall_score": 40,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

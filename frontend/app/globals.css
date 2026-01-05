@@ -101,6 +101,7 @@
   --animate-gradient-x: gradient-x 3s ease infinite;
   --animate-star: star-pulse 4s ease-in-out infinite;
   --animate-scan: scan 3s linear infinite;
+  --animate-scroll-left: scroll-left 30s linear infinite;
 }
 
 @layer base {
@@ -379,4 +380,19 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+/* Horizontal scroll animation for article tiles */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
 }

@@ -1,16 +1,15 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Globe } from "lucide-react"
 import { CompanyLogo } from "./company-logo"
 import Link from "next/link"
-import SpotlightCard from "./visuals/SpotlightCard"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/context/AuthContext"
 import { applyFrameworkWeights } from "@/lib/scoring"
 import { EthicalFramework } from "@/lib/ethics"
 import { db } from "@/lib/firebase"
 import { doc, getDoc, Firestore } from "firebase/firestore"
+import { ArrowRight } from "lucide-react"
 
 interface CompanyHistoryItem extends Partial<Company> {
   timestamp?: number
@@ -284,7 +283,7 @@ export function CompanyTiles() {
 
   return (
     <div className="w-full">
-      {/* Grid: 1 row with 4 columns for rectangular tiles */}
+      {/* Grid: 1 row with 4 columns for vertical fintech-style tiles */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {companies.map((company, index) => (
           <Link
@@ -292,82 +291,82 @@ export function CompanyTiles() {
             href={`/company/${encodeURIComponent(company.name)}`}
             className="group relative"
           >
-            <SpotlightCard className="h-[200px] rounded-lg overflow-hidden bg-slate-950 border border-white/10 hover:border-amber-500/40 transition-all duration-500 shadow-xl hover:shadow-[0_20px_50px_-20px_rgba(245,158,11,0.3)] flex flex-col group-hover:-translate-y-1">
+            {/* Ultra-minimalist fintech card */}
+            <div className="relative h-[260px] rounded-2xl overflow-hidden bg-[#0a0e17] border border-white/[0.06] hover:border-amber-500/30 transition-all duration-500 shadow-2xl shadow-black/40 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] flex flex-col group-hover:-translate-y-1">
 
-              {/* Subtle background glow */}
-              <div className="absolute inset-0 opacity-20">
-                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-amber-500/5 to-transparent" />
-              </div>
+              {/* ═══════════════════════════════════════════════════════════
+                  HEADER SECTION - Dark gradient with logo and score pill
+              ═══════════════════════════════════════════════════════════ */}
+              <div className="relative h-[72px] flex items-center px-5 bg-gradient-to-b from-white/[0.03] to-transparent border-b border-white/[0.04]">
 
-              {/* Grid pattern overlay */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-60" />
-
-              {/* Header Section: Logo and Score - Distinct Header */}
-              <div className="relative bg-[#0B0F17] border-b border-white/10 h-[64px] flex items-center shadow-sm">
-                <div className="px-5 w-full flex justify-between items-center">
+                {/* Logo Icon - Clean border with glow */}
+                <div className="relative">
                   <CompanyLogo
                     companyName={company.name}
                     size="md"
-                    className="relative z-10 group-hover:scale-105 transition-transform duration-500 shadow-sm"
+                    className="rounded-[10px] shadow-lg shadow-black/40 border border-white/[0.1] group-hover:scale-105 group-hover:border-white/[0.15] transition-all duration-500"
                   />
+                </div>
 
-                  {/* Score Badge */}
+                {/* Score Pill - Right side */}
+                <div className="ml-auto flex flex-col items-end">
                   <div
-                    className={cn(
-                      "relative z-10 flex items-center gap-3",
-                    )}
-                    title="Experimental Metric: AI-generated estimation based on public data."
+                    className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-black/40 backdrop-blur-sm border border-white/[0.08]"
+                    title="AI-generated ethics assessment based on verified sources"
                   >
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/5">
-                      {/* Colored Dot */}
-                      <div className={cn(
-                        "w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.5)]",
-                        company.rating === 'Positive' ? 'bg-emerald-500 shadow-emerald-500/50' :
-                          company.rating === 'Negative' ? 'bg-rose-500 shadow-rose-500/50' :
-                            'bg-amber-500 shadow-amber-500/50'
-                      )} />
+                    {/* Glowing colored dot with enhanced shadow */}
+                    <div className={cn(
+                      "w-2 h-2 rounded-full",
+                      company.score >= 70 ? 'bg-emerald-500 shadow-[0_0_12px_4px_rgba(16,185,129,0.6)]' :
+                        company.score >= 40 ? 'bg-amber-500 shadow-[0_0_12px_4px_rgba(245,158,11,0.6)]' :
+                          'bg-rose-500 shadow-[0_0_12px_4px_rgba(244,63,94,0.6)]'
+                    )} />
+                    {/* Bold numeric score */}
+                    <span className={cn(
+                      "text-[20px] font-black tracking-tight font-mono leading-none",
+                      company.score >= 70 ? 'text-emerald-400' :
+                        company.score >= 40 ? 'text-amber-400' :
+                          'text-rose-400'
+                    )}>{company.score}</span>
+                  </div>
+                  {/* Score label - tiny caps */}
+                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-slate-500 mt-1.5 pr-1">
+                    ETHICAL SCORE
+                  </span>
+                </div>
+              </div>
 
-                      {/* Score Number */}
-                      <span className={cn(
-                        "text-lg font-black tracking-tight leading-none font-mono",
-                        company.rating === 'Positive' ? 'text-emerald-400' :
-                          company.rating === 'Negative' ? 'text-rose-400' :
-                            'text-amber-400'
-                      )}>{company.score}</span>
-                    </div>
+              {/* ═══════════════════════════════════════════════════════════
+                  BODY SECTION - Company info with fade effect
+              ═══════════════════════════════════════════════════════════ */}
+              <div className="flex-1 flex flex-col px-5 py-4 relative">
 
-                    {/* Label */}
-                    <span className="hidden sm:block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none pt-0.5 text-right">
-                      Ethical<br />Score
+                {/* Company Name */}
+                <div className="mb-3">
+                  <h4 className="text-[24px] font-display font-bold text-white tracking-tight leading-tight group-hover:text-amber-400 transition-colors duration-300 flex items-center gap-2">
+                    {company.name}
+                    <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all duration-300" />
+                  </h4>
+                </div>
+
+                {/* Summary text */}
+                <div className="flex-1 overflow-hidden">
+                  <p className="text-[13px] text-slate-400 leading-[1.6] font-medium line-clamp-3">
+                    {company.description}
+                  </p>
+                </div>
+
+                {/* Category Tag - Bottom */}
+                <div className="mt-4">
+                  <div className="inline-flex items-center px-3 py-1.5 rounded-md bg-white/[0.02] border border-white/[0.05]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                      {company.sector}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Content Body */}
-              <div className="px-5 py-4 flex-1 flex flex-col relative z-20">
-                {/* Company Name */}
-                <h4 className="text-xl font-display font-bold text-white mb-2 tracking-tight group-hover:text-amber-400 transition-colors">
-                  {company.name}
-                </h4>
-
-                {/* Sector Badge */}
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="p-1 rounded-md bg-white/5 border border-white/10 group-hover:border-amber-500/20 transition-colors">
-                    <Globe className="w-3 h-3 text-slate-400" />
-                  </div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    {company.sector}
-                  </p>
-                </div>
-
-                {/* Description */}
-                <p className="text-xs text-slate-400 leading-relaxed line-clamp-2 font-medium group-hover:text-slate-300 transition-colors mt-auto">
-                  {company.description}
-                </p>
-              </div>
-
-            </SpotlightCard>
+            </div>
           </Link>
         ))}
       </div>

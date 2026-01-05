@@ -1,0 +1,174 @@
+{
+  "company_name": "test",
+  "timestamp": "2026-01-04T16:52:55.286732-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "test",
+    "sector": "Unknown",
+    "corporate_persona": "The Enigma",
+    "overall_ethics_rating": "Not Enough Information",
+    "overall_score": 50.0,
+    "ethics_confidence": "Low",
+    "reliability_score": 20,
+    "headline_verdict": "Insufficient information available to make a verdict on the company's ethics.",
+    "human_cost_summary": "There is no information available on who was harmed or affected by the company's actions.",
+    "risk_metrics": {
+      "severity_impact": 1,
+      "evidence_strength": 0,
+      "sector_benchmark": 50
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "Unknown",
+        "url": "Unknown"
+      },
+      "cdp_water": {
+        "score": "Unknown",
+        "url": "Unknown"
+      },
+      "sbti": {
+        "status": "Unknown",
+        "url": "Unknown"
+      },
+      "know_the_chain": {
+        "score": 0,
+        "url": "Unknown"
+      },
+      "chrb": {
+        "score": 0,
+        "url": "Unknown"
+      },
+      "sp_global_esg": {
+        "score": 0,
+        "url": "Unknown"
+      },
+      "b_corp": {
+        "score": 0,
+        "url": "Unknown"
+      },
+      "just_capital": {
+        "rank": 0,
+        "url": "Unknown"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on labor ethics.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "consumer_protection": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on consumer protection.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "communities": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on community impact.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "environment": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on environmental impact.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "lobbying_influence": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on lobbying influence.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "security_privacy": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on data security or privacy.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      },
+      "supply_chain": {
+        "rating": "Unknown",
+        "score": 50,
+        "one_liner": "No information available on supply chain integrity.",
+        "verified_issues": "None found.",
+        "severity": 1,
+        "links": []
+      }
+    },
+    "key_evidence": [],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "find_alternatives",
+      "emoji": "⚠️",
+      "summary": "There is not enough information available to make a recommendation.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-unfairness",
+        "https://www.ftc.gov/sites/default/files/attachments/premerger-introductory-guides/guide2.pdf",
+        "https://www.ftc.gov/system/files/attachments/putting-disclosures-test-materials/pechmann_and_andrews_2010_copy_test_methods.pdf"
+      ],
+      "legal_records": [],
+      "investigative_journalism": [],
+      "community_leads": []
+    },
+    "ethics_timeline": [],
+    "learn_more_document_outline": [],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 50.0,
+        "consumer_protection": 50.0,
+        "communities": 50.0,
+        "environment": 50.0,
+        "lobbying_influence": 50.0,
+        "security_privacy": 50.0,
+        "supply_chain": 50.0
+      },
+      "overall_score": 50.0,
+      "raw_overall_score": 50,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 90,
+    "official_sources_count": 3,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

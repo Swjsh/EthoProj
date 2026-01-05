@@ -13,6 +13,7 @@ interface RevealTextProps {
     overlayDuration?: number;
     springDuration?: number;
     letterImages?: string[];
+    letterGradients?: string[];
     className?: string; // Allow custom classes like font-display
 }
 
@@ -34,6 +35,16 @@ export function RevealText({
         "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80", // I
         "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80", // N
         "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80", // G
+    ],
+    letterGradients = [
+        "from-blue-600 to-blue-800",
+        "from-purple-600 to-purple-800",
+        "from-green-600 to-green-800",
+        "from-yellow-600 to-yellow-800",
+        "from-red-600 to-red-800",
+        "from-indigo-600 to-indigo-800",
+        "from-pink-600 to-pink-800",
+        "from-cyan-600 to-cyan-800"
     ],
     className
 }: RevealTextProps) {
@@ -107,6 +118,14 @@ export function RevealText({
                                 backgroundImage: `url('${letterImages[index % letterImages.length]}')`,
                                 WebkitBackgroundClip: "text",
                                 WebkitTextFillColor: "transparent",
+                            }}
+                            onError={(e) => {
+                                // Fallback to gradient if image fails
+                                const target = e.currentTarget as HTMLElement;
+                                const gradientIndex = index % letterGradients.length;
+                                target.style.backgroundImage = `linear-gradient(to bottom, ${letterGradients[gradientIndex].replace('from-', 'rgba(59, 130, 246, ').replace('to-', 'rgba(29, 78, 216, ').replace('600', '0.6)').replace('800', '0.9')})`;
+                                target.style.backgroundClip = "text";
+                                target.style.webkitBackgroundClip = "text";
                             }}
                         >
                             {letter}

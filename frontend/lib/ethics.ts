@@ -84,8 +84,8 @@ export const categoryConfig: Record<string, { label: string; emoji: string; colo
     consumer_protection: { label: 'Consumer Protection', emoji: '🛒', color: '#f97316', bg: 'bg-orange-500/10', description: 'Product safety & marketing' },
     communities: { label: 'Communities', emoji: '🌍', color: '#f59e0b', bg: 'bg-amber-500/10', description: 'Community & cultural impact' },
     environment: { label: 'Environment', emoji: '🌱', color: '#059669', bg: 'bg-emerald-600/10', description: 'Environmental footprint' },
-    lobbying_influence: { label: 'Lobbying & Influence', emoji: '🏛️', color: '#6366f1', bg: 'bg-indigo-500/10', description: 'Political spend & leadership' },
-    security_privacy: { label: 'Security & Privacy', emoji: '🛡️', color: '#3b82f6', bg: 'bg-blue-500/10', description: 'Cybersecurity & data privacy' },
+    lobbying_influence: { label: 'Political Lean', emoji: '🏛️', color: '#6366f1', bg: 'bg-indigo-500/10', description: 'Political spend & leadership' },
+    security_privacy: { label: 'Digital Integrity', emoji: '🛡️', color: '#3b82f6', bg: 'bg-blue-500/10', description: 'Cybersecurity & data privacy' },
     supply_chain: { label: 'Supply Chain', emoji: '📦', color: '#f59e0b', bg: 'bg-amber-600/10', description: 'Global sourcing & labor rights' }
 }
 

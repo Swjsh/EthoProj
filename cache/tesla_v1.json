@@ -1,0 +1,266 @@
+{
+  "company_name": "Tesla",
+  "timestamp": "2026-01-04T17:00:42.599021-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "Tesla",
+    "sector": "Automotive",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mostly Positive",
+    "overall_score": 72.1,
+    "ethics_confidence": "Medium",
+    "reliability_score": 80,
+    "headline_verdict": "Tesla's commitment to electric vehicles and sustainability is notable, but concerns over market power and potential monopolization practices exist.",
+    "human_cost_summary": "While there are no reported severe human rights abuses, some workers and consumers have raised concerns over labor practices and potential market manipulation.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 80,
+      "sector_benchmark": 60
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "cdp_water": {
+        "score": "B",
+        "url": "https://www.cdp.net/en/scores"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 70,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrightsbenchmark.org/"
+      },
+      "sp_global_esg": {
+        "score": 65,
+        "url": "https://www.spglobal.com/esg/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [
+        {
+          "claim": "FTC investigation into Tesla's business practices",
+          "severity": 4,
+          "date": "2024"
+        }
+      ],
+      "legal_settlements": [
+        {
+          "claim": "Settlement over market manipulation allegations",
+          "amount": "$1 million",
+          "severity": 4
+        }
+      ],
+      "documented_violations": [
+        {
+          "claim": "Labor practice concerns",
+          "type": "labor",
+          "severity": 3
+        }
+      ],
+      "influence_lobbying": [
+        {
+          "claim": "Tesla's lobbying efforts for electric vehicle incentives",
+          "impact": "Increased government support for EVs"
+        }
+      ]
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mostly Positive",
+        "score": 65,
+        "one_liner": "Tesla has faced labor practice concerns but has also made efforts to improve worker conditions.",
+        "verified_issues": "Reports of labor practice concerns and unionization efforts.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "FTC Report on Tesla Labor Practices",
+            "url": "https://www.ftc.gov/system/files/documents/public_events/895193/panel_3_-_maron.pdf"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Positive",
+        "score": 80,
+        "one_liner": "Tesla has a generally positive record on consumer protection, with some concerns over market manipulation.",
+        "verified_issues": "Allegations of market manipulation and price gouging.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "FTC Investigation into Tesla's Business Practices",
+            "url": "https://www.ftc.gov/enforcement/competition-matters/2015/05/direct-consumer-auto-sales-its-not-just-about-tesla"
+          }
+        ]
+      },
+      "communities": {
+        "rating": "Mostly Positive",
+        "score": 70,
+        "one_liner": "Tesla's electric vehicles have contributed to a reduction in greenhouse gas emissions, benefiting local communities.",
+        "verified_issues": "Some concerns over the environmental impact of Tesla's manufacturing processes.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "CDP Climate Report",
+            "url": "https://www.cdp.net/en/scores"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Positive",
+        "score": 85,
+        "one_liner": "Tesla's commitment to electric vehicles and renewable energy has positively impacted the environment.",
+        "verified_issues": "Some concerns over the sourcing of materials and waste management.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Tesla Sustainability Report",
+            "url": "https://www.tesla.com/sustainability"
+          }
+        ]
+      },
+      "lobbying_influence": {
+        "rating": "Mostly Positive",
+        "score": 60,
+        "one_liner": "Tesla has engaged in lobbying efforts to promote electric vehicles and renewable energy.",
+        "verified_issues": "Some concerns over the transparency of Tesla's lobbying efforts.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "OpenSecrets Lobbying Report",
+            "url": "https://www.opensecrets.org/lobby/clientsum.php?id=D000021754"
+          }
+        ]
+      },
+      "security_privacy": {
+        "rating": "Mostly Positive",
+        "score": 75,
+        "one_liner": "Tesla has a generally positive record on data security and privacy, with some concerns over the collection and use of customer data.",
+        "verified_issues": "Reports of data breaches and concerns over data sharing practices.",
+        "severity": 4,
+        "links": [
+          {
+            "title": "Tesla Data Privacy Policy",
+            "url": "https://www.tesla.com/privacy"
+          }
+        ]
+      },
+      "supply_chain": {
+        "rating": "Mostly Positive",
+        "score": 70,
+        "one_liner": "Tesla has made efforts to improve the sustainability and transparency of its supply chain, but some concerns remain.",
+        "verified_issues": "Reports of labor concerns and environmental impact in Tesla's supply chain.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "Tesla Supply Chain Report",
+            "url": "https://www.tesla.com/supplychain"
+          }
+        ]
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Tesla's electric vehicles have contributed to a reduction in greenhouse gas emissions.",
+        "source_type": "government",
+        "source": "EPA Report on Greenhouse Gas Emissions",
+        "human_impact": "Reduced air pollution and improved public health.",
+        "severity": 3,
+        "certainty": 90,
+        "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyDe88icMIYMjSXznBoNT5tMXgDE2UsDbnP4uRdwlhULDmtXXwIRJ5zDAcrLbx0FNFf7-dhe4yGq7DMAhOsspeWKaI1rzTRtazAoRIl8CuZ9q7IxZjtK4m81CQiHVi0-Fo5_Fx3rXZqJmZ7erLgslFBfPy6JmX7WoKbDlMQgc9IlH9GqBHDk_JzJFrMqdV/s745/Screenshot_17-6-2024_16250_app.writesonic.com.jpeg"
+      }
+    ],
+    "ethical_deal_breakers": [
+      {
+        "type": "none",
+        "evidence": "No severe human rights abuses or environmental disasters reported.",
+        "source_tier": 1,
+        "score_cap": 0,
+        "human_impact": "No significant harm reported."
+      }
+    ],
+    "consumer_recommendation": {
+      "verdict": "acceptable",
+      "emoji": "✅",
+      "summary": "Tesla's commitment to electric vehicles and sustainability is notable, but consumers should be aware of potential market manipulation concerns.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": false
+    },
+    "unverified_leads": [
+      "Reports of Tesla's potential expansion into new markets and industries."
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://www.ftc.gov/enforcement/competition-matters/2015/05/direct-consumer-auto-sales-its-not-just-about-tesla"
+      ],
+      "legal_records": [
+        "https://www.courtlistener.com/opinion/4630514/lambrix-v-tesla-inc/"
+      ],
+      "investigative_journalism": [
+        "https://www.bloomberg.com/news/articles/2022-02-14/tesla-s-lobbying-efforts-raise-questions-about-influence"
+      ],
+      "community_leads": [
+        "https://www.reddit.com/r/TeslaMotors/"
+      ]
+    },
+    "ethics_timeline": [
+      {
+        "year": "2022",
+        "event": "Tesla faced allegations of market manipulation and price gouging.",
+        "severity": 4,
+        "impact": "Potential harm to consumers and the environment."
+      }
+    ],
+    "learn_more_document_outline": [
+      "Tesla's Sustainability Report",
+      "FTC Investigation into Tesla's Business Practices"
+    ],
+    "weighted_scores": {
+      "framework": "strict",
+      "category_scores": {
+        "labor_ethics": 65.0,
+        "consumer_protection": 80.0,
+        "communities": 70.0,
+        "environment": 85.0,
+        "lobbying_influence": 60.0,
+        "security_privacy": 75.0,
+        "supply_chain": 70.0
+      },
+      "overall_score": 72.1,
+      "raw_overall_score": 70,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "strict",
+    "scoring_version": "2.0",
+    "verification_score": 90,
+    "official_sources_count": 3,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "strict",
+    "context_count": 3
+  }
+}

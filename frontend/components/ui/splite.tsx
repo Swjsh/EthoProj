@@ -51,6 +51,8 @@ export const SplineScene = forwardRef<SplineSceneHandle, SplineSceneProps>(
         };
 
         // Forward mouse events to the canvas if onMouseMove is provided
+        // Note: This is kept for backward compatibility but the main page.tsx
+        // handles global mouse tracking directly for robot movement
         useEffect(() => {
             if (!onMouseMove) return;
 
@@ -61,6 +63,29 @@ export const SplineScene = forwardRef<SplineSceneHandle, SplineSceneProps>(
             window.addEventListener('mousemove', handleGlobalMouseMove);
             return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
         }, [onMouseMove]);
+
+        // Ensure canvas can receive mouse events for interaction
+        useEffect(() => {
+            const container = containerRef.current;
+            if (!container) return;
+
+            // Make sure the canvas has proper pointer events
+            const updateCanvasPointerEvents = () => {
+                const canvas = container.querySelector('canvas');
+                if (canvas) {
+                    canvas.style.pointerEvents = 'auto';
+                }
+            };
+
+            // Check periodically in case canvas loads after this effect
+            const interval = setInterval(updateCanvasPointerEvents, 100);
+            const timeout = setTimeout(() => clearInterval(interval), 2000);
+
+            return () => {
+                clearInterval(interval);
+                clearTimeout(timeout);
+            };
+        }, []);
 
         return (
             <SplineErrorBoundary>

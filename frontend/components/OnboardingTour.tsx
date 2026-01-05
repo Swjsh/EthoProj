@@ -22,7 +22,7 @@ const STEPS = [
     },
     {
         title: "Advanced Search",
-        description: "Use the toggle to select specific investigation channels like 'SEC Records' or 'Workplace Culture' for a tailored report.",
+        description: "Use the toggle to select specific investigation channels like 'Regulatory Filings' or 'Internal Health' for a tailored report.",
         icon: <SettingsIcon />,
     }
 ]

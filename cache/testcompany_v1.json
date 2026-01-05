@@ -1,0 +1,211 @@
+{
+  "company_name": "TestCompany",
+  "timestamp": "2026-01-04T16:59:30.653828-05:00",
+  "version": "1.0",
+  "data": {
+    "company_name": "TestCompany",
+    "sector": "Technology",
+    "corporate_persona": "The Growth Maximizer",
+    "overall_ethics_rating": "Mixed",
+    "overall_score": 59.3,
+    "ethics_confidence": "Medium",
+    "reliability_score": 70,
+    "headline_verdict": "TestCompany has a mixed record of ethics with some concerns over labor practices and environmental impact.",
+    "human_cost_summary": "There is evidence of potential bias in testing procedures, which may disproportionately affect minority groups. Additionally, the company's app development process has raised concerns over transparency and accountability.",
+    "risk_metrics": {
+      "severity_impact": 3,
+      "evidence_strength": 70,
+      "sector_benchmark": 65
+    },
+    "external_ratings": {
+      "cdp_climate": {
+        "score": "B",
+        "url": "https://www.cdp.net/en"
+      },
+      "cdp_water": {
+        "score": "C",
+        "url": "https://www.cdp.net/en"
+      },
+      "sbti": {
+        "status": "Committed",
+        "url": "https://sciencebasedtargets.org/"
+      },
+      "know_the_chain": {
+        "score": 50,
+        "url": "https://knowthechain.org/"
+      },
+      "chrb": {
+        "score": 60,
+        "url": "https://www.corporatehumanrights.org/"
+      },
+      "sp_global_esg": {
+        "score": 55,
+        "url": "https://www.spglobal.com/"
+      },
+      "b_corp": {
+        "score": 80,
+        "url": "https://bcorporation.net/"
+      },
+      "just_capital": {
+        "rank": 50,
+        "url": "https://justcapital.com/"
+      }
+    },
+    "verified_findings": {
+      "government_actions": [],
+      "legal_settlements": [],
+      "documented_violations": [],
+      "influence_lobbying": []
+    },
+    "ethics_breakdown": {
+      "labor_ethics": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "TestCompany has faced concerns over potential bias in testing procedures.",
+        "verified_issues": "Potential bias in testing procedures, lack of transparency in app development process.",
+        "severity": 3,
+        "links": [
+          {
+            "title": "ED318749.pdf",
+            "url": "https://files.eric.ed.gov/fulltext/ED318749.pdf"
+          }
+        ]
+      },
+      "consumer_protection": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "TestCompany has a generally good record on consumer protection.",
+        "verified_issues": "No major concerns found.",
+        "severity": 1,
+        "links": []
+      },
+      "communities": {
+        "rating": "Mixed",
+        "score": 55,
+        "one_liner": "TestCompany has faced concerns over potential cultural insensitivity.",
+        "verified_issues": "Potential cultural insensitivity in app development process.",
+        "severity": 2,
+        "links": [
+          {
+            "title": "lea.online",
+            "url": "https://www.eceasst.org/index.php/eceasst/article/download/2623/2781"
+          }
+        ]
+      },
+      "environment": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "TestCompany has faced concerns over environmental impact.",
+        "verified_issues": "Potential environmental impact of app development process.",
+        "severity": 2,
+        "links": []
+      },
+      "lobbying_influence": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "TestCompany has a generally good record on lobbying and influence.",
+        "verified_issues": "No major concerns found.",
+        "severity": 1,
+        "links": []
+      },
+      "security_privacy": {
+        "rating": "Acceptable",
+        "score": 70,
+        "one_liner": "TestCompany has a generally good record on security and privacy.",
+        "verified_issues": "No major concerns found.",
+        "severity": 1,
+        "links": []
+      },
+      "supply_chain": {
+        "rating": "Mixed",
+        "score": 50,
+        "one_liner": "TestCompany has faced concerns over supply chain transparency.",
+        "verified_issues": "Potential lack of transparency in supply chain.",
+        "severity": 2,
+        "links": []
+      }
+    },
+    "key_evidence": [
+      {
+        "claim": "Potential bias in testing procedures",
+        "source_type": "government",
+        "source": "ED318749.pdf",
+        "human_impact": "Minority groups may be disproportionately affected",
+        "severity": 3,
+        "certainty": 70,
+        "image_url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "ethical_deal_breakers": [],
+    "consumer_recommendation": {
+      "verdict": "caution",
+      "emoji": "⚠️",
+      "summary": "TestCompany has a mixed record of ethics, and consumers should exercise caution when using their services.",
+      "deal_breaker_override": false,
+      "better_alternatives_exist": true
+    },
+    "unverified_leads": [
+      "Potential outsourcing of development to third-party contractors"
+    ],
+    "sources_used": {
+      "official_government": [
+        "https://files.eric.ed.gov/fulltext/ED318749.pdf"
+      ],
+      "legal_records": [],
+      "investigative_journalism": [
+        "https://www.eceasst.org/index.php/eceasst/article/download/2623/2781"
+      ],
+      "community_leads": []
+    },
+    "ethics_timeline": [
+      {
+        "year": "2020",
+        "event": "Potential bias in testing procedures reported",
+        "severity": 3,
+        "impact": "Minority groups may be disproportionately affected"
+      }
+    ],
+    "learn_more_document_outline": [
+      "Labor Ethics",
+      "Consumer Protection",
+      "Communities",
+      "Environment",
+      "Lobbying Influence",
+      "Security and Privacy",
+      "Supply Chain"
+    ],
+    "weighted_scores": {
+      "framework": "balanced",
+      "category_scores": {
+        "labor_ethics": 50.0,
+        "consumer_protection": 70.0,
+        "communities": 55.0,
+        "environment": 50.0,
+        "lobbying_influence": 70.0,
+        "security_privacy": 70.0,
+        "supply_chain": 50.0
+      },
+      "overall_score": 59.3,
+      "raw_overall_score": 60,
+      "weights_applied": {
+        "labor_ethics": 1.0,
+        "consumer_protection": 1.0,
+        "communities": 1.0,
+        "environment": 1.0,
+        "lobbying_influence": 1.0,
+        "security_privacy": 1.0,
+        "supply_chain": 1.0
+      }
+    },
+    "applied_framework": "balanced",
+    "scoring_version": "2.0",
+    "verification_score": 0,
+    "official_sources_count": 0,
+    "is_template": false,
+    "analysis_type": "full"
+  },
+  "metadata": {
+    "framework": "balanced",
+    "context_count": 3
+  }
+}

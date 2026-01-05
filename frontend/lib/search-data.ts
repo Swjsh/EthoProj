@@ -33,7 +33,7 @@ export type ChannelConfig = {
 export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     web_search: {
         id: "web_search",
-        label: "Web Search",
+        label: "Web Intelligence",
         themeColor: "blue",
         categories: [
             {
@@ -67,7 +67,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     influence_lobbying: {
         id: "influence_lobbying",
-        label: "Lobbying & Influence",
+        label: "Political Lean",
         themeColor: "amber",
         categories: [
             {
@@ -100,7 +100,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     reddit_community: {
         id: "reddit_community",
-        label: "Reddit & Community",
+        label: "Public Sentiment",
         themeColor: "orange",
         categories: [
             {
@@ -133,7 +133,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     workplace_culture: {
         id: "workplace_culture",
-        label: "Workplace Culture",
+        label: "Internal Health",
         themeColor: "pink",
         categories: [
             {
@@ -167,7 +167,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     journalism: {
         id: "journalism",
-        label: "Journalism",
+        label: "Media Coverage",
         themeColor: "emerald",
         categories: [
             {
@@ -225,7 +225,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     environmental_impact: {
         id: "environmental_impact",
-        label: "Environmental Impact",
+        label: "Eco-Footprint",
         themeColor: "lime",
         categories: [
             {
@@ -258,7 +258,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     government: {
         id: "government",
-        label: "Government Records",
+        label: "Regulatory Filings",
         themeColor: "cyan",
         categories: [
             {
@@ -291,7 +291,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     sector_benchmarking: {
         id: "sector_benchmarking",
-        label: "Benchmarking",
+        label: "Performance",
         themeColor: "violet",
         categories: [
             {
@@ -328,7 +328,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     cybersecurity_privacy: {
         id: "cybersecurity_privacy",
-        label: "Security & Privacy",
+        label: "Digital Integrity",
         themeColor: "blue",
         categories: [
             {
@@ -363,7 +363,7 @@ export const CHANNEL_CONFIGS: Record<string, ChannelConfig> = {
     },
     supply_chain: {
         id: "supply_chain",
-        label: "Supply Chain & Human Rights",
+        label: "Ethical Sourcing",
         themeColor: "orange",
         categories: [
             {
